@@ -509,7 +509,7 @@ html:not([data-mode="dark"])[data-palette="f"] .nav a[aria-current="page"]{backg
 .lg-pos b{color:var(--ink);font-variant-numeric:tabular-nums}
 .lg-pos small{color:var(--muted)}
 .lg-dlist{background:var(--card,var(--surface));border:1px solid var(--bord,var(--line));border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
-.lg-drow{display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,1.1fr);gap:4px 16px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--bord,var(--line))}
+.lg-drow{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:4px 16px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--bord,var(--line))}
 .lg-drow:last-child{border-bottom:0}
 .lg-drow:hover{background:var(--surface-2)}
 .lg-dcol{min-width:0}
@@ -573,17 +573,17 @@ html:not([data-mode="dark"])[data-palette="f"] .nav a[aria-current="page"]{backg
 @media(max-width:860px){.lg-start{grid-template-columns:1fr}}
 
 /* row order: Arabic + audio on the right, target text on the left */
-.row.lg-row{grid-template-columns:minmax(0,1.3fr) 44px minmax(0,1.15fr);align-items:start;gap:6px 14px}
+.row.lg-row{grid-template-columns:auto 44px minmax(0,1fr);align-items:start;gap:6px 14px}
 .row.lg-row .ar{font-size:1.08rem;font-weight:500;line-height:1.55}
 .row.lg-row .act{display:flex;align-items:center;justify-content:center;padding-top:2px}
 .lg-wl{min-width:0}
 .lg-wl .en{font-size:1.06rem;font-weight:700;line-height:1.35}
 .lg-wl .pron{color:var(--ink-soft);font-size:.9rem;line-height:1.4;margin-top:1px}
-.phrase.lg-phrase{grid-template-columns:minmax(0,1fr) 34px minmax(0,1.1fr);align-items:start;gap:6px 12px}
+.phrase.lg-phrase{grid-template-columns:auto 34px minmax(0,1fr);align-items:start;gap:6px 12px}
 .phrase.lg-phrase .ar{font-size:1.02rem;font-weight:500;line-height:1.6}
 .phrase.lg-phrase .act{display:flex;justify-content:center;padding-top:2px}
 .phrase.lg-phrase .lg-wl .en{font-size:1.02rem;font-weight:700}
-.lg-bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4px 14px;align-items:start}
+.lg-bgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
 .lg-bright .ar{font-size:1rem;line-height:1.6}
 .lg-bright .acts{margin-top:6px}
 .lg-bleft{min-width:0}
