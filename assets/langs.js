@@ -88,17 +88,17 @@
   }
 
   /* curated tabs */
-  function rows(list){ return '<div class="table">'+list.map(function(w){return '<div class="row"><div class="en lg-t" dir="ltr">'+esc(w[0])+'</div><div class="pron">'+esc(w[1])+'</div><div class="ar">'+esc(w[2])+'</div>'+say(w[0])+'</div>';}).join('')+'</div>'; }
+  function rows(list){ return '<div class="table">'+list.map(function(w){return '<div class="row lg-row"><div class="ar">'+esc(w[2])+'</div><div class="act">'+say(w[0])+'</div><div class="lg-wl"><div class="en lg-t" dir="ltr">'+esc(w[0])+'</div><div class="pron" dir="ltr">'+esc(w[1])+'</div></div></div>';}).join('')+'</div>'; }
   function lvEmpty(what){ return '<div class="tip">مفيش '+what+' في مستوى '+(curLv||'')+' لسه. اختار مستوى تاني من فوق، أو <button type="button" class="btn btn-ghost btn-sm" id="lg-clear">شوف كل المستويات</button></div>'; }
   function bindClear(){ var b=document.getElementById('lg-clear'); if(b) b.onclick=function(){ setLv(null); }; }
   function showWords(){ loadCur(function(){ renderLevels(); var g=data.words.filter(byLv);
     panel.innerHTML=g.length?('<nav class="toc lg-toc" aria-label="المواضيع">'+g.map(function(x,i){return '<a href="#t'+i+'">'+esc(x.t)+' <span class="lg-cnt">('+x.r.length+')</span></a>';}).join('')+'</nav>'+g.map(function(x,i){return '<section id="t'+i+'" style="padding:16px 0"><h2 class="cat">'+esc(x.t)+' <span class="lg-badge sm">'+x.lv+'</span></h2>'+rows(x.r)+'</section>';}).join('')):lvEmpty('كلمات مختارة');
     bindClear(); }); }
   function showSents(){ loadCur(function(){ renderLevels(); var g=data.sents.filter(byLv);
-    panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 0"><h2 class="cat">'+esc(x.t)+' <span class="lg-badge sm">'+x.lv+'</span></h2><div class="phrases">'+x.r.map(function(w){return '<div class="phrase"><div class="en lg-t" dir="ltr">'+esc(w[0])+'</div><div class="pron">'+esc(w[1])+'</div><div class="ar">'+esc(w[2])+'</div>'+say(w[0])+'</div>';}).join('')+'</div></section>';}).join(''):lvEmpty('جمل');
+    panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 0"><h2 class="cat">'+esc(x.t)+' <span class="lg-badge sm">'+x.lv+'</span></h2><div class="phrases">'+x.r.map(function(w){return '<div class="phrase lg-phrase"><div class="ar">'+esc(w[2])+'</div><div class="act">'+say(w[0])+'</div><div class="lg-wl"><div class="en lg-t" dir="ltr">'+esc(w[0])+'</div><div class="pron" dir="ltr">'+esc(w[1])+'</div></div></div>';}).join('')+'</div></section>';}).join(''):lvEmpty('جمل');
     bindClear(); }); }
   function showDlg(){ loadCur(function(){ renderLevels(); var g=data.dlgs.filter(byLv);
-    panel.innerHTML=g.length?g.map(function(d){ var who={},k=0; return '<div class="convo"><h3>'+esc(d.title)+' <span class="lg-badge sm">'+d.lv+'</span></h3>'+d.lines.map(function(l){ if(!(l[0] in who)) who[l[0]]=(k++)%2; return '<div class="bubble'+(who[l[0]]?' b':'')+'"><div class="av">'+esc(l[0].slice(0,1))+'</div><div class="body"><div class="who">'+esc(l[0])+'</div><div class="en lg-t" dir="ltr" style="text-align:start">'+esc(l[1])+'</div><div class="pron">'+esc(l[2])+'</div><div class="ar">'+esc(l[3])+'</div><div class="acts">'+say(l[1])+'</div></div></div>';}).join('')+'</div>';}).join(''):lvEmpty('محادثات');
+    panel.innerHTML=g.length?g.map(function(d){ var who={},k=0; return '<div class="convo"><h3>'+esc(d.title)+' <span class="lg-badge sm">'+d.lv+'</span></h3>'+d.lines.map(function(l){ if(!(l[0] in who)) who[l[0]]=(k++)%2; return '<div class="bubble'+(who[l[0]]?' b':'')+'"><div class="av">'+esc(l[0].slice(0,1))+'</div><div class="body"><div class="who">'+esc(l[0])+'</div><div class="lg-bgrid"><div class="lg-bright"><div class="ar">'+esc(l[3])+'</div><div class="acts">'+say(l[1])+'</div></div><div class="lg-bleft"><div class="en lg-t" dir="ltr">'+esc(l[1])+'</div><div class="pron" dir="ltr">'+esc(l[2])+'</div></div></div></div></div>';}).join('')+'</div>';}).join(''):lvEmpty('محادثات');
     bindClear(); }); }
 
   /* dictionary */
@@ -169,10 +169,10 @@
     function rowHtml(e,i){
       var pn=POSN[e.pos]||'', k=keyOf(e), on=mem[k]?1:0;
       return '<div class="lg-drow" data-i="'+i+'">'+
-        '<div class="lg-dcol"><div class="lg-dw" dir="ltr">'+(e.art?'<span class="lg-art">'+esc(e.art)+'</span> ':'')+esc(e.t)+(e.cur?' <span class="lg-badge ok sm">مختارة</span>':'')+'</div>'+
-        (e.pr?'<div class="lg-dpr" dir="ltr">'+esc(e.pr)+'</div>':'')+'</div>'+
         '<div class="lg-dm">'+esc(e.ar)+(e.en||pn?'<small>'+esc(e.en)+(e.en&&pn?' · ':'')+pn+'</small>':'')+'</div>'+
-        '<div class="lg-dacts">'+say((e.art?e.art+' ':'')+e.t)+'<button type="button" class="lg-mem lg-mk" data-k="'+esc(k)+'" data-lv="'+esc(e.lv||'')+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'محفوظة ✓':'حفظتها')+'</button></div></div>';
+        '<div class="lg-dacts">'+say((e.art?e.art+' ':'')+e.t)+'<button type="button" class="lg-mem lg-mk" data-k="'+esc(k)+'" data-lv="'+esc(e.lv||'')+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'محفوظة ✓':'حفظتها')+'</button></div>'+
+        '<div class="lg-dcol"><div class="lg-dw" dir="ltr">'+(e.art?'<span class="lg-art">'+esc(e.art)+'</span> ':'')+esc(e.t)+(e.cur?' <span class="lg-badge ok sm">مختارة</span>':'')+'</div>'+
+        (e.pr?'<div class="lg-dpr" dir="ltr">'+esc(e.pr)+'</div>':'')+'</div></div>';
     }
     function savePos(){ lsSet(posKey,{l:curLetter,r:rendered,t:Date.now()}); }
     function renderList(){
