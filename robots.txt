@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# حدّث السطر دا بعد ما الدومين يتحدد
-Sitemap: sitemap.xml
+Sitemap: https://hamadagaber42002-netizen.github.io/atakallam-site/sitemap.xml
