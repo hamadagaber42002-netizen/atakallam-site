@@ -56,19 +56,29 @@
     var host=document.getElementById('lg-levels'); if(!host) return;
     if(!data){ host.innerHTML=''; return; }
     var lv=data.levels||{};
-    var cards=LVCODES.map(function(k){
+    function stats(x){ return fmt(x.w)+' كلمة مختارة · '+fmt(x.s)+' جملة · '+fmt(x.d)+' محادثة'; }
+    function card(k){
       var x=lv[k]||{w:0,s:0,d:0,dict:0}, tot=x.w+x.dict, got=lvMemCount(k), pct=tot?Math.min(100,Math.round(got*100/tot)):0;
       var thin=(!x.s&&!x.d)?'<span class="lg-lv-thin">مفيش جمل ولا محادثات في المستوى ده لسه — القاموس فيه '+fmt(x.dict)+' كلمة</span>':'';
       return '<button type="button" class="lg-lv'+(curLv===k?' on':'')+'" data-lv="'+k+'" aria-pressed="'+(curLv===k?'true':'false')+'">'+
         '<span class="lg-lv-top"><span class="lg-lv-code">'+k+'</span><span class="lg-lv-name">'+LVNAME[k]+'</span></span>'+
-        '<span class="lg-lv-stats">'+fmt(x.w)+' كلمة مختارة · '+fmt(x.s)+' جملة · '+fmt(x.d)+' محادثة</span>'+
+        '<span class="lg-lv-stats">'+stats(x)+'</span>'+
         '<span class="lg-lv-dict">قاموس '+fmt(x.dict)+' كلمة</span>'+thin+
         '<span class="lg-lv-bar" aria-hidden="true"><i style="width:'+pct+'%"></i></span>'+
         '<span class="lg-lv-pct">حفظت '+fmt(got)+' من '+fmt(tot)+'</span></button>';
-    }).join('');
-    host.innerHTML='<div class="lg-lv-head"><h2>المستويات</h2><p>اختار مستواك الأول، وبعدها كل قسم تحت بيتصفّى على المستوى ده. الكلمات مرتبة من الأسهل والأشيع للأصعب.</p></div>'+
-      '<div class="lg-lv-grid">'+cards+'</div>'+
-      '<p class="lg-lv-all"><button type="button" class="chip'+(curLv?'':' on')+'" data-lv="">كل المستويات</button><span class="lg-lv-hint">التقسيم تقريبي: A1 أشيع 600 كلمة، وبعدها A2 وB1 وB2 وC1 وC2 على حسب التكرار، و«نادرة» للكلمات اللي برّه قوائم التكرار الشائعة.</span></p>';
+    }
+    var a1=lv.A1||{w:0,s:0,d:0,dict:0};
+    var start='<button type="button" class="lg-start-box'+(curLv==='A1'?' on':'')+'" data-lv="A1" aria-pressed="'+(curLv==='A1'?'true':'false')+'">'+
+      '<span class="lg-start-q">هتبدأ من الصفر؟</span>'+
+      '<span class="lg-start-cta">اضغط هنا <span aria-hidden="true">←</span></span>'+
+      '<span class="lg-start-sub">هنمشيك من أول مستوى (A1): '+stats(a1)+'، وقاموس '+fmt(a1.dict)+' كلمة.</span></button>';
+    var chosen=curLv?('المستوى المختار دلوقتي: <b>'+curLv+' — '+LVNAME[curLv]+'</b>. تقدر تغيّره في أي وقت من غير ما تفقد اللي حفظته.'):'لسه مختارتش مستوى، فكل المستويات ظاهرة تحت. اختار مستواك وهنفتكر اختيارك في الزيارة الجاية.';
+    host.innerHTML='<div class="lg-lv-head"><h2>المستويات</h2><p>كل مستوى لوحده: كلمات وجمل ومحادثات وقاموس. المستويات كلها مفتوحة، واختيارك بيتحفظ.</p></div>'+
+      '<div class="lg-start"><div class="lg-start-col">'+start+'</div>'+
+      '<div class="lg-start-col"><div class="lg-start-h">أو اختار مستواك<span>لو مش مبتدئ، اقفز على المستوى اللي يناسبك — من A2 لـ C2 و«نادرة».</span></div>'+
+      '<div class="lg-lv-grid">'+LVCODES.map(card).join('')+'</div></div></div>'+
+      '<p class="lg-lv-all"><button type="button" class="chip'+(curLv?'':' on')+'" data-lv="">كل المستويات</button><span class="lg-lv-hint">'+chosen+'</span></p>'+
+      '<p class="lg-lv-hint lg-lv-note">إزاي اتقسمت المستويات: A1 أشيع 600 كلمة، وبعدها A2 وB1 وB2 وC1 وC2 على حسب تكرار الكلمة في الكلام اليومي، و«نادرة» للكلمات اللي برّه قوائم التكرار الشائعة. التقسيم تقريبي، والمحتوى المختار متوزّع عليه بالمنهج.</p>';
     host.onclick=function(ev){ var b=ev.target.closest('[data-lv]'); if(!b) return; setLv(b.getAttribute('data-lv')||null); };
   }
   function setLv(k){
