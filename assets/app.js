@@ -5,6 +5,11 @@
   /* ---- mobile nav ---- */
   var burger = document.querySelector('.burger');
   var nav = document.getElementById('site-nav');
+  if (nav && !nav.querySelector('a[href="languages.html"]')){
+    var lgA = document.createElement('a'); lgA.href = 'languages.html'; lgA.textContent = 'اللغات';
+    var wl = nav.querySelector('a[href="words.html"]');
+    if (wl && wl.nextSibling) nav.insertBefore(lgA, wl.nextSibling); else nav.appendChild(lgA);
+  }
   if (burger && nav){
     burger.addEventListener('click', function(){
       var open = nav.classList.toggle('open');
@@ -32,8 +37,9 @@
     if (!synth){ if (btn) btn.title = 'الصوت مش متاح على المتصفح دا'; return; }
     try { synth.cancel(); } catch(e){}
     var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US'; u.rate = 0.9;
-    var v = pick('en-US') || pick('en-GB'); if (v) u.voice = v;
+    var lg = (btn && btn.getAttribute('data-lang')) || 'en-US';
+    u.lang = lg; u.rate = 0.9;
+    var v = pick(lg) || (lg === 'en-US' ? pick('en-GB') : null); if (v) u.voice = v;
     if (btn){
       if (current) current.classList.remove('playing');
       current = btn; btn.classList.add('playing');
