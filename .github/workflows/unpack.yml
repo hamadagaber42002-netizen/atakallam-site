@@ -10,11 +10,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          cat chunk_0 chunk_1 chunk_2 chunk_3 chunk_4 | tr -d '\n' | base64 -d > a.zip
-          unzip -o a.zip -x '__MACOSX/*'
-          rm -f a.zip chunk_* go.txt
+          cat $(ls pk_* | sort) | tr -d '\n' | base64 -d | tar xJ
+          rm -f pk_* go.txt
           git config user.name bot
           git config user.email bot@users.noreply.github.com
           git add -A
-          git commit -m 'Add site files'
+          git commit -m 'Add language pages and dictionaries'
           git push
