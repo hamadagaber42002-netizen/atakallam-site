@@ -6,61 +6,192 @@
   var L=null; for(var i=0;i<LANGS.length;i++) if(LANGS[i].c===code) L=LANGS[i];
   var SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 8.6a4.5 4.5 0 0 1 0 6.8l-1-1.2a3.2 3.2 0 0 0 0-4.4l1-1.2z"/><path d="M18.8 6a8 8 0 0 1 0 12l-1-1.2a6.6 6.6 0 0 0 0-9.6l1-1.2z"/></svg>';
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function lsGet(k,d){ try{ var v=window.localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+  function lsSet(k,v){ try{ window.localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
   function setHead(t,l){document.getElementById('lg-title').textContent=t;document.getElementById('lg-lede').textContent=l;document.getElementById('lg-crumb').textContent=t.replace(/^.*؟ /,'');document.title=t+' — أتكلم';}
   if(!L){ setHead('اللغة مش موجودة','اختار لغة من صفحة اللغات.'); root.innerHTML='<a class="btn btn-primary" href="languages.html">كل اللغات</a>'; return; }
-  var tag='<span class="lg-nat" dir="auto">'+esc(L.nat)+'</span>';
   if(!L.ready){
     setHead(L.ar,'');
     document.getElementById('lg-lede').innerHTML='اللغة '+esc(L.ar)+' ('+esc(L.nat)+') قريباً على أتكلم.';
     root.innerHTML='<div class="tip" style="margin-bottom:18px"><strong>قريباً.</strong> محتوى اللغة دي لسه متجهزش، ومش هنعرض كلمات أو جمل غير مراجعة. الأقسام الأربعة هتظهر هنا لما تبقى جاهزة.</div><div class="chips lg-tabs"><span class="chip lg-off">قاموس <small>قريباً</small></span><span class="chip lg-off">كلمات <small>قريباً</small></span><span class="chip lg-off">جمل <small>قريباً</small></span><span class="chip lg-off">محادثات <small>قريباً</small></span></div><p><a class="btn btn-ghost" href="languages.html">رجوع لكل اللغات</a></p>';
     return;
   }
+
   var n=L.n, fmt=function(x){return x.toLocaleString('en-US');};
-  setHead(L.ar,'قاموس فيه '+fmt(n.dict)+' كلمة بمعانيها العربية، و'+n.words+' كلمة مختارة بالمواضيع، و'+n.sents+' جملة، و'+n.dlgs+' محادثات.');
-  var tabs=[['dict','قاموس'],['words','كلمات'],['sents','جمل'],['dlg','محادثات']];
-  root.innerHTML='<div class="chips lg-tabs" role="tablist">'+tabs.map(function(t){return '<button type="button" class="chip" role="tab" data-tab="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div><div id="lg-panel"></div>'+
-   '<p class="lg-note">القاموس مبني على بيانات <a href="https://www.wiktionary.org/" rel="noopener">Wiktionary</a> عبر <a href="https://kaikki.org/" rel="noopener">kaikki.org</a> (Wiktextract)، ومرخّص CC BY-SA 4.0. المعاني العربية مأخوذة من جداول الترجمة في Wiktionary وممكن يكون فيها أخطاء. «كلمات» و«جمل» و«محادثات» مكتوبة ومراجعة يدوياً.</p>';
-  var panel=document.getElementById('lg-panel'), cur=null, data=null, dict=null, dictState='idle';
-  function say(t,btn){ return '<button type="button" class="spk" data-say="'+esc(t)+'" data-lang="'+L.tts+'" aria-label="اسمع" title="اسمع">'+SVG+'</button>'; }
-  function loadCur(cb){ if(data) return cb(); fetch('assets/lang/'+L.c+'.json').then(function(r){return r.json();}).then(function(d){data=d;cb();}).catch(function(){panel.innerHTML='<div class="tip">مقدرناش نحمّل المحتوى. جرّب تاني لما النت يرجع.</div>';}); }
-  function rows(list){ return '<div class="table">'+list.map(function(w){return '<div class="row"><div class="en lg-t" dir="ltr">'+esc(w[0])+'</div><div class="pron">'+esc(w[1])+'</div><div class="ar">'+esc(w[2])+'</div>'+say(w[0])+'</div>';}).join('')+'</div>'; }
-  function showWords(){ loadCur(function(){ var g=data.words; panel.innerHTML='<nav class="toc lg-toc" aria-label="المواضيع">'+g.map(function(x,i){return '<a href="#t'+i+'">'+esc(x.t)+' <span class="lg-cnt">('+x.r.length+')</span></a>';}).join('')+'</nav>'+g.map(function(x,i){return '<section id="t'+i+'" style="padding:16px 0"><h2 class="cat">'+esc(x.t)+'</h2>'+rows(x.r)+'</section>';}).join(''); }); }
-  function showSents(){ loadCur(function(){ var g=data.sents; panel.innerHTML=g.map(function(x){return '<section style="padding:12px 0">'+(g.length>1?'<h2 class="cat">'+esc(x.t)+'</h2>':'')+'<div class="phrases">'+x.r.map(function(w){return '<div class="phrase"><div class="en lg-t" dir="ltr">'+esc(w[0])+'</div><div class="pron">'+esc(w[1])+'</div><div class="ar">'+esc(w[2])+'</div>'+say(w[0])+'</div>';}).join('')+'</div></section>';}).join(''); }); }
-  function showDlg(){ loadCur(function(){ panel.innerHTML=data.dlgs.map(function(d){ var who={},k=0; return '<div class="convo"><h3>'+esc(d.title)+'</h3>'+d.lines.map(function(l){ if(!(l[0] in who)) who[l[0]]=(k++)%2; return '<div class="bubble'+(who[l[0]]?' b':'')+'"><div class="av">'+esc(l[0].slice(0,1))+'</div><div class="body"><div class="who">'+esc(l[0])+'</div><div class="en lg-t" dir="ltr" style="text-align:start">'+esc(l[1])+'</div><div class="pron">'+esc(l[2])+'</div><div class="ar">'+esc(l[3])+'</div><div class="acts">'+say(l[1])+'</div></div></div>';}).join('')+'</div>';}).join(''); }); }
-  /* dictionary */
   var AR=/[\u064B-\u065F\u0670\u0640]/g;
   function normAr(s){return s.replace(AR,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');}
   function normT(s){return s.replace(/\u0301/g,'').toLowerCase();}
   var ART=/^(der|die|das) /;
   var POSN={n:'اسم',v:'فعل',a:'صفة',d:'ظرف',p:'حرف جر',r:'ضمير',c:'أداة ربط',i:'تعجب',u:'رقم',f:'عبارة',t:'أداة',l:'أداة',x:''};
+  var ALPHA={en:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',de:'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',ru:'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'};
+  var LVCODES=['A1','A2','B1','B2','C1','C2','N'];
+  var LVNAME={A1:'مبتدئ أول',A2:'مبتدئ',B1:'متوسط',B2:'متوسط متقدم',C1:'متقدم',C2:'إتقان',N:'كلمات نادرة'};
+  var PER=120;
+
+  var data=null, dict=null, groups=null, letters=null, dictScroll=null, cur='dict';
+  var mem=lsGet('atk.dict.mem.'+L.c,{});
+  if(!mem||typeof mem!=='object'||Array.isArray(mem)) mem={};
+  var curLv=lsGet('atk.lv.'+L.c,null);
+  if(curLv&&!LVNAME[curLv]) curLv=null;
+  var urlLv=(new URLSearchParams(location.search).get('lv')||'').toUpperCase();
+  if(LVNAME[urlLv]) curLv=urlLv;
+
+  function saveMem(){ lsSet('atk.dict.mem.'+L.c,mem); }
+  function lvMemCount(k){ var c=0; for(var key in mem){ if(mem[key]===k) c++; } return c; }
+  function byLv(x){ return !curLv || x.lv===curLv; }
+  function lvTag(){ return curLv?' · مستوى '+curLv:''; }
+
+  setHead(L.ar,'قاموس فيه '+fmt(n.dict)+' كلمة بمعانيها العربية، و'+n.words+' كلمة مختارة بالمواضيع، و'+n.sents+' جملة، و'+n.dlgs+' محادثة.');
+  var tabs=[['dict','قاموس'],['words','كلمات'],['sents','جمل'],['dlg','محادثات']];
+  root.innerHTML='<section id="lg-levels" class="lg-levels"></section>'+
+    '<div class="chips lg-tabs" role="tablist">'+tabs.map(function(t){return '<button type="button" class="chip" role="tab" data-tab="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div><div id="lg-panel"></div>'+
+    '<p class="lg-note">القاموس مبني على بيانات <a href="https://www.wiktionary.org/" rel="noopener">Wiktionary</a> عبر <a href="https://kaikki.org/" rel="noopener">kaikki.org</a> (Wiktextract)، ومرخّص CC BY-SA 4.0. المعاني العربية مأخوذة من جداول الترجمة في Wiktionary وممكن يكون فيها أخطاء. تقسيم المستويات مبني على تكرار الكلمة في الكلام اليومي (قوائم تكرار مفتوحة المصدر) — يعني تقريبي وبيمشي على الشائع الأول. «كلمات» و«جمل» و«محادثات» مكتوبة ومراجعة يدوياً.</p>';
+  var panel=document.getElementById('lg-panel');
+
+  function say(t){ return '<button type="button" class="spk" data-say="'+esc(t)+'" data-lang="'+L.tts+'" aria-label="اسمع" title="اسمع">'+SVG+'</button>'; }
+  function loadCur(cb){ if(data) return cb(); fetch('assets/lang/'+L.c+'.json').then(function(r){return r.json();}).then(function(d){data=d;cb();}).catch(function(){panel.innerHTML='<div class="tip">مقدرناش نحمّل المحتوى. جرّب تاني لما النت يرجع.</div>';}); }
+
+  /* levels */
+  function renderLevels(){
+    var host=document.getElementById('lg-levels'); if(!host) return;
+    if(!data){ host.innerHTML=''; return; }
+    var lv=data.levels||{};
+    var cards=LVCODES.map(function(k){
+      var x=lv[k]||{w:0,s:0,d:0,dict:0}, tot=x.w+x.dict, got=lvMemCount(k), pct=tot?Math.min(100,Math.round(got*100/tot)):0;
+      var thin=(!x.s&&!x.d)?'<span class="lg-lv-thin">مفيش جمل ولا محادثات في المستوى ده لسه — القاموس فيه '+fmt(x.dict)+' كلمة</span>':'';
+      return '<button type="button" class="lg-lv'+(curLv===k?' on':'')+'" data-lv="'+k+'" aria-pressed="'+(curLv===k?'true':'false')+'">'+
+        '<span class="lg-lv-top"><span class="lg-lv-code">'+k+'</span><span class="lg-lv-name">'+LVNAME[k]+'</span></span>'+
+        '<span class="lg-lv-stats">'+fmt(x.w)+' كلمة مختارة · '+fmt(x.s)+' جملة · '+fmt(x.d)+' محادثة</span>'+
+        '<span class="lg-lv-dict">قاموس '+fmt(x.dict)+' كلمة</span>'+thin+
+        '<span class="lg-lv-bar" aria-hidden="true"><i style="width:'+pct+'%"></i></span>'+
+        '<span class="lg-lv-pct">حفظت '+fmt(got)+' من '+fmt(tot)+'</span></button>';
+    }).join('');
+    host.innerHTML='<div class="lg-lv-head"><h2>المستويات</h2><p>اختار مستواك الأول، وبعدها كل قسم تحت بيتصفّى على المستوى ده. الكلمات مرتبة من الأسهل والأشيع للأصعب.</p></div>'+
+      '<div class="lg-lv-grid">'+cards+'</div>'+
+      '<p class="lg-lv-all"><button type="button" class="chip'+(curLv?'':' on')+'" data-lv="">كل المستويات</button><span class="lg-lv-hint">التقسيم تقريبي: A1 أشيع 600 كلمة، وبعدها A2 وB1 وB2 وC1 وC2 على حسب التكرار، و«نادرة» للكلمات اللي برّه قوائم التكرار الشائعة.</span></p>';
+    host.onclick=function(ev){ var b=ev.target.closest('[data-lv]'); if(!b) return; setLv(b.getAttribute('data-lv')||null); };
+  }
+  function setLv(k){
+    curLv=k||null; lsSet('atk.lv.'+L.c,curLv); renderLevels(); go(cur);
+    var t=document.querySelector('.lg-tabs'); if(t) t.scrollIntoView({block:'start'});
+  }
+
+  /* curated tabs */
+  function rows(list){ return '<div class="table">'+list.map(function(w){return '<div class="row"><div class="en lg-t" dir="ltr">'+esc(w[0])+'</div><div class="pron">'+esc(w[1])+'</div><div class="ar">'+esc(w[2])+'</div>'+say(w[0])+'</div>';}).join('')+'</div>'; }
+  function lvEmpty(what){ return '<div class="tip">مفيش '+what+' في مستوى '+(curLv||'')+' لسه. اختار مستوى تاني من فوق، أو <button type="button" class="btn btn-ghost btn-sm" id="lg-clear">شوف كل المستويات</button></div>'; }
+  function bindClear(){ var b=document.getElementById('lg-clear'); if(b) b.onclick=function(){ setLv(null); }; }
+  function showWords(){ loadCur(function(){ renderLevels(); var g=data.words.filter(byLv);
+    panel.innerHTML=g.length?('<nav class="toc lg-toc" aria-label="المواضيع">'+g.map(function(x,i){return '<a href="#t'+i+'">'+esc(x.t)+' <span class="lg-cnt">('+x.r.length+')</span></a>';}).join('')+'</nav>'+g.map(function(x,i){return '<section id="t'+i+'" style="padding:16px 0"><h2 class="cat">'+esc(x.t)+' <span class="lg-badge sm">'+x.lv+'</span></h2>'+rows(x.r)+'</section>';}).join('')):lvEmpty('كلمات مختارة');
+    bindClear(); }); }
+  function showSents(){ loadCur(function(){ renderLevels(); var g=data.sents.filter(byLv);
+    panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 0"><h2 class="cat">'+esc(x.t)+' <span class="lg-badge sm">'+x.lv+'</span></h2><div class="phrases">'+x.r.map(function(w){return '<div class="phrase"><div class="en lg-t" dir="ltr">'+esc(w[0])+'</div><div class="pron">'+esc(w[1])+'</div><div class="ar">'+esc(w[2])+'</div>'+say(w[0])+'</div>';}).join('')+'</div></section>';}).join(''):lvEmpty('جمل');
+    bindClear(); }); }
+  function showDlg(){ loadCur(function(){ renderLevels(); var g=data.dlgs.filter(byLv);
+    panel.innerHTML=g.length?g.map(function(d){ var who={},k=0; return '<div class="convo"><h3>'+esc(d.title)+' <span class="lg-badge sm">'+d.lv+'</span></h3>'+d.lines.map(function(l){ if(!(l[0] in who)) who[l[0]]=(k++)%2; return '<div class="bubble'+(who[l[0]]?' b':'')+'"><div class="av">'+esc(l[0].slice(0,1))+'</div><div class="body"><div class="who">'+esc(l[0])+'</div><div class="en lg-t" dir="ltr" style="text-align:start">'+esc(l[1])+'</div><div class="pron">'+esc(l[2])+'</div><div class="ar">'+esc(l[3])+'</div><div class="acts">'+say(l[1])+'</div></div></div>';}).join('')+'</div>';}).join(''):lvEmpty('محادثات');
+    bindClear(); }); }
+
+  /* dictionary */
+  function foldKey(s){
+    var c=s.charAt(0);
+    if(L.c==='de') c=c.replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss');
+    return c.toUpperCase().charAt(0);
+  }
   function buildDict(cb){
-    if(dict) return cb();
-    dictState='loading';
+    if(dict){ rebuildGroups(); return cb(); }
     var p1=new Promise(function(res){loadCur(res);});
     var p2=fetch('assets/dict/dict-'+L.c+'.json').then(function(r){return r.json();});
     Promise.all([p1,p2]).then(function(v){
-      var raw=v[1], out=[], seen={};
-      data.words.forEach(function(g){g.r.forEach(function(w){ var bare=normT(w[0].replace(ART,'')); seen[bare]=1; out.push({t:w[0],art:'',pr:w[1],ar:w[2],en:'',pos:'',cur:1,nt:bare,na:normAr(w[2]),ne:''}); });});
-      raw.forEach(function(e){ var nt=normT(e[0]); if(seen[nt]) return; out.push({t:e[0],art:e[1],pr:e[2],ar:e[3],en:e[4],pos:e[5],cur:0,nt:nt,na:normAr(e[3]),ne:e[4].toLowerCase()}); });
-      dict=out; dictState='ready'; cb();
-    }).catch(function(){ dictState='idle'; panel.innerHTML='<div class="tip">مقدرناش نحمّل القاموس. جرّب تاني لما النت يرجع.</div>'; });
+      var raw=v[1], lvs=data.lvstr||'', out=[], seen={};
+      data.words.forEach(function(g){g.r.forEach(function(w){ var bare=normT(w[0].replace(ART,'')); seen[bare]=1; out.push({t:w[0],art:'',pr:w[1],ar:w[2],en:'',pos:'',cur:1,lv:g.lv||'A2',nt:bare,na:normAr(w[2]),ne:''}); });});
+      raw.forEach(function(e,i){ var nt=normT(e[0]); if(seen[nt]) return; var c=lvs.charAt(i)||'7'; out.push({t:e[0],art:e[1],pr:e[2],ar:e[3],en:e[4],pos:e[5],cur:0,lv:LVCODES[(parseInt(c,10)||7)-1],nt:nt,na:normAr(e[3]),ne:(e[4]||'').toLowerCase()}); });
+      var loc=L.c==='ru'?'ru':(L.c==='de'?'de':'en');
+      out.sort(function(a,b){ return a.nt.localeCompare(b.nt,loc); });
+      dict=out; rebuildGroups(); cb();
+    }).catch(function(){ panel.innerHTML='<div class="tip">مقدرناش نحمّل القاموس. جرّب تاني لما النت يرجع.</div>'; });
+  }
+  function rebuildGroups(){
+    groups={};
+    var src=curLv?dict.filter(function(e){return e.lv===curLv;}):dict;
+    src.forEach(function(e){ var k=foldKey(e.nt); (groups[k]||(groups[k]=[])).push(e); });
+    var order=(ALPHA[L.c]||ALPHA.en).split('');
+    var extra=Object.keys(groups).filter(function(k){ return order.indexOf(k)<0; }).sort();
+    letters=order.concat(extra);
   }
   function showDict(){
-    panel.innerHTML='<div class="lg-search"><input id="lg-q" type="search" autocomplete="off" placeholder="اكتب كلمة بالعربي أو بـ'+esc(L.ar.replace(/^ال/,''))+'…" aria-label="ابحث في القاموس"><div id="lg-meta" class="lg-meta">بنحمّل القاموس (حوالي 2 ميجا)…</div></div><div id="lg-res"></div>';
-    var q=document.getElementById('lg-q'), res=document.getElementById('lg-res'), meta=document.getElementById('lg-meta'), shown=60, timer=null;
-    function render(){
+    panel.innerHTML='<div class="lg-search"><input id="lg-q" type="search" autocomplete="off" placeholder="دوّر في القاموس (اختياري) — أو اتصفّح تحت" aria-label="ابحث في القاموس"><div id="lg-meta" class="lg-meta">بنحمّل القاموس (حوالي 2 ميجا)…</div></div>'+
+      '<div class="lg-toolbar"><button type="button" id="lg-hide" class="lg-mem" aria-pressed="false">إخفاء المحفوظة</button><span id="lg-memc" class="lg-memcount"></span></div>'+
+      '<nav id="lg-alpha" class="lg-alpha" aria-label="حروف اللغة" hidden></nav>'+
+      '<div id="lg-pos" class="lg-pos" hidden></div>'+
+      '<div id="lg-res"></div>';
+    var q=document.getElementById('lg-q'), res=document.getElementById('lg-res'), meta=document.getElementById('lg-meta'),
+        alpha=document.getElementById('lg-alpha'), pos=document.getElementById('lg-pos'),
+        hideBtn=document.getElementById('lg-hide'), memc=document.getElementById('lg-memc');
+    var posKey='atk.dict.pos.'+L.c+'.'+(curLv||'all');
+    var saved=lsGet(posKey,null);
+    var hideMem=lsGet('atk.dict.hidemem.'+L.c,false)===true;
+    var curLetter=null, rendered=PER, mode='browse', resumed='', timer=null, shownS=60;
+
+    function keyOf(e){ return e.nt+'|'+e.ar; }
+    function listFor(){ var arr=(groups&&groups[curLetter])||[]; if(!hideMem) return arr; return arr.filter(function(e){ return !mem[keyOf(e)]; }); }
+    function offsetBefore(k){ var t=0; for(var i=0;i<letters.length;i++){ if(letters[i]===k) break; t+=(groups[letters[i]]||[]).length; } return t; }
+    function paintMem(){
+      var c=Object.keys(mem).length;
+      memc.textContent=c?('حفظت '+fmt(c)+' كلمة'):'لسه محفظتش ولا كلمة — دوس «حفظتها» على أي كلمة.';
+      hideBtn.setAttribute('aria-pressed',hideMem?'true':'false');
+      hideBtn.textContent=hideMem?'وريني المحفوظة':'إخفاء المحفوظة';
+      hideBtn.disabled=c?false:true;
+    }
+    function paintAlpha(){
+      alpha.hidden=false;
+      alpha.innerHTML=letters.map(function(k){ var c=(groups[k]||[]).length;
+        return '<button type="button" data-l="'+esc(k)+'" dir="auto"'+(c?'':' disabled')+(k===curLetter?' class="on" aria-current="true"':'')+'>'+esc(k)+'<small>'+fmt(c)+'</small></button>';
+      }).join('');
+    }
+    function paintPos(arr){
+      pos.hidden=false;
+      var start=offsetBefore(curLetter), shown=Math.min(rendered,arr.length), total=0;
+      for(var i=0;i<letters.length;i++) total+=(groups[letters[i]]||[]).length;
+      var hid=0; if(hideMem) hid=(groups[curLetter]||[]).length-arr.length;
+      pos.innerHTML='<span>حرف <b dir="auto">'+esc(curLetter)+'</b> · بتشوف <b>'+fmt(shown)+'</b> من <b>'+fmt(arr.length)+'</b> كلمة'+(hid?' <small>(و'+fmt(hid)+' محفوظة مخفية)</small>':'')+'</span>'+
+        '<span>في المستوى'+(curLv?' '+curLv:' كله')+': كلمة <b>'+fmt(Math.min(start+shown,total))+'</b> من <b>'+fmt(total)+'</b></span>'+(resumed?'<span>'+esc(resumed)+'</span>':'');
+    }
+    function rowHtml(e,i){
+      var pn=POSN[e.pos]||'', k=keyOf(e), on=mem[k]?1:0;
+      return '<div class="lg-drow" data-i="'+i+'">'+
+        '<div class="lg-dcol"><div class="lg-dw" dir="ltr">'+(e.art?'<span class="lg-art">'+esc(e.art)+'</span> ':'')+esc(e.t)+(e.cur?' <span class="lg-badge ok sm">مختارة</span>':'')+'</div>'+
+        (e.pr?'<div class="lg-dpr" dir="ltr">'+esc(e.pr)+'</div>':'')+'</div>'+
+        '<div class="lg-dm">'+esc(e.ar)+(e.en||pn?'<small>'+esc(e.en)+(e.en&&pn?' · ':'')+pn+'</small>':'')+'</div>'+
+        '<div class="lg-dacts">'+say((e.art?e.art+' ':'')+e.t)+'<button type="button" class="lg-mem lg-mk" data-k="'+esc(k)+'" data-lv="'+esc(e.lv||'')+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'محفوظة ✓':'حفظتها')+'</button></div></div>';
+    }
+    function savePos(){ lsSet(posKey,{l:curLetter,r:rendered,t:Date.now()}); }
+    function renderList(){
+      var arr=listFor(), slice=arr.slice(0,rendered);
+      var h='<div class="lg-dlist">'+slice.map(rowHtml).join('')+'</div>';
+      if(arr.length>rendered) h+='<p style="text-align:center;margin:14px 0"><button type="button" class="btn btn-ghost btn-sm" id="lg-more">عرض '+fmt(Math.min(PER,arr.length-rendered))+' كلمة كمان</button></p>';
+      else h+='<p class="lg-meta" style="text-align:center">خلص حرف <span dir="auto">'+esc(curLetter)+'</span> — '+fmt(arr.length)+' كلمة. اختار حرف تاني من فوق.</p>';
+      res.innerHTML=h;
+      var m=document.getElementById('lg-more'); if(m) m.onclick=function(){ rendered+=PER; renderList(); savePos(); };
+      paintPos(arr);
+    }
+    function pickLetter(k){ curLetter=k; rendered=PER; resumed=''; paintAlpha(); renderList(); savePos(); }
+    function enterBrowse(){
+      mode='browse'; alpha.hidden=false; pos.hidden=false;
+      meta.textContent=fmt(dict.length)+' كلمة في القاموس'+(curLv?' — بتشوف مستوى '+curLv:'')+'. اتصفّح بالحروف، أو استخدم خانة البحث لو عايز كلمة معينة.';
+      renderList();
+    }
+    function searchNow(){
       var s=q.value.trim();
-      if(!dict) return;
-      if(!s){ meta.textContent=fmt(dict.length)+' كلمة في القاموس. اكتب عشان تدوّر.'; res.innerHTML=''; return; }
-      var isAr=/[\u0600-\u06FF]/.test(s), ns=isAr?normAr(s):normT(s).replace(ART,''), hits=[];
-      for(var i=0;i<dict.length;i++){
-        var e=dict[i], r=-1;
+      if(!s){ enterBrowse(); return; }
+      mode='search'; alpha.hidden=true; pos.hidden=true;
+      var isAr=/[\u0600-\u06FF]/.test(s), ns=isAr?normAr(s):normT(s).replace(ART,''), hits=[], src=curLv?dict.filter(function(e){return e.lv===curLv;}):dict;
+      for(var i=0;i<src.length;i++){
+        var e=src[i], r=-1;
         if(isAr){
           if(e.na.indexOf(ns)<0) continue;
           var ps=e.na.split(' ، ');
-          for(var k=0;k<ps.length;k++){ var pj=ps[k].indexOf(ns), pr=-1;
-            if(pj===0) pr=(ps[k].length===ns.length)?(k===0?0:1):2;
-            else if(pj>0) pr=(ps[k].charAt(pj-1)===' ')?3:4;
+          for(var k2=0;k2<ps.length;k2++){ var pj=ps[k2].indexOf(ns), pr=-1;
+            if(pj===0) pr=(ps[k2].length===ns.length)?(k2===0?0:1):2;
+            else if(pj>0) pr=(ps[k2].charAt(pj-1)===' ')?3:4;
             if(pr>=0&&(r<0||pr<r)) r=pr; }
         } else {
           var f=e.nt, j=f.indexOf(ns);
@@ -71,19 +202,48 @@
         if(r>=0) hits.push([r,e.cur?0:1,e]);
       }
       hits.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||a[2].t.length-b[2].t.length;});
-      meta.textContent=hits.length?('لقينا '+fmt(hits.length)+' نتيجة'+(hits.length>shown?' (بنعرض أول '+shown+')':'')):'مفيش نتيجة. جرّب كتابة تانية.';
-      var h='<div class="table">'+hits.slice(0,shown).map(function(x){var e=x[2]; var pos=POSN[e.pos]||''; return '<div class="row"><div class="en lg-t" dir="ltr">'+(e.art?'<span class="lg-art">'+e.art+'</span> ':'')+esc(e.t)+(e.cur?' <span class="lg-badge ok sm">مختارة</span>':'')+'</div><div class="pron">'+esc(e.pr)+'</div><div class="ar">'+esc(e.ar)+(e.en||pos?'<small class="lg-sub">'+esc(e.en)+(e.en&&pos?' · ':'')+pos+'</small>':'')+'</div>'+say((e.art?e.art+' ':'')+e.t)+'</div>';}).join('')+'</div>';
-      if(hits.length>shown) h+='<p style="text-align:center"><button type="button" class="btn btn-ghost btn-sm" id="lg-more">عرض المزيد</button></p>';
+      meta.textContent=hits.length?('لقينا '+fmt(hits.length)+' نتيجة'+(curLv?' في مستوى '+curLv:'')+(hits.length>shownS?' (بنعرض أول '+shownS+')':'')+'. امسح البحث عشان ترجع للتصفّح.'):'مفيش نتيجة'+(curLv?' في المستوى ده':'')+'. جرّب كتابة تانية، أو امسح البحث واتصفّح بالحروف.';
+      var h='<div class="lg-dlist">'+hits.slice(0,shownS).map(function(x,i){return rowHtml(x[2],i);}).join('')+'</div>';
+      if(hits.length>shownS) h+='<p style="text-align:center;margin:14px 0"><button type="button" class="btn btn-ghost btn-sm" id="lg-more-s">عرض المزيد</button></p>';
       res.innerHTML=h;
-      var m=document.getElementById('lg-more'); if(m) m.onclick=function(){shown+=120;render();};
+      var ms=document.getElementById('lg-more-s'); if(ms) ms.onclick=function(){ shownS+=120; searchNow(); };
     }
-    q.addEventListener('input',function(){shown=60;clearTimeout(timer);timer=setTimeout(render,120);});
-    buildDict(function(){ if(cur==='dict'){ render(); q.focus({preventScroll:true}); } });
+    res.addEventListener('click',function(ev){
+      var b=ev.target.closest('.lg-mk'); if(!b) return;
+      var k=b.getAttribute('data-k'), on=b.getAttribute('aria-pressed')==='true';
+      if(on){ delete mem[k]; } else { mem[k]=b.getAttribute('data-lv')||''; }
+      b.setAttribute('aria-pressed',on?'false':'true'); b.textContent=on?'حفظتها':'محفوظة ✓';
+      saveMem(); paintMem(); renderLevels();
+    });
+    alpha.addEventListener('click',function(ev){
+      var b=ev.target.closest('[data-l]'); if(!b||b.disabled) return;
+      pickLetter(b.getAttribute('data-l'));
+      var t=document.getElementById('lg-res'); if(t) t.scrollIntoView({block:'start'});
+    });
+    hideBtn.addEventListener('click',function(){ hideMem=!hideMem; lsSet('atk.dict.hidemem.'+L.c,hideMem); paintMem(); if(mode==='browse') renderList(); });
+    q.addEventListener('input',function(){ shownS=60; clearTimeout(timer); timer=setTimeout(searchNow,140); });
+    if(dictScroll) window.removeEventListener('scroll',dictScroll);
+    dictScroll=function(){
+      if(mode!=='browse'||!dict) return;
+      var arr=listFor();
+      if(rendered>=arr.length) return;
+      if(window.innerHeight+window.pageYOffset>=document.documentElement.scrollHeight-700){ rendered+=PER; renderList(); savePos(); }
+    };
+    window.addEventListener('scroll',dictScroll,{passive:true});
+    buildDict(function(){
+      if(cur!=='dict') return;
+      renderLevels();
+      if(saved&&saved.l&&groups[saved.l]){ curLetter=saved.l; rendered=Math.max(PER,saved.r||PER); resumed='كمّلت من حرف '+saved.l+' زي ما وقفت المرة اللي فاتت.'; }
+      else { var first=letters.filter(function(k){ return (groups[k]||[]).length; })[0]; curLetter=first; rendered=PER; }
+      paintMem(); paintAlpha(); enterBrowse();
+    });
   }
+
   function go(t){
     cur=t; var bs=root.querySelectorAll('.lg-tabs .chip'); for(var i=0;i<bs.length;i++){var on=bs[i].getAttribute('data-tab')===t; bs[i].classList.toggle('on',on); bs[i].setAttribute('aria-selected',on?'true':'false');}
     if(t==='dict') showDict(); else if(t==='words') showWords(); else if(t==='sents') showSents(); else showDlg();
   }
   root.querySelector('.lg-tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]'); if(!b) return; history.replaceState(null,'','#'+b.getAttribute('data-tab')); go(b.getAttribute('data-tab'));});
+  loadCur(function(){ renderLevels(); });
   var h=(location.hash||'').replace('#',''); go(/^(dict|words|sents|dlg)$/.test(h)?h:'dict');
 })();
