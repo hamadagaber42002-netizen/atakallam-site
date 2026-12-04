@@ -56,7 +56,8 @@
     var host=document.getElementById('lg-levels'); if(!host) return;
     if(!data){ host.innerHTML=''; return; }
     var lv=data.levels||{};
-    function stats(x){ return fmt(x.w)+' كلمة مختارة · '+fmt(x.s)+' جملة · '+fmt(x.d)+' محادثة'; }
+    function statsTxt(x){ return fmt(x.w)+' كلمة مختارة · '+fmt(x.s)+' جملة · '+fmt(x.d)+' محادثة'; }
+    function stats(x){ return '<span>'+fmt(x.w)+' كلمة مختارة</span><span>'+fmt(x.s)+' جملة</span><span>'+fmt(x.d)+' محادثة</span>'; }
     function card(k){
       var x=lv[k]||{w:0,s:0,d:0,dict:0}, tot=x.w+x.dict, got=lvMemCount(k), pct=tot?Math.min(100,Math.round(got*100/tot)):0;
       var thin=(!x.s&&!x.d)?'<span class="lg-lv-thin">مفيش جمل ولا محادثات في المستوى ده لسه — القاموس فيه '+fmt(x.dict)+' كلمة</span>':'';
@@ -71,7 +72,7 @@
     var start='<button type="button" class="lg-start-box'+(curLv==='A1'?' on':'')+'" data-lv="A1" aria-pressed="'+(curLv==='A1'?'true':'false')+'">'+
       '<span class="lg-start-q">هتبدأ من الصفر؟</span>'+
       '<span class="lg-start-cta">اضغط هنا <span aria-hidden="true">←</span></span>'+
-      '<span class="lg-start-sub">هنمشيك من أول مستوى (A1): '+stats(a1)+'، وقاموس '+fmt(a1.dict)+' كلمة.</span></button>';
+      '<span class="lg-start-sub">هنمشيك من أول مستوى (A1): '+statsTxt(a1)+'، وقاموس '+fmt(a1.dict)+' كلمة.</span></button>';
     var chosen=curLv?('المستوى المختار دلوقتي: <b>'+curLv+' — '+LVNAME[curLv]+'</b>. تقدر تغيّره في أي وقت من غير ما تفقد اللي حفظته.'):'لسه مختارتش مستوى، فكل المستويات ظاهرة تحت. اختار مستواك وهنفتكر اختيارك في الزيارة الجاية.';
     host.innerHTML='<div class="lg-lv-head"><h2>المستويات</h2><p>كل مستوى لوحده: كلمات وجمل ومحادثات وقاموس. المستويات كلها مفتوحة، واختيارك بيتحفظ.</p></div>'+
       '<div class="lg-start"><div class="lg-start-col">'+start+'</div>'+
