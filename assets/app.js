@@ -183,3 +183,5 @@
     });
   }
 })();
+
+window.addEventListener('load',function(){var s=document.getElementById('word-search');var m=location.search.match(/[?&]q=([^&]*)/);if(s&&m){s.value=decodeURIComponent(m[1].replace(/\+/g,' '));s.dispatchEvent(new Event('input'));}});
