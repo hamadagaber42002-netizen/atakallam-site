@@ -107,9 +107,70 @@
   function showSents(){ loadCur(function(){ renderLevels(); var g=data.sents.filter(byLv);
     panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 0"><h2 class="cat">'+esc(x.t)+' <span class="lg-badge sm">'+x.lv+'</span></h2><div class="phrases">'+x.r.map(function(w){return '<div class="phrase lg-phrase"><div class="ar">'+esc(w[2])+'</div><div class="act">'+say(w[0])+'</div><div class="lg-wl"><div class="en lg-t" dir="ltr">'+esc(w[0])+'</div><div class="pron" dir="ltr">'+esc(w[1])+'</div></div></div>';}).join('')+'</div></section>';}).join(''):lvEmpty('جمل');
     bindClear(); }); }
-  function showDlg(){ loadCur(function(){ renderLevels(); var g=data.dlgs.filter(byLv);
-    panel.innerHTML=g.length?g.map(function(d){ var who={},k=0; return '<div class="convo"><h3>'+esc(d.title)+' <span class="lg-badge sm">'+d.lv+'</span></h3>'+d.lines.map(function(l){ if(!(l[0] in who)) who[l[0]]=(k++)%2; return '<div class="bubble'+(who[l[0]]?' b':'')+'"><div class="av">'+esc(l[0].slice(0,1))+'</div><div class="body"><div class="who">'+esc(l[0])+'</div><div class="lg-bgrid"><div class="lg-bright"><div class="ar">'+esc(l[3])+'</div><div class="acts">'+say(l[1])+'</div></div><div class="lg-bleft"><div class="en lg-t" dir="ltr">'+esc(l[1])+'</div><div class="pron" dir="ltr">'+esc(l[2])+'</div></div></div></div></div>';}).join('')+'</div>';}).join(''):lvEmpty('محادثات');
-    bindClear(); }); }
+  function showDlg(){
+    loadCur(function(){
+      renderLevels();
+      var all=data.dlgs.filter(byLv);
+      var sits=[]; all.forEach(function(x){ var s=x.sit||x.title; if(sits.indexOf(s)<0) sits.push(s); });
+      var shown=8, sit='';
+      panel.innerHTML='<div class="lg-dhead"><div class="lg-meta" id="lg-dmeta"></div></div>'+
+        '<div class="chips lg-sit" role="group" aria-label="المواقف"><button type="button" class="chip on" data-sit="">كل المواقف</button>'+
+        sits.map(function(s){return '<button type="button" class="chip" data-sit="'+esc(s)+'">'+esc(s)+'</button>';}).join('')+'</div>'+
+        '<div id="lg-dwrap"></div>';
+      var wrap=document.getElementById('lg-dwrap'), meta=document.getElementById('lg-dmeta');
+      function list(){ return sit?all.filter(function(x){return (x.sit||x.title)===sit;}):all; }
+      function dlgHtml(d,idx){
+        var who={},k=0, rows='';
+        d.lines.forEach(function(l){
+          if(!(l[0] in who)) who[l[0]]=(k++)%2;
+          rows+='<div class="bubble'+(who[l[0]]?' b':'')+'"><div class="av">'+esc(l[0].slice(0,1))+'</div><div class="body"><div class="who">'+esc(l[0])+'</div><div class="lg-bgrid"><div class="lg-bright"><div class="ar">'+esc(l[3])+'</div><div class="acts">'+say(l[1])+'</div></div><div class="lg-bleft"><div class="en lg-t" dir="ltr">'+esc(l[1])+'</div><div class="pron" dir="ltr">'+esc(l[2])+'</div></div></div></div></div>';
+        });
+        var full=d.lines.map(function(l){return '<li><div class="lg-fr" dir="ltr">'+esc(l[1])+'</div><div class="lg-fa">'+esc(l[3])+'</div></li>';}).join('');
+        return '<div class="convo lg-dlg" data-i="'+idx+'"><h3>'+esc(d.title)+' <span class="lg-badge sm">'+d.lv+'</span>'+((d.sit&&d.sit!==d.title)?' <span class="lg-sitlab">'+esc(d.sit)+'</span>':'')+'</h3>'+
+          '<div class="lg-dact"><button type="button" class="btn btn-ghost btn-sm" data-mode="full">قراءة كاملة</button><button type="button" class="btn btn-ghost btn-sm" data-play="1">اسمع المحادثة كلها</button></div>'+
+          '<div class="lg-bubbles">'+rows+'</div><ol class="lg-full" hidden>'+full+'</ol></div>';
+      }
+      function render(){
+        var arr=list(), slice=arr.slice(0,shown);
+        meta.textContent=fmt(arr.length)+' محادثة'+(curLv?' في مستوى '+curLv:'')+(sit?' — '+sit:'')+(arr.length>shown?' (بنعرض أول '+shown+')':'');
+        wrap.innerHTML=slice.map(dlgHtml).join('')+(arr.length>shown?'<p style="text-align:center;margin:14px 0"><button type="button" class="btn btn-ghost btn-sm" id="lg-dmore">عرض '+Math.min(8,arr.length-shown)+' محادثة كمان</button></p>':'<p class="lg-meta" style="text-align:center">خلصت المحادثات — '+fmt(arr.length)+' محادثة.</p>');
+        var m=document.getElementById('lg-dmore'); if(m) m.onclick=function(){ shown+=8; render(); };
+      }
+      function playAll(d,btn){
+        if(!('speechSynthesis' in window)){ btn.textContent='الصوت مش متاح هنا'; return; }
+        window.speechSynthesis.cancel();
+        var i=0; btn.disabled=true; btn.textContent='بيتشغل…';
+        function next(){
+          if(i>=d.lines.length){ btn.disabled=false; btn.textContent='اسمع المحادثة كلها'; return; }
+          var u=new SpeechSynthesisUtterance(d.lines[i][1]); u.lang=L.tts; u.rate=0.92;
+          u.onend=function(){ i++; next(); };
+          u.onerror=function(){ i++; next(); };
+          window.speechSynthesis.speak(u);
+        }
+        next();
+      }
+      wrap.addEventListener('click',function(ev){
+        var t=ev.target.closest('[data-mode]');
+        if(t){ var card=t.closest('.lg-dlg'), b=card.querySelector('.lg-bubbles'), f=card.querySelector('.lg-full');
+          var showFull=f.hidden; f.hidden=!showFull; b.hidden=showFull; t.textContent=showFull?'رجوع للفقاعات':'قراءة كاملة'; return; }
+        var p=ev.target.closest('[data-play]');
+        if(p){ var c=p.closest('.lg-dlg'), d=list()[+c.getAttribute('data-i')]; if(d) playAll(d,p); }
+      });
+      panel.querySelector('.lg-sit').addEventListener('click',function(ev){
+        var b=ev.target.closest('[data-sit]'); if(!b) return;
+        sit=b.getAttribute('data-sit'); shown=8;
+        var bs=panel.querySelectorAll('.lg-sit .chip'); for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on', bs[i]===b);
+        render();
+      });
+      var scrollFn=function(){
+        if(!panel.offsetParent) return;
+        var arr=list(); if(shown>=arr.length) return;
+        if(window.innerHeight+window.pageYOffset>=document.documentElement.scrollHeight-700){ shown+=8; render(); }
+      };
+      scrollFns.push(scrollFn); window.addEventListener('scroll',scrollFn,{passive:true});
+      render();
+    });
+  }
 
   /* ---------- dictionary data ---------- */
   function foldKey(s){
