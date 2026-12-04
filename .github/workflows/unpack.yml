@@ -1,1 +1,20 @@
-{"name":"unpack","on":{"push":{"branches":["main"]}},"permissions":{"contents":"write"},"jobs":{"u":{"runs-on":"ubuntu-latest","steps":[{"uses":"actions/checkout@v4"},{"run":"ls *.zip && unzip -o *.zip -x __MACOSX/* && rm -f *.zip && git config user.name bot && git config user.email bot@users.noreply.github.com && git add -A && git commit -m unpack && git push"}]}}}
+name: unpack
+on:
+  push:
+    paths: ['go.txt']
+permissions:
+  contents: write
+jobs:
+  u:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat chunk_0 chunk_1 chunk_2 chunk_3 chunk_4 | tr -d '\n' | base64 -d > a.zip
+          unzip -o a.zip -x '__MACOSX/*'
+          rm -f a.zip chunk_* go.txt
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add -A
+          git commit -m 'Add site files'
+          git push
