@@ -1,0 +1,47 @@
+{
+ "name": "أتكلم — تعلّم اللغات بالمصري",
+ "short_name": "أتكلم",
+ "description": "موقع وتطبيق مجاني لتعليم الإنجليزي والألماني والروسي بالمصري، شغال أوفلاين.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F4F1DE",
+ "theme_color": "#0D1B2A",
+ "orientation": "portrait-primary",
+ "icons": [
+  {
+   "src": "assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "الحروف",
+   "url": "./alphabet.html"
+  },
+  {
+   "name": "الكلمات",
+   "url": "./words.html"
+  },
+  {
+   "name": "الاختبار",
+   "url": "./test.html"
+  }
+ ]
+}

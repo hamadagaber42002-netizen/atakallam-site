@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# حدّث السطر دا بعد ما الدومين يتحدد
+Sitemap: sitemap.xml

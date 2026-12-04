@@ -1,0 +1,185 @@
+/* أتكلم — site scripts */
+(function(){
+  'use strict';
+
+  /* ---- mobile nav ---- */
+  var burger = document.querySelector('.burger');
+  var nav = document.getElementById('site-nav');
+  if (burger && nav){
+    burger.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function(e){
+      if (e.target.tagName === 'A') nav.classList.remove('open');
+    });
+  }
+
+  /* ---- text to speech ---- */
+  var synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+  var voices = [];
+  function loadVoices(){ if (synth) voices = synth.getVoices() || []; }
+  if (synth){ loadVoices(); synth.onvoiceschanged = loadVoices; }
+  var current = null;
+  function pick(lang){
+    var base = lang.split('-')[0];
+    var i, v;
+    for (i=0;i<voices.length;i++){ v=voices[i]; if (v.lang && v.lang.replace('_','-') === lang) return v; }
+    for (i=0;i<voices.length;i++){ v=voices[i]; if (v.lang && v.lang.indexOf(base) === 0) return v; }
+    return null;
+  }
+  function speak(text, btn){
+    if (!synth){ if (btn) btn.title = 'الصوت مش متاح على المتصفح دا'; return; }
+    try { synth.cancel(); } catch(e){}
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = 0.9;
+    var v = pick('en-US') || pick('en-GB'); if (v) u.voice = v;
+    if (btn){
+      if (current) current.classList.remove('playing');
+      current = btn; btn.classList.add('playing');
+      u.onend = u.onerror = function(){ btn.classList.remove('playing'); if (current === btn) current = null; };
+    }
+    synth.speak(u);
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-say]');
+    if (!b) return;
+    e.preventDefault();
+    speak(b.getAttribute('data-say'), b);
+  });
+
+  /* ---- words filter ---- */
+  var search = document.getElementById('word-search');
+  if (search){
+    var rows = Array.prototype.slice.call(document.querySelectorAll('#words .row[data-t]'));
+    var cats = Array.prototype.slice.call(document.querySelectorAll('#words .cat'));
+    var empty = document.getElementById('word-empty');
+    var norm = function(s){ return (s||'').toLowerCase().replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه'); };
+    search.addEventListener('input', function(){
+      var q = norm(search.value.trim());
+      var shown = 0;
+      rows.forEach(function(r){
+        var hit = !q || norm(r.getAttribute('data-t')).indexOf(q) > -1;
+        r.hidden = !hit; if (hit) shown++;
+      });
+      cats.forEach(function(c){
+        var sec = c.closest('section') || c;
+        var any = sec.querySelector('.row[data-t]:not([hidden])');
+        c.hidden = !any;
+        var t = c.nextElementSibling;
+        if (t && t.classList.contains('table')) t.hidden = !any;
+      });
+      if (empty) empty.hidden = shown > 0;
+    });
+  }
+
+  /* ---- quiz ---- */
+  var quizEl = document.getElementById('quiz');
+  if (quizEl){
+    var data = JSON.parse(document.getElementById('quiz-data').textContent);
+    var KEY = 'atakallam_quiz_v1';
+    var state = { unlocked: 1, scores: {} };
+    try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.unlocked) state = s; } catch(e){}
+    var cur = 0, order = [], qi = 0, score = 0, answered = false;
+    var elStages = document.getElementById('stages');
+    var elBox = document.getElementById('qbox');
+    var elBar = document.querySelector('.bar i');
+    var elCount = document.getElementById('qcount');
+
+    function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+    function renderStages(){
+      elStages.innerHTML = '';
+      data.forEach(function(st, i){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'stage' + (i >= state.unlocked ? ' locked' : '') + (i === cur ? ' on' : '') + (state.scores[i] != null ? ' done' : '');
+        b.innerHTML = '<b>' + (i+1) + '</b>' + st.title + (state.scores[i] != null ? '<div class="en" style="font-size:.85rem;color:#3d5742">' + state.scores[i] + '/10</div>' : (i >= state.unlocked ? '<div style="font-size:.8rem">مقفول</div>' : ''));
+        b.addEventListener('click', function(){
+          if (i >= state.unlocked) return;
+          cur = i; start(); renderStages();
+        });
+        elStages.appendChild(b);
+      });
+    }
+    function start(){
+      order = data[cur].qs.map(function(q,i){ return i; });
+      for (var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=order[i]; order[i]=order[j]; order[j]=t; }
+      qi = 0; score = 0; answered = false;
+      next();
+    }
+    function next(){
+      answered = false;
+      if (qi >= order.length){ finish(); return; }
+      var q = data[cur].qs[order[qi]];
+      elCount.textContent = 'سؤال ' + (qi+1) + ' من ' + order.length;
+      elBar.style.width = (qi / order.length * 100) + '%';
+      elBox.innerHTML = '';
+      var qd = document.createElement('div'); qd.className = 'q'; qd.innerHTML = q.q;
+      if (q.speak){
+        var sb = document.createElement('button'); sb.type='button'; sb.className='spk'; sb.style.display='inline-flex'; sb.style.marginInlineStart='10px';
+        sb.setAttribute('data-say', q.speak); sb.setAttribute('aria-label','اسمع الكلمة');
+        sb.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 8.6a4.5 4.5 0 0 1 0 6.8l-1-1.2a3.2 3.2 0 0 0 0-4.4l1-1.2z"/></svg>';
+        qd.appendChild(sb);
+      }
+      elBox.appendChild(qd);
+      var opts = document.createElement('div'); opts.className = 'opts';
+      q.opts.forEach(function(o, idx){
+        var b = document.createElement('button'); b.type='button'; b.className='opt'; b.textContent = o;
+        b.addEventListener('click', function(){
+          if (answered) return; answered = true;
+          var right = idx === q.a;
+          if (right){ score++; b.classList.add('right'); } else {
+            b.classList.add('wrong');
+            Array.prototype.forEach.call(opts.children, function(c, ci){ if (ci === q.a) c.classList.add('right'); });
+          }
+          var f = elBox.querySelector('.qfoot');
+          var m = f.querySelector('.msg');
+          m.textContent = right ? 'صح ✅' : 'الاختيار الصح مظلل';
+          m.className = 'msg ' + (right ? 'ok' : 'no');
+          var nb = f.querySelector('.next');
+          nb.hidden = false; nb.focus();
+        });
+        opts.appendChild(b);
+      });
+      elBox.appendChild(opts);
+      var foot = document.createElement('div'); foot.className='qfoot';
+      foot.innerHTML = '<span class="msg" aria-live="polite"></span><button type="button" class="btn btn-primary btn-sm next" hidden>السؤال اللي بعده</button>';
+      foot.querySelector('.next').addEventListener('click', function(){ qi++; next(); });
+      elBox.appendChild(foot);
+    }
+    function finish(){
+      elBar.style.width = '100%';
+      state.scores[cur] = score;
+      if (score >= 7 && state.unlocked < Math.min(cur + 2, data.length)) state.unlocked = Math.min(cur + 2, data.length);
+      save(); renderStages();
+      elCount.textContent = 'خلصت';
+      elBox.innerHTML = '<div class="q">نتيجتك في «' + data[cur].title + '»: ' + score + ' من ' + order.length + '</div>' +
+        '<p class="lede">' + (score >= 7 ? 'تمام، المرحلة اللي بعدها اتفتحت.' : 'محتاج 7 صح عشان تفتح المرحلة اللي بعدها. جرّب تاني بعد ما تراجع الدرس.') + '</p>' +
+        '<div class="qfoot"><button type="button" class="btn btn-ghost btn-sm" id="retry">جرّب تاني</button><button type="button" class="btn btn-primary btn-sm" id="nextstage">اختار مرحلة</button></div>';
+      elBox.querySelector('#retry').addEventListener('click', start);
+      elBox.querySelector('#nextstage').addEventListener('click', function(){ elStages.scrollIntoView({behavior:'smooth'}); });
+    }
+    renderStages();
+    start();
+  }
+
+  /* ---- PWA ---- */
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+  var installBtn = document.getElementById('install');
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred = e;
+    if (installBtn) installBtn.hidden = false;
+  });
+  if (installBtn){
+    installBtn.addEventListener('click', function(){
+      if (!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.then(function(){ deferred = null; installBtn.hidden = true; });
+    });
+  }
+})();
