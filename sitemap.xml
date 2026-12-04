@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>index.html</loc></url>
-  <url><loc>lessons.html</loc></url>
-  <url><loc>alphabet.html</loc></url>
-  <url><loc>numbers.html</loc></url>
-  <url><loc>words.html</loc></url>
-  <url><loc>languages.html</loc></url>
-  <url><loc>phrases.html</loc></url>
-  <url><loc>conversations.html</loc></url>
-  <url><loc>grammar.html</loc></url>
-  <url><loc>test.html</loc></url>
-  <url><loc>about.html</loc></url>
-  <url><loc>privacy.html</loc></url>
-  <url><loc>contact.html</loc></url>
+  <url><loc>https://hamadagaber42002-netizen.github.io/atakallam-site/</loc></url>
+  <url><loc>https://hamadagaber42002-netizen.github.io/atakallam-site/lessons.html</loc></url>
+  <url><loc>https://hamadagaber42002-netizen.github.io/atakallam-site/alphabet.html</loc></url>
+  <url><loc>https://hamadagaber42002-netizen.github.io/atakallam-site/numbers.html</loc></url>
+  <url><loc>https://hamadagaber42002-netizen.github.io/atakallam-site/words.html</loc></url>
+  <url><loc>https://hamadagaber42002-netizen.github.io/atakallam-site/languages.html</loc></url>
+  <url><loc>https://hamadagaber42002-netizen.github.io/atakallam-site/phrases.html</loc></url>
+  <url><loc>https://hamadagaber42002-netizen.github.io/atakallam-site/conversations.html</loc></url>
+  <url><loc>https://hamadagaber42002-netizen.github.io/atakallam-site/grammar.html</loc></url>
+  <url><loc>https://hamadagaber42002-netizen.github.io/atakallam-site/test.html</loc></url>
+  <url><loc>https://hamadagaber42002-netizen.github.io/atakallam-site/about.html</loc></url>
+  <url><loc>https://hamadagaber42002-netizen.github.io/atakallam-site/privacy.html</loc></url>
+  <url><loc>https://hamadagaber42002-netizen.github.io/atakallam-site/contact.html</loc></url>
+  <url><loc>https://hamadagaber42002-netizen.github.io/atakallam-site/lang.html?l=en</loc></url>
+  <url><loc>https://hamadagaber42002-netizen.github.io/atakallam-site/lang.html?l=de</loc></url>
+  <url><loc>https://hamadagaber42002-netizen.github.io/atakallam-site/lang.html?l=ru</loc></url>
 </urlset>
