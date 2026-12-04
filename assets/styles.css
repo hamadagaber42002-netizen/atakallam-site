@@ -546,7 +546,8 @@ html:not([data-mode="dark"])[data-palette="f"] .nav a[aria-current="page"]{backg
 .lg-lv-top{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
 .lg-lv-code{font-family:system-ui,"Segoe UI",Roboto,sans-serif;font-weight:800;font-size:1.35rem;color:var(--accent,var(--teal));letter-spacing:.4px;line-height:1.1}
 .lg-lv-name{font-weight:700;font-size:.95rem}
-.lg-lv-stats{font-size:.82rem;color:var(--ink-soft)}
+.lg-lv-stats{display:flex;flex-wrap:wrap;gap:0 9px;font-size:.82rem;color:var(--ink-soft)}
+.lg-lv-stats span+span::before{content:'· ';color:var(--muted)}
 .lg-lv-dict{font-size:.82rem;color:var(--muted)}
 .lg-lv-thin{font-size:.76rem;color:var(--muted);line-height:1.45;margin-top:3px}
 .lg-lv-bar{display:block;margin-top:auto;height:7px;border-radius:99px;background:var(--surface-2);margin-top:9px;overflow:hidden}
