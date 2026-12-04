@@ -31,12 +31,21 @@
   var data=null, dict=null, groups=null, letters=null, cur='dict', scrollFns=[];
   var mem=lsGet('atk.dict.mem.'+L.c,{});
   if(!mem||typeof mem!=='object'||Array.isArray(mem)) mem={};
+  var FIX=lsGet('atk.fix.'+L.c,{});
+  if(!FIX||typeof FIX!=='object'||Array.isArray(FIX)) FIX={};
   var curLv=lsGet('atk.lv.'+L.c,null);
   if(curLv&&!LVNAME[curLv]) curLv=null;
   var urlLv=(new URLSearchParams(location.search).get('lv')||'').toUpperCase();
   if(LVNAME[urlLv]) curLv=urlLv;
 
   function saveMem(){ lsSet('atk.dict.mem.'+L.c,mem); }
+  function saveFix(){ lsSet('atk.fix.'+L.c,FIX); paintFixCount(); }
+  function fixN(){ return Object.keys(FIX).length; }
+  function paintFixCount(){ var b=document.getElementById('lg-fixbtn'); if(!b) return; var n=fixN(); b.innerHTML='تصحيحاتي <b>'+fmt(n)+'</b>'; b.classList.toggle('on',n>0); }
+  function editBtn(k,f,p,a,lab,isTitle){
+    var has=!!FIX[k];
+    return '<button type="button" class="lg-ed-btn'+(has?' on':'')+'" data-ek="'+esc(k)+'" data-ef="'+esc(f||'')+'" data-ep="'+esc(p||'')+'" data-ea="'+esc(a||'')+'" data-el="'+esc(lab||'')+'"'+(isTitle?' data-et="1"':'')+' aria-label="عدّل" title="عدّل">'+(has?'✓':'✎')+'</button>';
+  }
   function lvMemCount(k){ var c=0; for(var key in mem){ if(mem[key]===k) c++; } return c; }
   function byLv(x){ return !curLv || x.lv===curLv; }
 
@@ -46,6 +55,8 @@
     '<div class="chips lg-tabs" role="tablist">'+tabs.map(function(t){return '<button type="button" class="chip" role="tab" data-tab="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div><div id="lg-panel"></div>'+
     '<p class="lg-note">القاموس مبني على بيانات <a href="https://www.wiktionary.org/" rel="noopener">Wiktionary</a> عبر <a href="https://kaikki.org/" rel="noopener">kaikki.org</a> (Wiktextract)، ومرخّص CC BY-SA 4.0. المعاني العربية مأخوذة من جداول الترجمة في Wiktionary وممكن يكون فيها أخطاء. تقسيم المستويات مبني على تكرار الكلمة في الكلام اليومي (قوائم تكرار مفتوحة المصدر) — يعني تقريبي وبيمشي على الشائع الأول. «كلمات» و«جمل» و«محادثات» مكتوبة ومراجعة يدوياً.</p>';
   var panel=document.getElementById('lg-panel');
+  var fbtn=document.createElement('button'); fbtn.type='button'; fbtn.className='chip lg-fixbtn'; fbtn.id='lg-fixbtn';
+  root.querySelector('.lg-tabs').appendChild(fbtn); paintFixCount();
 
   function say(t){ return '<button type="button" class="spk" data-say="'+esc(t)+'" data-lang="'+L.tts+'" aria-label="اسمع" title="اسمع">'+SVG+'</button>'; }
   function loadCur(cb){ if(data) return cb(); fetch('assets/lang/'+L.c+'.json').then(function(r){return r.json();}).then(function(d){data=d;cb();}).catch(function(){panel.innerHTML='<div class="tip">مقدرناش نحمّل المحتوى. جرّب تاني لما النت يرجع.</div>';}); }
@@ -87,7 +98,10 @@
   }
 
   /* ---------- curated tabs ---------- */
-  function rows(list){ return '<div class="table">'+list.map(function(w){return '<div class="row lg-row"><div class="ar">'+esc(w[2])+'</div><div class="act">'+say(w[0])+'</div><div class="lg-wl"><div class="en lg-t" dir="ltr">'+esc(w[0])+'</div><div class="pron" dir="ltr">'+esc(w[1])+'</div></div></div>';}).join('')+'</div>'; }
+  function rows(list){ return '<div class="table">'+list.map(function(w){
+    var k='w|'+w[0], f=FIX[k]||{}, t=f.t||w[0], pr=f.pr||w[1], ar=f.ar||w[2];
+    return '<div class="row lg-row'+(FIX[k]?' lg-fixed':'')+'"><div class="ar">'+esc(ar)+'</div><div class="act">'+say(t)+editBtn(k,t,pr,ar,w[0])+'</div><div class="lg-wl"><div class="en lg-t" dir="ltr">'+esc(t)+'</div><div class="pron" dir="ltr">'+esc(pr)+'</div></div></div>';
+  }).join('')+'</div>'; }
   function lvEmpty(what){ return '<div class="tip">مفيش '+what+' في مستوى '+(curLv||'')+' لسه. اختار مستوى تاني من فوق، أو <button type="button" class="btn btn-ghost btn-sm" id="lg-clear">شوف كل المستويات</button></div>'; }
   function bindClear(){ var b=document.getElementById('lg-clear'); if(b) b.onclick=function(){ setLv(null); }; }
   function browseHostHtml(tag){
@@ -105,7 +119,7 @@
     });
   }
   function showSents(){ loadCur(function(){ renderLevels(); var g=data.sents.filter(byLv);
-    panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 0"><h2 class="cat">'+esc(x.t)+' <span class="lg-badge sm">'+x.lv+'</span></h2><div class="phrases">'+x.r.map(function(w){return '<div class="phrase lg-phrase"><div class="ar">'+esc(w[2])+'</div><div class="act">'+say(w[0])+'</div><div class="lg-wl"><div class="en lg-t" dir="ltr">'+esc(w[0])+'</div><div class="pron" dir="ltr">'+esc(w[1])+'</div></div></div>';}).join('')+'</div></section>';}).join(''):lvEmpty('جمل');
+panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 0"><h2 class="cat">'+esc(x.t)+' <span class="lg-badge sm">'+x.lv+'</span></h2><div class="phrases">'+x.r.map(function(w){var k='w|'+w[0], f=FIX[k]||{}, t=f.t||w[0], pr=f.pr||w[1], ar=f.ar||w[2];return '<div class="phrase lg-phrase'+(FIX[k]?' lg-fixed':'')+'"><div class="ar">'+esc(ar)+'</div><div class="act">'+say(t)+editBtn(k,t,pr,ar,w[0])+'</div><div class="lg-wl"><div class="en lg-t" dir="ltr">'+esc(t)+'</div><div class="pron" dir="ltr">'+esc(pr)+'</div></div></div>';}).join('')+'</div></section>';}).join(''):lvEmpty('جمل');
     bindClear(); }); }
   function showDlg(){
     loadCur(function(){
@@ -120,13 +134,15 @@
       var wrap=document.getElementById('lg-dwrap'), meta=document.getElementById('lg-dmeta');
       function list(){ return sit?all.filter(function(x){return (x.sit||x.title)===sit;}):all; }
       function dlgHtml(d,idx){
+        var tk='t|'+d.title, tf=FIX[tk]||{}, dtitle=tf.title||d.title, dsit=tf.sit||d.sit||'';
         var who={},k=0, rows='';
-        d.lines.forEach(function(l){
+        d.lines.forEach(function(l,li){
           if(!(l[0] in who)) who[l[0]]=(k++)%2;
-          rows+='<div class="bubble'+(who[l[0]]?' b':'')+'"><div class="av">'+esc(l[0].slice(0,1))+'</div><div class="body"><div class="who">'+esc(l[0])+'</div><div class="lg-bgrid"><div class="lg-bright"><div class="ar">'+esc(l[3])+'</div><div class="acts">'+say(l[1])+'</div></div><div class="lg-bleft"><div class="en lg-t" dir="ltr">'+esc(l[1])+'</div><div class="pron" dir="ltr">'+esc(l[2])+'</div></div></div></div></div>';
+          var lk='l|'+d.title+'|'+li, lf=FIX[lk]||{}, ft=lf.t||l[1], fp=lf.pr||l[2], fa=lf.ar||l[3];
+          rows+='<div class="bubble'+(who[l[0]]?' b':'')+(FIX[lk]?' lg-fixed':'')+'"><div class="av">'+esc(l[0].slice(0,1))+'</div><div class="body"><div class="who">'+esc(l[0])+'</div><div class="lg-bgrid"><div class="lg-bright"><div class="ar">'+esc(fa)+'</div><div class="acts">'+say(ft)+editBtn(lk,ft,fp,fa,l[0])+'</div></div><div class="lg-bleft"><div class="en lg-t" dir="ltr">'+esc(ft)+'</div><div class="pron" dir="ltr">'+esc(fp)+'</div></div></div></div></div>';
         });
-        var full=d.lines.map(function(l){return '<li><div class="lg-fr" dir="ltr">'+esc(l[1])+'</div><div class="lg-fa">'+esc(l[3])+'</div></li>';}).join('');
-        return '<div class="convo lg-dlg" data-i="'+idx+'"><h3>'+esc(d.title)+' <span class="lg-badge sm">'+d.lv+'</span>'+((d.sit&&d.sit!==d.title)?' <span class="lg-sitlab">'+esc(d.sit)+'</span>':'')+'</h3>'+
+        var full=d.lines.map(function(l,li){ var lf=FIX['l|'+d.title+'|'+li]||{}; return '<li><div class="lg-fr" dir="ltr">'+esc(lf.t||l[1])+'</div><div class="lg-fa">'+esc(lf.ar||l[3])+'</div></li>';}).join('');
+        return '<div class="convo lg-dlg" data-i="'+idx+'"><h3>'+esc(dtitle)+' <span class="lg-badge sm">'+d.lv+'</span>'+((dsit&&dsit!==dtitle)?' <span class="lg-sitlab">'+esc(dsit)+'</span>':'')+' '+editBtn(tk,dtitle,'',dsit,'عنوان المحادثة',true)+'</h3>'+
           '<div class="lg-dact"><button type="button" class="btn btn-ghost btn-sm" data-mode="full">قراءة كاملة</button><button type="button" class="btn btn-ghost btn-sm" data-play="1">اسمع المحادثة كلها</button></div>'+
           '<div class="lg-bubbles">'+rows+'</div><ol class="lg-full" hidden>'+full+'</ol></div>';
       }
@@ -184,8 +200,8 @@
     var p2=fetch('assets/dict/dict-'+L.c+'.json').then(function(r){return r.json();});
     Promise.all([p1,p2]).then(function(v){
       var raw=v[1], lvs=data.lvstr||'', out=[], seen={};
-      data.words.forEach(function(g){g.r.forEach(function(w){ var bare=normT(w[0].replace(ART,'')); seen[bare]=1; out.push({t:w[0],art:'',pr:w[1],ar:w[2],en:'',pos:'',cur:1,lv:g.lv||'A2',nt:bare,na:normAr(w[2]),ne:''}); });});
-      raw.forEach(function(e,i){ var nt=normT(e[0]); if(seen[nt]) return; var c=lvs.charAt(i)||'7'; out.push({t:e[0],art:e[1],pr:e[2],ar:e[3],en:e[4],pos:e[5],cur:0,lv:LVCODES[(parseInt(c,10)||7)-1],nt:nt,na:normAr(e[3]),ne:(e[4]||'').toLowerCase()}); });
+      data.words.forEach(function(g){g.r.forEach(function(w){ var bare=normT(w[0].replace(ART,'')), k='w|'+w[0], f=FIX[k]||{}; seen[bare]=1; out.push({t:f.t||w[0],art:'',pr:f.pr||w[1],ar:f.ar||w[2],en:'',pos:'',cur:1,lv:g.lv||'A2',nt:bare,na:normAr(f.ar||w[2]),ne:'',ok:k}); });});
+      raw.forEach(function(e,i){ var nt=normT(e[0]); if(seen[nt]) return; var c=lvs.charAt(i)||'7', k='d|'+e[0], f=FIX[k]||{}; out.push({t:f.t||e[0],art:e[1],pr:f.pr||e[2],ar:f.ar||e[3],en:e[4],pos:e[5],cur:0,lv:LVCODES[(parseInt(c,10)||7)-1],nt:nt,na:normAr(f.ar||e[3]),ne:(e[4]||'').toLowerCase(),ok:k}); });
       var loc=L.c==='ru'?'ru':(L.c==='de'?'de':'en');
       out.sort(function(a,b){ return a.nt.localeCompare(b.nt,loc); });
       dict=out; rebuildGroups(); cb();
@@ -233,10 +249,10 @@
         '<span>في '+(curLv?'المستوى '+curLv:'القاموس')+': كلمة <b>'+fmt(Math.min(start+shown,total))+'</b> من <b>'+fmt(total)+'</b></span>'+(resumed?'<span>'+esc(resumed)+'</span>':'');
     }
     function rowHtml(e,i){
-      var pn=POSN[e.pos]||'', k=keyOf(e), on=mem[k]?1:0;
-      return '<div class="lg-drow" data-i="'+i+'">'+
+      var pn=POSN[e.pos]||'', k=keyOf(e), on=mem[k]?1:0, ek=e.ok||'';
+      return '<div class="lg-drow'+(ek&&FIX[ek]?' lg-fixed':'')+'" data-i="'+i+'">'+
         '<div class="lg-dm">'+esc(e.ar)+(e.en||pn?'<small>'+esc(e.en)+(e.en&&pn?' · ':'')+pn+'</small>':'')+'</div>'+
-        '<div class="lg-dacts">'+say((e.art?e.art+' ':'')+e.t)+'<button type="button" class="lg-mem lg-mk" data-k="'+esc(k)+'" data-lv="'+esc(e.lv||'')+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'محفوظة ✓':'حفظتها')+'</button></div>'+
+        '<div class="lg-dacts">'+say((e.art?e.art+' ':'')+e.t)+editBtn(ek,e.t,e.pr,e.ar,e.t)+'<button type="button" class="lg-mem lg-mk" data-k="'+esc(k)+'" data-lv="'+esc(e.lv||'')+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'محفوظة ✓':'حفظتها')+'</button></div>'+
         '<div class="lg-dcol"><div class="lg-dw" dir="ltr">'+(e.art?'<span class="lg-art">'+esc(e.art)+'</span> ':'')+esc(e.t)+(e.cur?' <span class="lg-badge ok sm">مختارة</span>':'')+'</div>'+
         (e.pr?'<div class="lg-dpr" dir="ltr">'+esc(e.pr)+'</div>':'')+'</div></div>';
     }
@@ -279,7 +295,7 @@
 
   /* ---------- dictionary tab ---------- */
   function showDict(){
-    panel.innerHTML='<div class="lg-search"><input id="lg-q" type="search" autocomplete="off" placeholder="دوّر في القاموس (اختياري) — أو اتصفّح تحت" aria-label="ابحث في القاموس"><div id="lg-meta" class="lg-meta">بنحمّل القاموس (حوالي 2 ميجا)…</div></div>'+
+    panel.innerHTML='<div class="lg-src"><b>مصدر القاموس:</b> <a href="https://www.wiktionary.org/" target="_blank" rel="noopener">Wiktionary</a> عبر <a href="https://kaikki.org/" target="_blank" rel="noopener">kaikki.org</a> — ترخيص CC BY-SA 4.0. المعاني العربية متطابقة مع معاني Wiktionary الإنجليزية، فممكن تكون عامة أو ناقصة: الكلمة اللي ليها أكتر من معنى بتظهر بمعنى واحد بس. لو المعنى مش مطابق للسياق، راجع Wiktionary.</div><div class="lg-search"><input id="lg-q" type="search" autocomplete="off" placeholder="دوّر في القاموس (اختياري) — أو اتصفّح تحت" aria-label="ابحث في القاموس"><div id="lg-meta" class="lg-meta">بنحمّل القاموس (حوالي 2 ميجا)…</div></div>'+
       '<div id="lg-dbrowse">'+browseHostHtml()+'</div><div id="lg-sres"></div>';
     var q=document.getElementById('lg-q'), meta=document.getElementById('lg-meta'), host=document.getElementById('lg-dbrowse'), sres=document.getElementById('lg-sres');
     var ui=null, shownS=60, timer=null;
@@ -309,7 +325,10 @@
       hits.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||a[2].t.length-b[2].t.length;});
       meta.textContent=hits.length?('لقينا '+fmt(hits.length)+' نتيجة'+(curLv?' في مستوى '+curLv:'')+(hits.length>shownS?' (بنعرض أول '+shownS+')':'')+'. امسح البحث عشان ترجع للتصفّح.'):'مفيش نتيجة'+(curLv?' في المستوى ده':'')+'. جرّب كتابة تانية، أو امسح البحث واتصفّح بالحروف.';
       var h='<div class="lg-dlist">'+hits.slice(0,shownS).map(function(x,i){
-        var e=x[2], pn=POSN[e.pos]||'', k=e.nt+'|'+e.ar, on=mem[k]?1:0;
+        var e=x[2], pn=POSN[e.pos]||'', k=e.nt+'|'+e.ar, on=mem[k]?1:0, ek=e.ok||'';
+        return '<div class="lg-drow'+(ek&&FIX[ek]?' lg-fixed':'')+'"><div class="lg-dm">'+esc(e.ar)+(e.en||pn?'<small>'+esc(e.en)+(e.en&&pn?' · ':'')+pn+'</small>':'')+'</div>'+
+          '<div class="lg-dacts">'+say((e.art?e.art+' ':'')+e.t)+editBtn(ek,e.t,e.pr,e.ar,e.t)+'<button type="button" class="lg-mem lg-mk" data-k="'+esc(k)+'" data-lv="'+esc(e.lv||'')+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'محفوظة ✓':'حفظتها')+'</button></div>'+
+          '<div class="lg-dcol"><div class="lg-dw" dir="ltr">'+(e.art?'<span class="lg-art">'+esc(e.art)+'</span> ':'')+esc(e.t)+(e.cur?' <span class="lg-badge ok sm">مختارة</span>':'')+'</div>'+(e.pr?'<div class="lg-dpr" dir="ltr">'+esc(e.pr)+'</div>':'')+'</div></div>';
         return '<div class="lg-drow"><div class="lg-dm">'+esc(e.ar)+(e.en||pn?'<small>'+esc(e.en)+(e.en&&pn?' · ':'')+pn+'</small>':'')+'</div>'+
           '<div class="lg-dacts">'+say((e.art?e.art+' ':'')+e.t)+'<button type="button" class="lg-mem lg-mk" data-k="'+esc(k)+'" data-lv="'+esc(e.lv||'')+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'محفوظة ✓':'حفظتها')+'</button></div>'+
           '<div class="lg-dcol"><div class="lg-dw" dir="ltr">'+(e.art?'<span class="lg-art">'+esc(e.art)+'</span> ':'')+esc(e.t)+(e.cur?' <span class="lg-badge ok sm">مختارة</span>':'')+'</div>'+(e.pr?'<div class="lg-dpr" dir="ltr">'+esc(e.pr)+'</div>':'')+'</div></div>';
@@ -332,6 +351,77 @@
       meta.textContent=fmt(dict.length)+' كلمة في القاموس'+(curLv?' — بتشوف مستوى '+curLv:'')+'. اتصفّح بالحروف، أو استخدم خانة البحث لو عايز كلمة معينة.';
     });
   }
+
+  function refreshKeepScroll(){ var y=window.pageYOffset; go(cur); window.scrollTo(0,y); }
+  function closeEditors(){ var eds=document.querySelectorAll('.lg-ed'); for(var i=0;i<eds.length;i++) eds[i].parentNode.removeChild(eds[i]); }
+  function openEditor(btn){
+    closeEditors();
+    var k=btn.getAttribute('data-ek'), isT=btn.getAttribute('data-et')==='1';
+    var f=btn.getAttribute('data-ef')||'', pr=btn.getAttribute('data-ep')||'', a=btn.getAttribute('data-ea')||'';
+    var row=btn.closest('.lg-drow')||btn.closest('.row')||btn.closest('.phrase')||btn.closest('.bubble')||btn.closest('h3');
+    if(!row||!k) return;
+    var ed=document.createElement('div'); ed.className='lg-ed'; ed.setAttribute('data-k',k);
+    ed.innerHTML='<div class="lg-ed-f"><label>'+(isT?'عنوان المحادثة':'النص الأجنبي')+'</label><input class="lg-ed-t" dir="ltr" value="'+esc(f)+'"></div>'+
+      (isT?'':'<div class="lg-ed-f"><label>النطق</label><input class="lg-ed-p" dir="ltr" value="'+esc(pr)+'"></div>')+
+      '<div class="lg-ed-f"><label>'+(isT?'الموقف':'المعنى العربي')+'</label><input class="lg-ed-a" dir="rtl" value="'+esc(a)+'"></div>'+
+      '<div class="lg-ed-b"><button type="button" class="btn btn-primary btn-sm" data-esave>حفظ</button><button type="button" class="btn btn-ghost btn-sm" data-ecancel>إلغاء</button>'+(FIX[k]?'<button type="button" class="btn btn-ghost btn-sm" data-erevert>رجّع الأصلي</button>':'')+'</div>';
+    row.parentNode.insertBefore(ed, row.nextSibling);
+    var inp=ed.querySelector('input'); if(inp){ inp.focus(); inp.select(); }
+  }
+  function fixText(){
+    var out=[];
+    Object.keys(FIX).sort().forEach(function(k){
+      var v=FIX[k]||{};
+      if(k.charAt(0)==='t'){ out.push('['+k.slice(2)+'] '+(v.title||'')+' / '+(v.sit||'')); return; }
+      if(k.charAt(0)==='l'){ out.push(k.split('|')[1]+': '+(v.t||'')+' -> '+(v.ar||'')); return; }
+      out.push((v.t||'')+' -> '+(v.ar||''));
+    });
+    return out.join('\n');
+  }
+  function copyFix(btn){
+    var txt=fixText();
+    function done(ok){ btn.textContent=ok?'اتنسخ ✓':'مقدرتش أنسخ'; setTimeout(function(){ btn.textContent='انسخ التصحيحات كنص'; },2200); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){done(true);},function(){done(false);}); return; }
+    var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); done(ok);
+  }
+  function openFixPanel(){
+    closeEditors();
+    var keys=Object.keys(FIX);
+    var host=document.createElement('div'); host.className='lg-fixpanel';
+    host.innerHTML='<div class="lg-fixpanel-in"><div class="lg-fixpanel-h"><h3>تصحيحاتي ('+fmt(keys.length)+')</h3><button type="button" class="lg-ed-x" data-eclose aria-label="اقفل">✕</button></div>'+
+      (keys.length?'<ul class="lg-fixlist">'+keys.map(function(k){ var v=FIX[k]||{};
+        var lab=k.charAt(0)==='t'?(v.title||''):(k.charAt(0)==='l'?(k.split('|')[1]+': '):'')+(v.t||'');
+        var val=k.charAt(0)==='t'?(v.sit||''):(v.ar||'');
+        return '<li><div class="lg-fl-t" dir="auto">'+esc(lab)+'</div><div class="lg-fl-a">'+esc(val)+'</div><button type="button" class="lg-ed-x" data-edel="'+esc(k)+'" aria-label="امسح التصحيح">✕</button></li>';
+      }).join('')+'</ul>':'<p class="lg-meta">لسه مفيش تصحيحات. دوس علامة ✎ اللي جنب أي كلمة أو سطر واكتب الصح.</p>')+
+      '<div class="lg-fixpanel-b"><button type="button" class="btn btn-primary btn-sm" data-ecopy>انسخ التصحيحات كنص</button><button type="button" class="btn btn-ghost btn-sm" data-eclose>اقفل</button></div></div>';
+    document.body.appendChild(host);
+  }
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest('[data-ek]');
+    if(b){ ev.preventDefault(); openEditor(b); return; }
+    var sv=ev.target.closest('[data-esave]');
+    if(sv){
+      var ed=sv.closest('.lg-ed'), k=ed.getAttribute('data-k');
+      var t=ed.querySelector('.lg-ed-t').value.trim(), a=ed.querySelector('.lg-ed-a').value.trim();
+      var pEl=ed.querySelector('.lg-ed-p'), pr=pEl?pEl.value.trim():'';
+      if(!t||!a){ ed.classList.add('lg-ed-err'); return; }
+      if(k.charAt(0)==='t'){ FIX[k]={title:t,sit:a,at:Date.now()}; } else { FIX[k]={t:t,pr:pr,ar:a,at:Date.now()}; }
+      saveFix(); closeEditors(); refreshKeepScroll(); return;
+    }
+    var cn=ev.target.closest('[data-ecancel]'); if(cn){ closeEditors(); return; }
+    var rv=ev.target.closest('[data-erevert]');
+    if(rv){ var ed2=rv.closest('.lg-ed'); delete FIX[ed2.getAttribute('data-k')]; saveFix(); closeEditors(); refreshKeepScroll(); return; }
+    var cl=ev.target.closest('[data-eclose]');
+    if(cl){ var pn=cl.closest('.lg-fixpanel'); if(pn) pn.parentNode.removeChild(pn); return; }
+    var dl=ev.target.closest('[data-edel]');
+    if(dl){ delete FIX[dl.getAttribute('data-edel')]; saveFix(); var pp=dl.closest('.lg-fixpanel'); if(pp) pp.parentNode.removeChild(pp); openFixPanel(); refreshKeepScroll(); return; }
+    var cp=ev.target.closest('[data-ecopy]'); if(cp){ copyFix(cp); return; }
+  });
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape'){ closeEditors(); var pn=document.querySelector('.lg-fixpanel'); if(pn) pn.parentNode.removeChild(pn); } });
+
 
   function go(t){
     cur=t; scrollFns.forEach(function(f){ window.removeEventListener('scroll',f); }); scrollFns=[];
