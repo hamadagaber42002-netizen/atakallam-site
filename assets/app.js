@@ -185,3 +185,16 @@
 })();
 
 window.addEventListener('load',function(){var s=document.getElementById('word-search');var m=location.search.match(/[?&]q=([^&]*)/);if(s&&m){s.value=decodeURIComponent(m[1].replace(/\+/g,' '));s.dispatchEvent(new Event('input'));}});
+
+(function(){
+  var pages=[['alphabet','الحروف'],['numbers','الأرقام'],['words','الكلمات'],['phrases','الجمل'],['conversations','المحادثات'],['grammar','القواعد'],['test','الاختبار'],['lessons','خطة 30 يوم']];
+  var cur=(location.pathname.split('/').pop()||'index.html').replace('.html','');
+  if(!pages.some(function(p){return p[0]===cur;}))return;
+  var main=document.getElementById('main');if(!main)return;
+  var bar=document.createElement('nav');bar.className='sections-bar';bar.setAttribute('aria-label','الأقسام');
+  var w=document.createElement('div');w.className='wrap';
+  var h=document.createElement('a');h.href='index.html#sections';h.textContent='كل الأقسام';w.appendChild(h);
+  pages.forEach(function(p){var a=document.createElement('a');a.href=p[0]+'.html';a.textContent=p[1];if(p[0]===cur){a.className='on';a.setAttribute('aria-current','page');}w.appendChild(a);});
+  bar.appendChild(w);main.insertBefore(bar,main.firstChild);
+  var on=w.querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:'center',block:'nearest'});
+})();
