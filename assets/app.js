@@ -198,3 +198,55 @@ window.addEventListener('load',function(){var s=document.getElementById('word-se
   bar.appendChild(w);main.insertBefore(bar,main.firstChild);
   var on=w.querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:'center',block:'nearest'});
 })();
+
+/* ---- theme switcher: 6 palettes x light/dark, saved in localStorage ---- */
+(function(){
+  'use strict';
+  var KEY='atakallam_theme_v1';
+  var PAL=[['a','كحلي وعنبري','#0F2547','#F5A524'],['b','أخضر وكريمي','#12392A','#E8D9B0'],['c','عنابي ورملي','#4A1220','#E6CFA3'],['d','فحمي ومرجاني','#262A33','#E5604D'],['e','نيلي ونعناع','#1E1B5E','#5EE6B8'],['f','أبيض وتركواز','#0B7C86','#FFFFFF']];
+  var st={p:'a',m:'light'};
+  try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&PAL.some(function(x){return x[0]===s.p;})){st.p=s.p;st.m=(s.m==='dark')?'dark':'light';}}catch(e){}
+  var root=document.documentElement;
+  function apply(){
+    root.setAttribute('data-palette',st.p);root.setAttribute('data-mode',st.m);
+    try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}
+    var tc=document.querySelector('meta[name="theme-color"]');
+    var c=getComputedStyle(root).getPropertyValue('--dark').trim();if(tc&&c)tc.setAttribute('content',c);
+    var sc=document.querySelector('meta[name="color-scheme"]');if(sc)sc.setAttribute('content',st.m);
+    sync();
+  }
+  var panel,btn;
+  function sync(){
+    if(!panel)return;
+    Array.prototype.forEach.call(panel.querySelectorAll('.th-sw button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-p')===st.p?'true':'false');});
+    Array.prototype.forEach.call(panel.querySelectorAll('.th-mode button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-m')===st.m?'true':'false');});
+  }
+  root.classList.add('th-init');apply();
+  setTimeout(function(){root.classList.remove('th-init');},400);
+  function build(){
+    btn=document.createElement('button');btn.type='button';btn.className='th-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','th-panel');
+    btn.innerHTML='<i></i><span>الألوان</span>';
+    panel=document.createElement('div');panel.id='th-panel';panel.className='th-panel';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','تغيير الألوان');
+    var h=document.createElement('h4');h.textContent='اختار ألوان الموقع';panel.appendChild(h);
+    var sw=document.createElement('div');sw.className='th-sw';
+    PAL.forEach(function(x){
+      var b=document.createElement('button');b.type='button';b.setAttribute('data-p',x[0]);b.setAttribute('aria-label',x[1]);
+      var d=document.createElement('span');d.className='th-dot';d.style.background='linear-gradient(135deg,'+x[2]+' 0 50%,'+x[3]+' 50%)';
+      var t=document.createElement('span');t.textContent=x[1];b.appendChild(d);b.appendChild(t);
+      b.addEventListener('click',function(){st.p=x[0];apply();});sw.appendChild(b);
+    });
+    panel.appendChild(sw);
+    var md=document.createElement('div');md.className='th-mode';
+    [['light','☀ فاتح'],['dark','☾ داكن']].forEach(function(x){
+      var b=document.createElement('button');b.type='button';b.setAttribute('data-m',x[0]);b.textContent=x[1];
+      b.addEventListener('click',function(){st.m=x[0];apply();});md.appendChild(b);
+    });
+    panel.appendChild(md);
+    document.body.appendChild(panel);document.body.appendChild(btn);
+    btn.addEventListener('click',function(){var o=panel.hidden;panel.hidden=!o;btn.setAttribute('aria-expanded',o?'true':'false');});
+    document.addEventListener('click',function(e){if(!panel.hidden&&!panel.contains(e.target)&&!btn.contains(e.target)){panel.hidden=true;btn.setAttribute('aria-expanded','false');}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){panel.hidden=true;btn.focus();}});
+    sync();
+  }
+  if(document.body)build();else document.addEventListener('DOMContentLoaded',build);
+})();
