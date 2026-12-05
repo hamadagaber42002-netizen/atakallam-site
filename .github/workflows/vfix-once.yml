@@ -1,0 +1,64 @@
+name: vfix-once
+on:
+  push:
+    paths:
+      - '.github/workflows/vfix-once.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Normalise the в letter in the Russian pronunciation
+        run: |
+          python3 - <<'PY'
+          import json, re, io, sys
+          M = json.loads(r'''[["s", "2.5", "أوتشين ڤكوسنا"], ["s", "5.1", "أو مينيا ڤستريتشا ڤ ديڤيتْ تشاسوف"], ["s", "5.6", "زاڤترا إكزامين"], ["s", "6.2", "يا ڤستاييو ڤ سيمْ تشاسوف"], ["s", "6.15", "دا زاڤترا"], ["s", "7.0", "ڤتشيرا يا كوبيل بيليت نا بويزد تشيريز إنترنيت"], ["s", "8.1", "كڤارتيرو أتريمونتي راڤيلي ڤ بروشلوم غادو"], ["s", "8.3", "نيسماتريا نا بلوخويو باغودو، بريشلي ڤسي"], ["s", "9.3", "ڤ سلاجيڤشيسيا سيتوآتسيي بيسترويي ريشيني مالوڤيروياتنا"], ["s", "10.3", "ني بوت ڤابروس تاكيم زابوتانّيم، أوبياسنيني ني باتريباڤالاس بي"], ["s", "10.4", "ڤ زاڤيسيماستي أت خودا بيريغاڤوراڤ إنڤيستيتسيي موغوت أتلاجيت"], ["s", "10.5", "براتيڤاريتشيا تاكوڤا رودا ريدكا أودايوتسيا رازريشيت كا ڤسيوبشّيمو أوداڤليتڤارينيو"], ["d", "0.0", "زدراستڤويتيه! مينيا زاڤوت أحمد"], ["d", "0.1", "زدراستڤويتيه، يا آنّا. أوتشين بريياتنا"], ["d", "2.0", "زدراستڤويتيه. ڤاش باسبارت، باجالوستا"], ["d", "3.4", "زاڤتراك ڤكليوتشيون؟"], ["d", "5.1", "ڤ ديسيتْ، ڤ كابينيتيه ناتشالنيكا"], ["d", "6.2", "سا ڤتشيراشنيڤا دنيا"], ["d", "9.0", "بريڤيت، آنّا! تي سڤابودنا زاڤترا؟"], ["d", "9.3", "س أداڤولستڤيم! جدييه ڤستريتيمسا؟"], ["d", "9.5", "أتليتشنا، دا زاڤترا"], ["d", "10.0", "إزڤينيتي، غده زديس خليب؟"], ["d", "10.4", "يا ڤازمو سير إي خليب"], ["d", "11.0", "كاكايا لينيا إيديوت دا ڤاكزالا؟"], ["d", "11.1", "تريتيا لينيا، ڤ ستورانو تسنترا"], ["d", "11.4", "نوجنا بيريساجيڤاتسا؟"], ["d", "12.0", "إزڤينيتي، كاتوري تشاس؟"], ["d", "12.3", "ڤ بالافيني بياتاڤا، كاجيتسا"], ["d", "12.5", "سيڤودنيا ڤتورنيك، بياتاي مايا"], ["d", "13.2", "كاك زاڤوت تڤايو سيسترو؟"], ["d", "13.3", "ييو زاڤوت لييلا. ييي ديسيات ليت"], ["d", "13.4", "أ غده ڤي جيڤيوتي؟"], ["d", "13.5", "مي جيڤيوم ڤ كايري، أ راديتيلي ڤ أسواني"], ["d", "14.3", "ڤازمي مايو كورتكو"], ["d", "15.2", "مالينكي. إي ڤودو، باجالوستا"], ["d", "16.0", "زدراستڤويتي، يا ڤاشا نوفايا سوسيدكا"], ["d", "16.1", "زدراستڤويتي! مينيا زاڤوت خالد"], ["d", "16.2", "أتشين برياتنا. غده موجنا أڤيت ميسور؟"], ["d", "16.3", "ڤا دڤاتري، سليفا أت دڤيري"], ["d", "17.1", "سباسيبا زا سيڤودنيا. دا ڤستريتشي!"], ["d", "17.2", "دا سليديوشي نيديلي. بازڤاني مني"], ["d", "17.3", "ڤسيڤو دابراڤا!"], ["d", "18.2", "أ غده ڤزيات ڤودو؟"], ["d", "20.1", "أ ڤاس ييست باسبورت؟"], ["d", "20.3", "خاراشو. ڤام نوجنا كارتا؟"], ["d", "20.4", "دا، باجالوستا. سكولكا ستويت أبسلوجيڤانيي؟"], ["d", "21.0", "يا خاتشو أتبراڤيت إيتو باسيلكو ڤ ييغيبِت"], ["d", "21.1", "أڤيا بوشتاي إيلي با ماريو؟"], ["d", "21.2", "أڤيا بوشتاي. سكولكا إتا زايميوت؟"], ["d", "21.3", "أكالا نيديلي. إتا بوديت ڤاسيم سوت روبلي"], ["d", "21.4", "خاراشو. ڤوت موي أدريس"], ["d", "22.3", "نا سوبوتو، ڤ ڤوسيم ڤيتشيرا"], ["d", "22.4", "ڤ سوبوتو ڤسيو زانياتا. موجنا ڤ بياتنيتسو؟"]]''')
+          BAD = re.compile(r'[A-Za-z\u0400-\u04FF]')
+          p = 'assets/lang/ru.json'
+          d = json.load(io.open(p, encoding='utf-8'))
+          ns, nd = len(d['sents']), len(d['dlgs'])
+          pairs = []
+          for sec, key, new in M:
+              i, j = [int(x) for x in key.split('.')]
+              if sec == 's':
+                  node = d['sents'][i]['r'][j]; old = node[1]; node[1] = new
+              else:
+                  node = d['dlgs'][i]['lines'][j]; old = node[2]; node[2] = new
+              if old == new:
+                  print('ABORT: no change at %s %s' % (sec, key)); sys.exit(1)
+              pairs.append((old, new))
+          if len(d['sents']) != ns or len(d['dlgs']) != nd:
+              print('ABORT: structure changed'); sys.exit(1)
+          io.open(p, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
+          print('json: %d rows normalised' % len(pairs))
+          for f in ('ru-phrases.html', 'ru-conversations.html'):
+              t = io.open(f, encoding='utf-8').read()
+              n = 0
+              for old, new in pairs:
+                  c = t.count('>' + old + '<')
+                  if c == 1:
+                      t = t.replace('>' + old + '<', '>' + new + '<'); n += c
+              io.open(f, 'w', encoding='utf-8').write(t)
+              bad = [x for x in re.findall(r'class="pron">([^<]*)<', t) if BAD.search(x)]
+              print('%s: replaced=%d pron-with-foreign=%d' % (f, n, len(bad)))
+              if bad:
+                  sys.exit(1)
+
+          PY
+      - name: Commit
+        run: |
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add assets/lang/ru.json ru-phrases.html ru-conversations.html
+          git commit -m "Russian pronunciation: one letter for the v sound (batch 1)"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/vfix-once.yml
+          git commit -m "Remove the one-off v-letter workflow"
+          git push origin HEAD:main
