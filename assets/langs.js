@@ -25,6 +25,7 @@
   var POSN={n:'اسم',v:'فعل',a:'صفة',d:'ظرف',p:'حرف جر',r:'ضمير',c:'أداة ربط',i:'تعجب',u:'رقم',f:'عبارة',t:'أداة',l:'أداة',x:''};
   var ALPHA={en:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',de:'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',ru:'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'};
   var LVCODES=['A1','A2','B1','B2','C1','C2','N'];
+  var CARDCODES=['A1','A2','B1','B2','C1','C2'];
   var LVNAME={A1:'مبتدئ أول',A2:'مبتدئ',B1:'متوسط',B2:'متوسط متقدم',C1:'متقدم',C2:'إتقان',N:'كلمات نادرة'};
   var PER=120;
 
@@ -37,6 +38,7 @@
   if(curLv&&!LVNAME[curLv]) curLv=null;
   var urlLv=(new URLSearchParams(location.search).get('lv')||'').toUpperCase();
   if(LVNAME[urlLv]) curLv=urlLv;
+  if(curLv==='N') curLv=null;
 
   function saveMem(){ lsSet('atk.dict.mem.'+L.c,mem); }
   function saveFix(){ lsSet('atk.fix.'+L.c,FIX); paintFixCount(); }
@@ -89,10 +91,10 @@
     var chosen=curLv?('المستوى المختار دلوقتي: <b>'+curLv+' — '+LVNAME[curLv]+'</b>. تقدر تغيّره في أي وقت من غير ما تفقد اللي حفظته.'):'لسه مختارتش مستوى، فكل المستويات ظاهرة تحت. اختار مستواك وهنفتكر اختيارك في الزيارة الجاية.';
     host.innerHTML='<div class="lg-lv-head"><h2>المستويات</h2><p>كل مستوى لوحده: كلمات وجمل ومحادثات وقاموس. المستويات كلها مفتوحة، واختيارك بيتحفظ.</p></div>'+
       '<div class="lg-start"><div class="lg-start-col">'+start+'</div>'+
-      '<div class="lg-start-col"><div class="lg-start-h">أو اختار مستواك<span>لو مش مبتدئ، اقفز على المستوى اللي يناسبك — من A2 لـ C2 و«نادرة».</span></div>'+
-      '<div class="lg-lv-grid">'+LVCODES.map(card).join('')+'</div></div></div>'+
+      '<div class="lg-start-col"><div class="lg-start-h">أو اختار مستواك<span>لو مش مبتدئ، اقفز على المستوى اللي يناسبك — من A2 لـ C2.</span></div>'+
+      '<div class="lg-lv-grid">'+CARDCODES.map(card).join('')+'</div></div></div>'+
       '<p class="lg-lv-all"><button type="button" class="chip'+(curLv?'':' on')+'" data-lv="">كل المستويات</button><span class="lg-lv-hint">'+chosen+'</span></p>'+
-      '<p class="lg-lv-hint lg-lv-note">إزاي اتقسمت المستويات: A1 أشيع 600 كلمة، وبعدها A2 وB1 وB2 وC1 وC2 على حسب تكرار الكلمة في الكلام اليومي، و«نادرة» للكلمات اللي برّه قوائم التكرار الشائعة. التقسيم تقريبي، والمحتوى المختار متوزّع عليه بالمنهج.</p>';
+      '<p class="lg-lv-hint lg-lv-note">إزاي اتقسمت المستويات: A1 أشيع 600 كلمة، وبعدها A2 وB1 وB2 وC1 وC2 على حسب تكرار الكلمة في الكلام اليومي، والكلمات اللي برّه قوائم التكرار الشائعة بتفضل في القاموس من غير مستوى. التقسيم تقريبي، والمحتوى المختار متوزّع عليه بالمنهج.</p>';
     host.onclick=function(ev){ var b=ev.target.closest('[data-lv]'); if(!b) return; setLv(b.getAttribute('data-lv')||null); };
   }
   function setLv(k){
