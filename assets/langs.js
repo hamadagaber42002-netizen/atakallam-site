@@ -27,7 +27,7 @@
   var LVCODES=['A1','A2','B1','B2','C1','C2','N'];
   var CARDCODES=['A1','A2','B1','B2','C1','C2'];
   var LVNAME={A1:'مبتدئ أول',A2:'مبتدئ',B1:'متوسط',B2:'متوسط متقدم',C1:'متقدم',C2:'إتقان',N:'كلمات نادرة'};
-  var LVNOTE={en:"كيف قُسمت المستويات: كل كلمة موجودة في قائمة Oxford 3000/5000 أخذت مستواها من القائمة نفسها (oxfordlearnersdictionaries.com/wordlists/oxford3000-5000)، وهي المرجع عند أي اختلاف. والكلمات التي ليست في القائمة موزّعة حسب تكرارها في الكلام اليومي، وهذا التوزيع تقدير قديم لم يُنشر مصدره. وما لا مستوى له يبقى في القاموس دون مستوى.",de:"كيف قُسمت المستويات في الألمانية: التوزيع الحالي تقدير قديم حسب تكرار الكلمة، ولم نجد بعد قائمة مرجعية منشورة نبني عليها، فبقي كما هو ولم نغيّره.",ru:"كيف قُسمت المستويات في الروسية: من «Новый частотный словарь русской лексики» (Ляшевская و Шаров، dict.ruslang.ru) وفيه 19,816 كلمة مرتبة بالتكرار: A1 أول 600 كلمة، A2 من 601 إلى 1500، B1 من 1501 إلى 3000، B2 من 3001 إلى 5000، C1 من 5001 إلى 8000، C2 من 8001 إلى آخر القائمة. وكل كلمة ليست في القائمة تبقى دون مستوى."};
+  var LVNOTE={en:"كيف قُسمت المستويات: كل كلمة موجودة في قائمة Oxford 3000/5000 أخذت مستواها من القائمة نفسها (oxfordlearnersdictionaries.com/wordlists/oxford3000-5000)، وهي المرجع عند أي اختلاف. والكلمات التي ليست في القائمة مستوىها تقدير من تكرارها في الكلام اليومي، لا من قائمة مرجعية، وتظهر بعدها علامة ~ في صف الكلمة. وما لا مستوى له يبقى في القاموس دون مستوى.",de:"كيف قُسمت المستويات في الألمانية: كل كلمة في قوائم Goethe-Institut الرسمية (Wortlisten A1 و A2 و B1) أخذت مستواها من القائمة نفسها. والبقية موزّعة على نطاقات تكرار من قائمة مبنية على OpenSubtitles 2018 (github.com/hermitdave/FrequencyWords): A1 أول 600 كلمة، A2 من 601 إلى 1500، B1 من 1501 إلى 3000، B2 من 3001 إلى 5000، C1 من 5001 إلى 8000، C2 من 8001 إلى آخر القائمة، وتظهر بعد هذه الكلمات علامة ~. ولم نجد على موقع Goethe قائمة مفردات رسمية لمستوى B2 (قوائمه المنشورة تنتهي عند B1)، فكل ما هو B2 هنا من التكرار. وما ليس في أي قائمة يبقى دون مستوى.",ru:"كيف قُسمت المستويات في الروسية: من «Новый частотный словарь русской лексики» (Ляшевская و Шаров، dict.ruslang.ru) وفيه 19,816 كلمة مرتبة بالتكرار: A1 أول 600 كلمة، A2 من 601 إلى 1500، B1 من 1501 إلى 3000، B2 من 3001 إلى 5000، C1 من 5001 إلى 8000، C2 من 8001 إلى آخر القائمة. وكل كلمة ليست في القائمة تبقى دون مستوى."};
   var PER=120;
 
   var data=null, dict=null, rawLen=0, groups=null, letters=null, cur='dict', scrollFns=[];
@@ -205,11 +205,11 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
     var p1=new Promise(function(res){loadCur(res);});
     var p2=fetch('assets/dict/dict-'+L.c+'.json').then(function(r){return r.json();});
     Promise.all([p1,p2]).then(function(v){
-      var raw=v[1], lvs=data.lvstr||'', out=[], seen={};
+      var raw=v[1], lvs=data.lvstr||'', estr=data.estr||'', out=[], seen={};
       rawLen=raw.length;
       try{ var _realLen=(raw&&raw.length)||0; if(_realLen){ var _ld=document.getElementById('lg-lede'); if(_ld) _ld.textContent=_ld.textContent.replace(/قاموس فيه [\d,]+ كلمة/,'قاموس فيه '+fmt(_realLen)+' كلمة'); } }catch(e){}
       data.words.forEach(function(g){g.r.forEach(function(w){ var bare=normT(w[0].replace(ART,'')), k='w|'+w[0], f=FIX[k]||{}; seen[bare]=1; out.push({t:f.t||w[0],art:'',pr:(function(v){return /[\u0600-\u06FF]/.test(v||'')?'':(v||'');})(f.pr||w[1]),prAr:(function(v){return /[\u0600-\u06FF]/.test(v||'')?(v||''):'';})(f.pr||w[1]),ar:f.ar||w[2],en:'',pos:'',cur:1,lv:g.lv||'A2',nt:bare,na:normAr(f.ar||w[2]),ne:'',ok:k}); });});
-      raw.forEach(function(e,i){ var nt=normT(e[0]); if(seen[nt]) return; var c=lvs.charAt(i)||'7', k='d|'+e[0], f=FIX[k]||{}; out.push({t:f.t||e[0],art:e[1],pr:f.pr||e[2],ar:f.ar||e[3],en:e[4],pos:e[5],prAr:e[6]||'',cur:0,lv:LVCODES[(parseInt(c,10)||7)-1],nt:nt,na:normAr(f.ar||e[3]),ne:(e[4]||'').toLowerCase(),ok:k}); });
+      raw.forEach(function(e,i){ var nt=normT(e[0]); if(seen[nt]) return; var c=lvs.charAt(i)||'7', k='d|'+e[0], f=FIX[k]||{}; out.push({t:f.t||e[0],art:e[1],pr:f.pr||e[2],ar:f.ar||e[3],en:e[4],pos:e[5],prAr:e[6]||'',cur:0,lv:LVCODES[(parseInt(c,10)||7)-1],est:(estr.charAt(i)==='1'),nt:nt,na:normAr(f.ar||e[3]),ne:(e[4]||'').toLowerCase(),ok:k}); });
       var loc=L.c==='ru'?'ru':(L.c==='de'?'de':'en');
       out.sort(function(a,b){ return a.nt.localeCompare(b.nt,loc); });
       dict=out; rebuildGroups(); cb();
@@ -261,7 +261,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
       return '<div class="lg-drow'+(ek&&FIX[ek]?' lg-fixed':'')+'" data-i="'+i+'">'+
         '<div class="lg-dm">'+esc(e.ar)+(e.en||pn?'<small>'+esc(e.en)+(e.en&&pn?' · ':'')+pn+'</small>':'')+'</div>'+
         '<div class="lg-dacts">'+say((e.art?e.art+' ':'')+e.t)+editBtn(ek,e.t,e.pr,e.ar,e.t)+'<button type="button" class="lg-mem lg-mk" data-k="'+esc(k)+'" data-lv="'+esc(e.lv||'')+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'محفوظة ✓':'حفظتها')+'</button></div>'+
-        '<div class="lg-dcol"><div class="lg-dw" dir="ltr">'+(e.art?'<span class="lg-art">'+esc(e.art)+'</span> ':'')+esc(e.t)+(e.cur?' <span class="lg-badge ok sm">مختارة</span>':'')+'</div>'+
+        '<div class="lg-dcol"><div class="lg-dw" dir="ltr">'+(e.art?'<span class="lg-art">'+esc(e.art)+'</span> ':'')+esc(e.t)+(e.cur?' <span class="lg-badge ok sm">مختارة</span>':'')+(e.est?'<span class="lg-est" title="مستوى تقديري من التكرار، لا من قائمة مرجعية">~</span>':'')+'</div>'+
         (e.pr?'<div class="lg-dpr" dir="ltr">'+esc(e.pr)+'</div>':'')+(e.prAr?'<div class="lg-dpr lg-dpar" dir="rtl">'+esc(e.prAr)+'</div>':'')+'</div></div>';
     }
     function savePos(){ lsSet(posKey,{l:curLetter,r:rendered,t:Date.now()}); }
@@ -336,10 +336,10 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
         var e=x[2], pn=POSN[e.pos]||'', k=e.nt+'|'+e.ar, on=mem[k]?1:0, ek=e.ok||'';
         return '<div class="lg-drow'+(ek&&FIX[ek]?' lg-fixed':'')+'"><div class="lg-dm">'+esc(e.ar)+(e.en||pn?'<small>'+esc(e.en)+(e.en&&pn?' · ':'')+pn+'</small>':'')+'</div>'+
           '<div class="lg-dacts">'+say((e.art?e.art+' ':'')+e.t)+editBtn(ek,e.t,e.pr,e.ar,e.t)+'<button type="button" class="lg-mem lg-mk" data-k="'+esc(k)+'" data-lv="'+esc(e.lv||'')+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'محفوظة ✓':'حفظتها')+'</button></div>'+
-          '<div class="lg-dcol"><div class="lg-dw" dir="ltr">'+(e.art?'<span class="lg-art">'+esc(e.art)+'</span> ':'')+esc(e.t)+(e.cur?' <span class="lg-badge ok sm">مختارة</span>':'')+'</div>'+(e.pr?'<div class="lg-dpr" dir="ltr">'+esc(e.pr)+'</div>':'')+(e.prAr?'<div class="lg-dpr lg-dpar" dir="rtl">'+esc(e.prAr)+'</div>':'')+'</div></div>';
+          '<div class="lg-dcol"><div class="lg-dw" dir="ltr">'+(e.art?'<span class="lg-art">'+esc(e.art)+'</span> ':'')+esc(e.t)+(e.cur?' <span class="lg-badge ok sm">مختارة</span>':'')+(e.est?'<span class="lg-est" title="مستوى تقديري من التكرار، لا من قائمة مرجعية">~</span>':'')+'</div>'+(e.pr?'<div class="lg-dpr" dir="ltr">'+esc(e.pr)+'</div>':'')+(e.prAr?'<div class="lg-dpr lg-dpar" dir="rtl">'+esc(e.prAr)+'</div>':'')+'</div></div>';
         return '<div class="lg-drow"><div class="lg-dm">'+esc(e.ar)+(e.en||pn?'<small>'+esc(e.en)+(e.en&&pn?' · ':'')+pn+'</small>':'')+'</div>'+
           '<div class="lg-dacts">'+say((e.art?e.art+' ':'')+e.t)+'<button type="button" class="lg-mem lg-mk" data-k="'+esc(k)+'" data-lv="'+esc(e.lv||'')+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'محفوظة ✓':'حفظتها')+'</button></div>'+
-          '<div class="lg-dcol"><div class="lg-dw" dir="ltr">'+(e.art?'<span class="lg-art">'+esc(e.art)+'</span> ':'')+esc(e.t)+(e.cur?' <span class="lg-badge ok sm">مختارة</span>':'')+'</div>'+(e.pr?'<div class="lg-dpr" dir="ltr">'+esc(e.pr)+'</div>':'')+(e.prAr?'<div class="lg-dpr lg-dpar" dir="rtl">'+esc(e.prAr)+'</div>':'')+'</div></div>';
+          '<div class="lg-dcol"><div class="lg-dw" dir="ltr">'+(e.art?'<span class="lg-art">'+esc(e.art)+'</span> ':'')+esc(e.t)+(e.cur?' <span class="lg-badge ok sm">مختارة</span>':'')+(e.est?'<span class="lg-est" title="مستوى تقديري من التكرار، لا من قائمة مرجعية">~</span>':'')+'</div>'+(e.pr?'<div class="lg-dpr" dir="ltr">'+esc(e.pr)+'</div>':'')+(e.prAr?'<div class="lg-dpr lg-dpar" dir="rtl">'+esc(e.prAr)+'</div>':'')+'</div></div>';
       }).join('')+'</div>';
       if(hits.length>shownS) h+='<p style="text-align:center;margin:14px 0"><button type="button" class="btn btn-ghost btn-sm" id="lg-more-s">عرض المزيد</button></p>';
       sres.innerHTML=h;
