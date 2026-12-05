@@ -2,7 +2,7 @@
 (function(){
   'use strict';
   var root=document.getElementById('lg-root'); if(!root||!window.ATK_LANGS) return;
-  var LANGS=window.ATK_LANGS, code=(new URLSearchParams(location.search).get('l')||'').toLowerCase();
+  var LANGS=window.ATK_LANGS, code=((window.ATK_FORCE_LANG||new URLSearchParams(location.search).get('l'))||'').toLowerCase();
   var L=null; for(var i=0;i<LANGS.length;i++) if(LANGS[i].c===code) L=LANGS[i];
   var SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 8.6a4.5 4.5 0 0 1 0 6.8l-1-1.2a3.2 3.2 0 0 0 0-4.4l1-1.2z"/><path d="M18.8 6a8 8 0 0 1 0 12l-1-1.2a6.6 6.6 0 0 0 0-9.6l1-1.2z"/></svg>';
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
