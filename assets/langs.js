@@ -117,7 +117,7 @@
     loadCur(function(){ renderLevels(); var g=data.words.filter(byLv);
       panel.innerHTML=(g.length?('<nav class="toc lg-toc" aria-label="المواضيع">'+g.map(function(x,i){return '<a href="#t'+i+'">'+esc(x.t)+' <span class="lg-cnt">('+x.r.length+')</span></a>';}).join('')+'</nav>'+g.map(function(x,i){return '<section id="t'+i+'" style="padding:16px 0"><h2 class="cat">'+esc(x.t)+' <span class="lg-badge sm">'+x.lv+'</span></h2>'+rows(x.r)+'</section>';}).join('')):lvEmpty('كلمات مختارة'))+
         '<section class="lg-morewords" style="padding:26px 0 6px"><h2 class="cat">باقي كلمات القاموس <span class="lg-badge sm">'+(curLv||'كل المستويات')+'</span></h2>'+
-        '<p class="lg-meta">بعد الكلمات المختارة، هذه كل كلمات القاموس'+(curLv?' في المستوى ده':'')+' — نفس التصفح بالحروف، والكلام بيتحمّل مع النزول.</p>'+
+        '<p class="lg-meta">بعد الكلمات المختارة، هذه كل كلمات القاموس'+(curLv?' في المستوى ده':'')+' — نفس التصفح بالحروف، وتُحمَّل الكلمات تدريجياً مع النزول.</p>'+
         '<div id="lg-wbrowse">'+browseHostHtml()+'</div></section>';
       bindClear();
       buildDict(function(){ if(cur==='words') browseInto(document.getElementById('lg-wbrowse'),'words'); });
@@ -153,7 +153,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
       }
       function render(){
         var arr=list(), slice=arr.slice(0,shown);
-        meta.textContent=fmt(arr.length)+' محادثة'+(curLv?' في مستوى '+curLv:'')+(sit?' — '+sit:'')+(arr.length>shown?' (بنعرض أول '+shown+')':'');
+        meta.textContent=fmt(arr.length)+' محادثة'+(curLv?' في مستوى '+curLv:'')+(sit?' — '+sit:'')+(arr.length>shown?' (نعرض أول '+shown+')':'');
         wrap.innerHTML=slice.map(dlgHtml).join('')+(arr.length>shown?'<p style="text-align:center;margin:14px 0"><button type="button" class="btn btn-ghost btn-sm" id="lg-dmore">عرض '+Math.min(8,arr.length-shown)+' محادثة أخرى</button></p>':'<p class="lg-meta" style="text-align:center">خلصت المحادثات — '+fmt(arr.length)+' محادثة.</p>');
         var m=document.getElementById('lg-dmore'); if(m) m.onclick=function(){ shown+=8; render(); };
       }
@@ -330,7 +330,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
         if(r>=0) hits.push([r,e.cur?0:1,e]);
       }
       hits.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||a[2].t.length-b[2].t.length;});
-      meta.textContent=hits.length?('لقينا '+fmt(hits.length)+' نتيجة'+(curLv?' في مستوى '+curLv:'')+(hits.length>shownS?' (بنعرض أول '+shownS+')':'')+'. امسح البحث للعودة إلى التصفح.'):'لا نتائج'+(curLv?' في المستوى ده':'')+'. جرّب كتابة أخرى، أو امسح البحث وتصفّح بالحروف.';
+      meta.textContent=hits.length?('لقينا '+fmt(hits.length)+' نتيجة'+(curLv?' في مستوى '+curLv:'')+(hits.length>shownS?' (نعرض أول '+shownS+')':'')+'. امسح البحث للعودة إلى التصفح.'):'لا نتائج'+(curLv?' في المستوى ده':'')+'. جرّب كتابة أخرى، أو امسح البحث وتصفّح بالحروف.';
       var h='<div class="lg-dlist">'+hits.slice(0,shownS).map(function(x,i){
         var e=x[2], pn=POSN[e.pos]||'', k=e.nt+'|'+e.ar, on=mem[k]?1:0, ek=e.ok||'';
         return '<div class="lg-drow'+(ek&&FIX[ek]?' lg-fixed':'')+'"><div class="lg-dm">'+esc(e.ar)+(e.en||pn?'<small>'+esc(e.en)+(e.en&&pn?' · ':'')+pn+'</small>':'')+'</div>'+
