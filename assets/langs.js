@@ -56,7 +56,7 @@
     '<p class="lg-note">القاموس مبني على بيانات <a href="https://www.wiktionary.org/" rel="noopener">Wiktionary</a> عبر <a href="https://kaikki.org/" rel="noopener">kaikki.org</a> (Wiktextract)، ومرخّص CC BY-SA 4.0. المعاني العربية مأخوذة من جداول الترجمة في Wiktionary وممكن يكون فيها أخطاء. تقسيم المستويات مبني على تكرار الكلمة في الكلام اليومي (قوائم تكرار مفتوحة المصدر) — يعني تقريبي وبيمشي على الشائع الأول. «كلمات» و«جمل» و«محادثات» مكتوبة ومراجعة يدوياً.</p>';
   var panel=document.getElementById('lg-panel');
   var fbtn=document.createElement('button'); fbtn.type='button'; fbtn.className='chip lg-fixbtn'; fbtn.id='lg-fixbtn';
-  root.querySelector('.lg-tabs').appendChild(fbtn); paintFixCount();
+  root.querySelector('.lg-tabs').appendChild(fbtn); paintFixCount(); fbtn.addEventListener('click',function(){ openFixPanel(); });
 
   function say(t){ return '<button type="button" class="spk" data-say="'+esc(t)+'" data-lang="'+L.tts+'" aria-label="اسمع" title="اسمع">'+SVG+'</button>'; }
   function loadCur(cb){ if(data) return cb(); fetch('assets/lang/'+L.c+'.json').then(function(r){return r.json();}).then(function(d){data=d;cb();}).catch(function(){panel.innerHTML='<div class="tip">مقدرناش نحمّل المحتوى. جرّب تاني لما النت يرجع.</div>';}); }
