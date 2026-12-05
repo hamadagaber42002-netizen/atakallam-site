@@ -83,7 +83,7 @@
   var quizEl = document.getElementById('quiz');
   if (quizEl){
     var data = JSON.parse(document.getElementById('quiz-data').textContent);
-    var KEY = 'atakallam_quiz_v1';
+    var KEY = 'atakallam_quiz_v1' + (quizEl.getAttribute('data-quiz-key') ? ':' + quizEl.getAttribute('data-quiz-key') : '');
     var state = { unlocked: 1, scores: {} };
     try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.unlocked) state = s; } catch(e){}
     var cur = 0, order = [], qi = 0, score = 0, answered = false;
@@ -111,6 +111,7 @@
       order = data[cur].qs.map(function(q,i){ return i; });
       for (var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=order[i]; order[i]=order[j]; order[j]=t; }
       qi = 0; score = 0; answered = false;
+      state.cur = cur; save();
       next();
     }
     function next(){
@@ -155,7 +156,7 @@
     }
     function finish(){
       elBar.style.width = '100%';
-      state.scores[cur] = score;
+      state.scores[cur] = Math.max(state.scores[cur] || 0, score);
       if (score >= 7 && state.unlocked < Math.min(cur + 2, data.length)) state.unlocked = Math.min(cur + 2, data.length);
       save(); renderStages();
       elCount.textContent = 'خلصت';
@@ -165,6 +166,7 @@
       elBox.querySelector('#retry').addEventListener('click', start);
       elBox.querySelector('#nextstage').addEventListener('click', function(){ elStages.scrollIntoView({behavior:'smooth'}); });
     }
+    if (state.cur != null && state.cur > 0 && state.cur < state.unlocked) cur = state.cur;
     renderStages();
     start();
   }
