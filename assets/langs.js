@@ -59,7 +59,10 @@
   root.querySelector('.lg-tabs').appendChild(fbtn); paintFixCount(); fbtn.addEventListener('click',function(){ openFixPanel(); });
 
   function say(t){ return '<button type="button" class="spk" data-say="'+esc(t)+'" data-lang="'+L.tts+'" aria-label="اسمع" title="اسمع">'+SVG+'</button>'; }
-  function loadCur(cb){ if(data) return cb(); fetch('assets/lang/'+L.c+'.json').then(function(r){return r.json();}).then(function(d){data=d;cb();}).catch(function(){panel.innerHTML='<div class="tip">مقدرناش نحمّل المحتوى. جرّب تاني لما النت يرجع.</div>';}); }
+  function realCounts(){ if(!data||!data.levels) return; var w=0,s=0,d=0,k;
+    for(k in data.levels){ w+=data.levels[k].w||0; s+=data.levels[k].s||0; d+=data.levels[k].d||0; }
+    setHead(L.ar,'قاموس فيه '+fmt(n.dict)+' كلمة بمعانيها العربية، و'+w+' كلمة مختارة بالمواضيع، و'+s+' جملة، و'+d+' محادثة.'); }
+  function loadCur(cb){ if(data){cb();realCounts();return;} fetch('assets/lang/'+L.c+'.json').then(function(r){return r.json();}).then(function(d){data=d;cb();realCounts();}).catch(function(){panel.innerHTML='<div class="tip">مقدرناش نحمّل المحتوى. جرّب تاني لما النت يرجع.</div>';}); }
 
   /* ---------- levels ---------- */
   function renderLevels(){
