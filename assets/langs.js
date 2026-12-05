@@ -29,7 +29,7 @@
   var LVNAME={A1:'مبتدئ أول',A2:'مبتدئ',B1:'متوسط',B2:'متوسط متقدم',C1:'متقدم',C2:'إتقان',N:'كلمات نادرة'};
   var PER=120;
 
-  var data=null, dict=null, groups=null, letters=null, cur='dict', scrollFns=[];
+  var data=null, dict=null, rawLen=0, groups=null, letters=null, cur='dict', scrollFns=[];
   var mem=lsGet('atk.dict.mem.'+L.c,{});
   if(!mem||typeof mem!=='object'||Array.isArray(mem)) mem={};
   var FIX=lsGet('atk.fix.'+L.c,{});
@@ -205,6 +205,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
     var p2=fetch('assets/dict/dict-'+L.c+'.json').then(function(r){return r.json();});
     Promise.all([p1,p2]).then(function(v){
       var raw=v[1], lvs=data.lvstr||'', out=[], seen={};
+      rawLen=raw.length;
       try{ var _realLen=(raw&&raw.length)||0; if(_realLen){ var _ld=document.getElementById('lg-lede'); if(_ld) _ld.textContent=_ld.textContent.replace(/قاموس فيه [\d,]+ كلمة/,'قاموس فيه '+fmt(_realLen)+' كلمة'); } }catch(e){}
       data.words.forEach(function(g){g.r.forEach(function(w){ var bare=normT(w[0].replace(ART,'')), k='w|'+w[0], f=FIX[k]||{}; seen[bare]=1; out.push({t:f.t||w[0],art:'',pr:f.pr||w[1],ar:f.ar||w[2],en:'',pos:'',cur:1,lv:g.lv||'A2',nt:bare,na:normAr(f.ar||w[2]),ne:'',ok:k}); });});
       raw.forEach(function(e,i){ var nt=normT(e[0]); if(seen[nt]) return; var c=lvs.charAt(i)||'7', k='d|'+e[0], f=FIX[k]||{}; out.push({t:f.t||e[0],art:e[1],pr:f.pr||e[2],ar:f.ar||e[3],en:e[4],pos:e[5],prAr:e[6]||'',cur:0,lv:LVCODES[(parseInt(c,10)||7)-1],nt:nt,na:normAr(f.ar||e[3]),ne:(e[4]||'').toLowerCase(),ok:k}); });
@@ -307,7 +308,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
     var ui=null, shownS=60, timer=null;
     function searchNow(){
       var s=q.value.trim();
-      if(!s){ sres.innerHTML=''; host.hidden=false; if(ui){ ui.alpha.hidden=false; ui.pos.hidden=false; ui.renderList(); } meta.textContent=fmt(dict.length)+' كلمة في القاموس'+(curLv?' — بتشوف مستوى '+curLv:'')+'. اتصفّح بالحروف، أو استخدم خانة البحث لو عايز كلمة معينة.'; return; }
+      if(!s){ sres.innerHTML=''; host.hidden=false; if(ui){ ui.alpha.hidden=false; ui.pos.hidden=false; ui.renderList(); } meta.textContent=fmt(rawLen||dict.length)+' كلمة في القاموس'+(curLv?' — بتشوف مستوى '+curLv:'')+'. اتصفّح بالحروف، أو استخدم خانة البحث لو عايز كلمة معينة.'; return; }
       if(ui){ ui.alpha.hidden=true; ui.pos.hidden=true; }
       host.hidden=true;
       var isAr=/[\u0600-\u06FF]/.test(s), ns=isAr?normAr(s):normT(s).replace(ART,''), hits=[], src=curLv?dict.filter(function(e){return e.lv===curLv;}):dict;
@@ -354,7 +355,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
     buildDict(function(){
       if(cur!=='dict') return;
       ui=browseInto(host,'dict');
-      meta.textContent=fmt(dict.length)+' كلمة في القاموس'+(curLv?' — بتشوف مستوى '+curLv:'')+'. اتصفّح بالحروف، أو استخدم خانة البحث لو عايز كلمة معينة.';
+      meta.textContent=fmt(rawLen||dict.length)+' كلمة في القاموس'+(curLv?' — بتشوف مستوى '+curLv:'')+'. اتصفّح بالحروف، أو استخدم خانة البحث لو عايز كلمة معينة.';
     });
   }
 
