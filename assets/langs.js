@@ -253,7 +253,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
       for(var i=0;i<letters.length;i++) total+=(groups[letters[i]]||[]).length;
       var hid=0; if(hideMem) hid=(groups[curLetter]||[]).length-arr.length;
       pos.innerHTML='<span>حرف <b dir="auto">'+esc(curLetter)+'</b> · تعرض <b>'+fmt(shown)+'</b> من <b>'+fmt(arr.length)+'</b> كلمة'+(hid?' <small>(و'+fmt(hid)+' محفوظة مخفية)</small>':'')+'</span>'+
-        '<span>في '+(curLv?'المستوى '+curLv:'القاموس')+': كلمة <b>'+fmt(Math.min(start+shown,total))+'</b> من <b>'+fmt(total)+'</b></span>'+(resumed?'<span>'+esc(resumed)+'</span>':'');
+        '<span>في '+(curLv?'المستوى '+curLv:'القائمة')+': مدخل <b>'+fmt(Math.min(start+shown,total))+'</b> من <b>'+fmt(total)+'</b></span>'+(resumed?'<span>'+esc(resumed)+'</span>':'');
     }
     function rowHtml(e,i){
       var pn=POSN[e.pos]||'', k=keyOf(e), on=mem[k]?1:0, ek=e.ok||'';
@@ -302,7 +302,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
 
   /* ---------- dictionary tab ---------- */
   function showDict(){
-    panel.innerHTML='<div class="lg-src"><b>مصدر القاموس:</b> <a href="https://www.wiktionary.org/" target="_blank" rel="noopener">Wiktionary</a> عبر <a href="https://kaikki.org/" target="_blank" rel="noopener">kaikki.org</a> — ترخيص CC BY-SA 4.0. المعاني العربية متطابقة مع معاني Wiktionary الإنجليزية، فقد تكون عامة أو ناقصة: الكلمة التي لها أكثر من معنى تظهر بمعنى واحد فقط. إن لم يطابق المعنى السياق، فراجع Wiktionary.</div><div class="lg-search"><input id="lg-q" type="search" autocomplete="off" placeholder="ابحث في القاموس (اختياري) — أو تصفّح أدناه" aria-label="ابحث في القاموس"><div id="lg-meta" class="lg-meta">جارٍ تحميل القاموس (نحو 2 ميجا)…</div></div>'+
+    panel.innerHTML='<div class="lg-src"><b>مصدر القاموس:</b> <a href="https://www.wiktionary.org/" target="_blank" rel="noopener">Wiktionary</a> عبر <a href="https://kaikki.org/" target="_blank" rel="noopener">kaikki.org</a> — ترخيص CC BY-SA 4.0. المعاني العربية متطابقة مع معاني Wiktionary الإنجليزية، فقد تكون عامة أو ناقصة: الكلمة التي لها أكثر من معنى تظهر بمعنى واحد فقط. إن لم يطابق المعنى السياق، فراجع Wiktionary. القائمة تضم كذلك كلمات المواضيع المختارة التي ليست في القاموس، فعدد مدخلات القائمة أكبر من عدد كلمات القاموس.</div><div class="lg-search"><input id="lg-q" type="search" autocomplete="off" placeholder="ابحث في القاموس (اختياري) — أو تصفّح أدناه" aria-label="ابحث في القاموس"><div id="lg-meta" class="lg-meta">جارٍ تحميل القاموس (نحو 2 ميجا)…</div></div>'+
       '<div id="lg-dbrowse">'+browseHostHtml()+'</div><div id="lg-sres"></div>';
     var q=document.getElementById('lg-q'), meta=document.getElementById('lg-meta'), host=document.getElementById('lg-dbrowse'), sres=document.getElementById('lg-sres');
     var ui=null, shownS=60, timer=null;
