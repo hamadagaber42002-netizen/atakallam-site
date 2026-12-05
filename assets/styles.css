@@ -631,3 +631,5 @@ html:not([data-mode="dark"])[data-palette="f"] .nav a[aria-current="page"]{backg
 .lg-ed-x{grid-column:2;grid-row:1;border:0;background:transparent;color:var(--muted);font-size:1rem;cursor:pointer;padding:4px 6px;border-radius:8px}
 .lg-ed-x:hover{color:var(--accent);background:var(--tint)}
 .lg-fixpanel-b{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+.lg-est{display:inline-block;margin-inline-start:.3em;color:#8a7f6b;font-weight:700;font-size:.85em;vertical-align:super;cursor:help}
