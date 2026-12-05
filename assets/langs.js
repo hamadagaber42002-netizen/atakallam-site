@@ -9,11 +9,11 @@
   function lsGet(k,d){ try{ var v=window.localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
   function lsSet(k,v){ try{ window.localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
   function setHead(t,l){document.getElementById('lg-title').textContent=t;document.getElementById('lg-lede').textContent=l;document.getElementById('lg-crumb').textContent=t.replace(/^.*؟ /,'');document.title=t+' — أتكلم';}
-  if(!L){ setHead('اللغة مش موجودة','اختار لغة من صفحة اللغات.'); root.innerHTML='<a class="btn btn-primary" href="languages.html">كل اللغات</a>'; return; }
+  if(!L){ setHead('اللغة غير متاحة','اختار لغة من صفحة اللغات.'); root.innerHTML='<a class="btn btn-primary" href="languages.html">كل اللغات</a>'; return; }
   if(!L.ready){
     setHead(L.ar,'');
     document.getElementById('lg-lede').innerHTML='اللغة '+esc(L.ar)+' ('+esc(L.nat)+') قريباً على أتكلم.';
-    root.innerHTML='<div class="tip" style="margin-bottom:18px"><strong>قريباً.</strong> محتوى اللغة دي لسه متجهزش، ومش هنعرض كلمات أو جمل غير مراجعة. الأقسام الأربعة هتظهر هنا لما تبقى جاهزة.</div><div class="chips lg-tabs"><span class="chip lg-off">قاموس <small>قريباً</small></span><span class="chip lg-off">كلمات <small>قريباً</small></span><span class="chip lg-off">جمل <small>قريباً</small></span><span class="chip lg-off">محادثات <small>قريباً</small></span></div><p><a class="btn btn-ghost" href="languages.html">رجوع لكل اللغات</a></p>';
+    root.innerHTML='<div class="tip" style="margin-bottom:18px"><strong>قريباً.</strong> محتوى هذه اللغة لم يُجهَّز بعد، ولن نعرض كلمات أو جملاً غير مراجعة. ستظهر الأقسام الأربعة هنا حين تصبح جاهزة.</div><div class="chips lg-tabs"><span class="chip lg-off">قاموس <small>قريباً</small></span><span class="chip lg-off">كلمات <small>قريباً</small></span><span class="chip lg-off">جمل <small>قريباً</small></span><span class="chip lg-off">محادثات <small>قريباً</small></span></div><p><a class="btn btn-ghost" href="languages.html">رجوع لكل اللغات</a></p>';
     return;
   }
 
@@ -55,7 +55,7 @@
   var tabs=[['dict','قاموس'],['words','كلمات'],['sents','جمل'],['dlg','محادثات']];
   root.innerHTML='<section id="lg-levels" class="lg-levels"></section>'+
     '<div class="chips lg-tabs" role="tablist">'+tabs.map(function(t){return '<button type="button" class="chip" role="tab" data-tab="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div><div id="lg-panel"></div>'+
-    '<p class="lg-note">القاموس مبني على بيانات <a href="https://www.wiktionary.org/" rel="noopener">Wiktionary</a> عبر <a href="https://kaikki.org/" rel="noopener">kaikki.org</a> (Wiktextract)، ومرخّص CC BY-SA 4.0. المعاني العربية مأخوذة من جداول الترجمة في Wiktionary وممكن يكون فيها أخطاء. تقسيم المستويات مبني على تكرار الكلمة في الكلام اليومي (قوائم تكرار مفتوحة المصدر) — يعني تقريبي وبيمشي على الشائع الأول. «كلمات» و«جمل» و«محادثات» مكتوبة ومراجعة يدوياً.</p>';
+    '<p class="lg-note">القاموس مبني على بيانات <a href="https://www.wiktionary.org/" rel="noopener">Wiktionary</a> عبر <a href="https://kaikki.org/" rel="noopener">kaikki.org</a> (Wiktextract)، ومرخّص CC BY-SA 4.0. المعاني العربية مأخوذة من جداول الترجمة في Wiktionary وقد تحوي أخطاء. تقسيم المستويات مبني على تكرار الكلمة في الكلام اليومي (قوائم تكرار مفتوحة المصدر) — أي أنه تقريبي ويبدأ بالأشيع. «كلمات» و«جمل» و«محادثات» مكتوبة ومراجَعة يدوياً.</p>';
   var panel=document.getElementById('lg-panel');
   var fbtn=document.createElement('button'); fbtn.type='button'; fbtn.className='chip lg-fixbtn'; fbtn.id='lg-fixbtn';
   root.querySelector('.lg-tabs').appendChild(fbtn); paintFixCount(); fbtn.addEventListener('click',function(){ openFixPanel(); });
@@ -64,7 +64,7 @@
   function realCounts(){ if(!data||!data.levels) return; var w=0,s=0,d=0,k;
     for(k in data.levels){ w+=data.levels[k].w||0; s+=data.levels[k].s||0; d+=data.levels[k].d||0; }
     setHead(L.ar,'قاموس فيه '+fmt(n.dict)+' كلمة بمعانيها العربية، و'+w+' كلمة مختارة بالمواضيع، و'+s+' جملة، و'+d+' محادثة.'); }
-  function loadCur(cb){ if(data){cb();realCounts();return;} fetch('assets/lang/'+L.c+'.json').then(function(r){return r.json();}).then(function(d){data=d;cb();realCounts();}).catch(function(){panel.innerHTML='<div class="tip">مقدرناش نحمّل المحتوى. جرّب تاني لما النت يرجع.</div>';}); }
+  function loadCur(cb){ if(data){cb();realCounts();return;} fetch('assets/lang/'+L.c+'.json').then(function(r){return r.json();}).then(function(d){data=d;cb();realCounts();}).catch(function(){panel.innerHTML='<div class="tip">تعذّر تحميل المحتوى. حاول مرة أخرى عند عودة الاتصال.</div>';}); }
 
   /* ---------- levels ---------- */
   function renderLevels(){
@@ -75,7 +75,7 @@
     function stats(x){ return '<span>'+fmt(x.w)+' كلمة مختارة</span><span>'+fmt(x.s)+' جملة</span><span>'+fmt(x.d)+' محادثة</span>'; }
     function card(k){
       var x=lv[k]||{w:0,s:0,d:0,dict:0}, tot=x.w+x.dict, got=lvMemCount(k), pct=tot?Math.min(100,Math.round(got*100/tot)):0;
-      var thin=(!x.s&&!x.d)?'<span class="lg-lv-thin">مفيش جمل ولا محادثات في المستوى ده لسه — القاموس فيه '+fmt(x.dict)+' كلمة</span>':'';
+      var thin=(!x.s&&!x.d)?'<span class="lg-lv-thin">لا توجد جمل ولا محادثات في هذا المستوى بعد — القاموس فيه '+fmt(x.dict)+' كلمة</span>':'';
       return '<button type="button" class="lg-lv'+(curLv===k?' on':'')+'" data-lv="'+k+'" aria-pressed="'+(curLv===k?'true':'false')+'">'+
         '<span class="lg-lv-top"><span class="lg-lv-code">'+k+'</span><span class="lg-lv-name">'+LVNAME[k]+'</span></span>'+
         '<span class="lg-lv-stats">'+stats(x)+'</span>'+
@@ -85,16 +85,16 @@
     }
     var a1=lv.A1||{w:0,s:0,d:0,dict:0};
     var start='<button type="button" class="lg-start-box'+(curLv==='A1'?' on':'')+'" data-lv="A1" aria-pressed="'+(curLv==='A1'?'true':'false')+'">'+
-      '<span class="lg-start-q">هتبدأ من الصفر؟</span>'+
+      '<span class="lg-start-q">هل تبدأ من الصفر؟</span>'+
       '<span class="lg-start-cta">اضغط هنا <span aria-hidden="true">←</span></span>'+
-      '<span class="lg-start-sub">هنمشيك من أول مستوى (A1): '+statsTxt(a1)+'، وقاموس '+fmt(a1.dict)+' كلمة.</span></button>';
-    var chosen=curLv?('المستوى المختار دلوقتي: <b>'+curLv+' — '+LVNAME[curLv]+'</b>. تقدر تغيّره في أي وقت من غير ما تفقد اللي حفظته.'):'لسه مختارتش مستوى، فكل المستويات ظاهرة تحت. اختار مستواك وهنفتكر اختيارك في الزيارة الجاية.';
-    host.innerHTML='<div class="lg-lv-head"><h2>المستويات</h2><p>كل مستوى لوحده: كلمات وجمل ومحادثات وقاموس. المستويات كلها مفتوحة، واختيارك بيتحفظ.</p></div>'+
+      '<span class="lg-start-sub">سنبدأ بك من أول مستوى (A1): '+statsTxt(a1)+'، وقاموس '+fmt(a1.dict)+' كلمة.</span></button>';
+    var chosen=curLv?('المستوى المختار الآن: <b>'+curLv+' — '+LVNAME[curLv]+'</b>. يمكنك تغييره في أي وقت دون أن تفقد ما حفظته.'):'لم تختر مستوى بعد، فكل المستويات ظاهرة أدناه. اختر مستواك وسنتذكر اختيارك في الزيارة القادمة.';
+    host.innerHTML='<div class="lg-lv-head"><h2>المستويات</h2><p>كل مستوى على حدة: كلمات وجمل ومحادثات وقاموس. كل المستويات مفتوحة، واختيارك يُحفظ.</p></div>'+
       '<div class="lg-start"><div class="lg-start-col">'+start+'</div>'+
-      '<div class="lg-start-col"><div class="lg-start-h">أو اختار مستواك<span>لو مش مبتدئ، اقفز على المستوى اللي يناسبك — من A2 لـ C2.</span></div>'+
+      '<div class="lg-start-col"><div class="lg-start-h">أو اختر مستواك<span>إن لم تكن مبتدئاً، فانتقل إلى المستوى الذي يناسبك — من A2 إلى C2.</span></div>'+
       '<div class="lg-lv-grid">'+CARDCODES.map(card).join('')+'</div></div></div>'+
       '<p class="lg-lv-all"><button type="button" class="chip'+(curLv?'':' on')+'" data-lv="">كل المستويات</button><span class="lg-lv-hint">'+chosen+'</span></p>'+
-      '<p class="lg-lv-hint lg-lv-note">إزاي اتقسمت المستويات: A1 أشيع 600 كلمة، وبعدها A2 وB1 وB2 وC1 وC2 على حسب تكرار الكلمة في الكلام اليومي، والكلمات اللي برّه قوائم التكرار الشائعة بتفضل في القاموس من غير مستوى. التقسيم تقريبي، والمحتوى المختار متوزّع عليه بالمنهج.</p>';
+      '<p class="lg-lv-hint lg-lv-note">كيف قُسمت المستويات: A1 أشيع 600 كلمة، ثم A2 وB1 وB2 وC1 وC2 حسب تكرار الكلمة في الكلام اليومي، والكلمات التي تقع خارج قوائم التكرار الشائعة تبقى في القاموس دون مستوى. التقسيم تقريبي، والمحتوى المختار موزَّع عليه بالمنهج.</p>';
     host.onclick=function(ev){ var b=ev.target.closest('[data-lv]'); if(!b) return; setLv(b.getAttribute('data-lv')||null); };
   }
   function setLv(k){
@@ -107,7 +107,7 @@
     var k='w|'+w[0], f=FIX[k]||{}, t=f.t||w[0], pr=f.pr||w[1], ar=f.ar||w[2];
     return '<div class="row lg-row'+(FIX[k]?' lg-fixed':'')+'"><div class="ar">'+esc(ar)+'</div><div class="act">'+say(t)+editBtn(k,t,pr,ar,w[0])+'</div><div class="lg-wl"><div class="en lg-t" dir="ltr">'+esc(t)+'</div><div class="pron" dir="ltr">'+esc(pr)+'</div></div></div>';
   }).join('')+'</div>'; }
-  function lvEmpty(what){ return '<div class="tip">مفيش '+what+' في مستوى '+(curLv||'')+' لسه. اختار مستوى تاني من فوق، أو <button type="button" class="btn btn-ghost btn-sm" id="lg-clear">شوف كل المستويات</button></div>'; }
+  function lvEmpty(what){ return '<div class="tip">لا توجد '+what+' في مستوى '+(curLv||'')+' بعد. اختر مستوى آخر من الأعلى، أو <button type="button" class="btn btn-ghost btn-sm" id="lg-clear">اعرض كل المستويات</button></div>'; }
   function bindClear(){ var b=document.getElementById('lg-clear'); if(b) b.onclick=function(){ setLv(null); }; }
   function browseHostHtml(tag){
     return '<div class="lg-toolbar"><button type="button" class="lg-mem lg-hide" aria-pressed="false">إخفاء المحفوظة</button><span class="lg-memc lg-memcount"></span></div>'+
@@ -117,7 +117,7 @@
     loadCur(function(){ renderLevels(); var g=data.words.filter(byLv);
       panel.innerHTML=(g.length?('<nav class="toc lg-toc" aria-label="المواضيع">'+g.map(function(x,i){return '<a href="#t'+i+'">'+esc(x.t)+' <span class="lg-cnt">('+x.r.length+')</span></a>';}).join('')+'</nav>'+g.map(function(x,i){return '<section id="t'+i+'" style="padding:16px 0"><h2 class="cat">'+esc(x.t)+' <span class="lg-badge sm">'+x.lv+'</span></h2>'+rows(x.r)+'</section>';}).join('')):lvEmpty('كلمات مختارة'))+
         '<section class="lg-morewords" style="padding:26px 0 6px"><h2 class="cat">باقي كلمات القاموس <span class="lg-badge sm">'+(curLv||'كل المستويات')+'</span></h2>'+
-        '<p class="lg-meta">بعد الكلمات المختارة، دي كل كلمات القاموس'+(curLv?' في المستوى ده':'')+' — نفس التصفح بالحروف، والكلام بيتحمّل مع النزول.</p>'+
+        '<p class="lg-meta">بعد الكلمات المختارة، هذه كل كلمات القاموس'+(curLv?' في المستوى ده':'')+' — نفس التصفح بالحروف، والكلام بيتحمّل مع النزول.</p>'+
         '<div id="lg-wbrowse">'+browseHostHtml()+'</div></section>';
       bindClear();
       buildDict(function(){ if(cur==='words') browseInto(document.getElementById('lg-wbrowse'),'words'); });
@@ -154,11 +154,11 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
       function render(){
         var arr=list(), slice=arr.slice(0,shown);
         meta.textContent=fmt(arr.length)+' محادثة'+(curLv?' في مستوى '+curLv:'')+(sit?' — '+sit:'')+(arr.length>shown?' (بنعرض أول '+shown+')':'');
-        wrap.innerHTML=slice.map(dlgHtml).join('')+(arr.length>shown?'<p style="text-align:center;margin:14px 0"><button type="button" class="btn btn-ghost btn-sm" id="lg-dmore">عرض '+Math.min(8,arr.length-shown)+' محادثة كمان</button></p>':'<p class="lg-meta" style="text-align:center">خلصت المحادثات — '+fmt(arr.length)+' محادثة.</p>');
+        wrap.innerHTML=slice.map(dlgHtml).join('')+(arr.length>shown?'<p style="text-align:center;margin:14px 0"><button type="button" class="btn btn-ghost btn-sm" id="lg-dmore">عرض '+Math.min(8,arr.length-shown)+' محادثة أخرى</button></p>':'<p class="lg-meta" style="text-align:center">خلصت المحادثات — '+fmt(arr.length)+' محادثة.</p>');
         var m=document.getElementById('lg-dmore'); if(m) m.onclick=function(){ shown+=8; render(); };
       }
       function playAll(d,btn){
-        if(!('speechSynthesis' in window)){ btn.textContent='الصوت مش متاح هنا'; return; }
+        if(!('speechSynthesis' in window)){ btn.textContent='الصوت غير متاح هنا'; return; }
         window.speechSynthesis.cancel();
         var i=0; btn.disabled=true; btn.textContent='بيتشغل…';
         function next(){
@@ -212,7 +212,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
       var loc=L.c==='ru'?'ru':(L.c==='de'?'de':'en');
       out.sort(function(a,b){ return a.nt.localeCompare(b.nt,loc); });
       dict=out; rebuildGroups(); cb();
-    }).catch(function(){ panel.innerHTML='<div class="tip">مقدرناش نحمّل القاموس. جرّب تاني لما النت يرجع.</div>'; });
+    }).catch(function(){ panel.innerHTML='<div class="tip">تعذّر تحميل القاموس. حاول مرة أخرى عند عودة الاتصال.</div>'; });
   }
   function rebuildGroups(){
     groups={};
@@ -236,7 +236,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
     function listFor(){ var arr=(groups&&groups[curLetter])||[]; if(!hideMem) return arr; return arr.filter(function(e){ return !mem[keyOf(e)]; }); }
     function offsetBefore(k){ var t=0; for(var i=0;i<letters.length;i++){ if(letters[i]===k) break; t+=(groups[letters[i]]||[]).length; } return t; }
     function paintMem(){
-      if(memc){ var c=Object.keys(mem).length; memc.textContent=c?('حفظت '+fmt(c)+' كلمة'):'لسه محفظتش ولا كلمة — دوس «حفظتها» على أي كلمة.'; }
+      if(memc){ var c=Object.keys(mem).length; memc.textContent=c?('حفظت '+fmt(c)+' كلمة'):'لم تحفظ أي كلمة بعد — اضغط «حفظتها» على أي كلمة.'; }
       if(hideBtn){ hideBtn.setAttribute('aria-pressed',hideMem?'true':'false'); hideBtn.textContent=hideMem?'وريني المحفوظة':'إخفاء المحفوظة'; hideBtn.disabled=Object.keys(mem).length?false:true; }
     }
     function paintAlpha(){
@@ -252,7 +252,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
       var start=offsetBefore(curLetter), shown=Math.min(rendered,arr.length), total=0;
       for(var i=0;i<letters.length;i++) total+=(groups[letters[i]]||[]).length;
       var hid=0; if(hideMem) hid=(groups[curLetter]||[]).length-arr.length;
-      pos.innerHTML='<span>حرف <b dir="auto">'+esc(curLetter)+'</b> · بتشوف <b>'+fmt(shown)+'</b> من <b>'+fmt(arr.length)+'</b> كلمة'+(hid?' <small>(و'+fmt(hid)+' محفوظة مخفية)</small>':'')+'</span>'+
+      pos.innerHTML='<span>حرف <b dir="auto">'+esc(curLetter)+'</b> · تعرض <b>'+fmt(shown)+'</b> من <b>'+fmt(arr.length)+'</b> كلمة'+(hid?' <small>(و'+fmt(hid)+' محفوظة مخفية)</small>':'')+'</span>'+
         '<span>في '+(curLv?'المستوى '+curLv:'القاموس')+': كلمة <b>'+fmt(Math.min(start+shown,total))+'</b> من <b>'+fmt(total)+'</b></span>'+(resumed?'<span>'+esc(resumed)+'</span>':'');
     }
     function rowHtml(e,i){
@@ -267,7 +267,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
     function renderList(){
       var arr=listFor(), slice=arr.slice(0,rendered);
       var h='<div class="lg-dlist">'+slice.map(rowHtml).join('')+'</div>';
-      if(arr.length>rendered) h+='<p style="text-align:center;margin:14px 0"><button type="button" class="btn btn-ghost btn-sm" id="lg-more">عرض '+fmt(Math.min(PER,arr.length-rendered))+' كلمة كمان</button></p>';
+      if(arr.length>rendered) h+='<p style="text-align:center;margin:14px 0"><button type="button" class="btn btn-ghost btn-sm" id="lg-more">عرض '+fmt(Math.min(PER,arr.length-rendered))+' كلمة أخرى</button></p>';
       else h+='<p class="lg-meta" style="text-align:center">خلص حرف <span dir="auto">'+esc(curLetter)+'</span> — '+fmt(arr.length)+' كلمة. اختار حرف تاني من فوق.</p>';
       res.innerHTML=h;
       var m=document.getElementById('lg-more'); if(m) m.onclick=function(){ rendered+=PER; renderList(); savePos(); };
@@ -294,7 +294,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
       if(window.innerHeight+window.pageYOffset>=document.documentElement.scrollHeight-700){ rendered+=PER; renderList(); savePos(); }
     };
     scrollFns.push(scrollFn); window.addEventListener('scroll',scrollFn,{passive:true});
-    if(saved&&saved.l&&groups[saved.l]){ curLetter=saved.l; rendered=Math.max(PER,saved.r||PER); resumed='كمّلت من حرف '+saved.l+' زي ما وقفت المرة اللي فاتت.'; }
+    if(saved&&saved.l&&groups[saved.l]){ curLetter=saved.l; rendered=Math.max(PER,saved.r||PER); resumed='كمّلت من حرف '+saved.l+' كما توقفت في المرة السابقة.'; }
     else { curLetter=letters.filter(function(k){ return (groups[k]||[]).length; })[0]; rendered=PER; }
     paintMem(); paintAlpha(); renderList();
     return {res:res,alpha:alpha,pos:pos,renderList:renderList,paintMem:paintMem};
@@ -302,13 +302,13 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
 
   /* ---------- dictionary tab ---------- */
   function showDict(){
-    panel.innerHTML='<div class="lg-src"><b>مصدر القاموس:</b> <a href="https://www.wiktionary.org/" target="_blank" rel="noopener">Wiktionary</a> عبر <a href="https://kaikki.org/" target="_blank" rel="noopener">kaikki.org</a> — ترخيص CC BY-SA 4.0. المعاني العربية متطابقة مع معاني Wiktionary الإنجليزية، فممكن تكون عامة أو ناقصة: الكلمة اللي ليها أكتر من معنى بتظهر بمعنى واحد بس. لو المعنى مش مطابق للسياق، راجع Wiktionary.</div><div class="lg-search"><input id="lg-q" type="search" autocomplete="off" placeholder="دوّر في القاموس (اختياري) — أو اتصفّح تحت" aria-label="ابحث في القاموس"><div id="lg-meta" class="lg-meta">بنحمّل القاموس (حوالي 2 ميجا)…</div></div>'+
+    panel.innerHTML='<div class="lg-src"><b>مصدر القاموس:</b> <a href="https://www.wiktionary.org/" target="_blank" rel="noopener">Wiktionary</a> عبر <a href="https://kaikki.org/" target="_blank" rel="noopener">kaikki.org</a> — ترخيص CC BY-SA 4.0. المعاني العربية متطابقة مع معاني Wiktionary الإنجليزية، فقد تكون عامة أو ناقصة: الكلمة التي لها أكثر من معنى تظهر بمعنى واحد فقط. إن لم يطابق المعنى السياق، فراجع Wiktionary.</div><div class="lg-search"><input id="lg-q" type="search" autocomplete="off" placeholder="ابحث في القاموس (اختياري) — أو تصفّح أدناه" aria-label="ابحث في القاموس"><div id="lg-meta" class="lg-meta">جارٍ تحميل القاموس (نحو 2 ميجا)…</div></div>'+
       '<div id="lg-dbrowse">'+browseHostHtml()+'</div><div id="lg-sres"></div>';
     var q=document.getElementById('lg-q'), meta=document.getElementById('lg-meta'), host=document.getElementById('lg-dbrowse'), sres=document.getElementById('lg-sres');
     var ui=null, shownS=60, timer=null;
     function searchNow(){
       var s=q.value.trim();
-      if(!s){ sres.innerHTML=''; host.hidden=false; if(ui){ ui.alpha.hidden=false; ui.pos.hidden=false; ui.renderList(); } meta.textContent=fmt(rawLen||dict.length)+' كلمة في القاموس'+(curLv?' — بتشوف مستوى '+curLv:'')+'. اتصفّح بالحروف، أو استخدم خانة البحث لو عايز كلمة معينة.'; return; }
+      if(!s){ sres.innerHTML=''; host.hidden=false; if(ui){ ui.alpha.hidden=false; ui.pos.hidden=false; ui.renderList(); } meta.textContent=fmt(rawLen||dict.length)+' كلمة في القاموس'+(curLv?' — تعرض مستوى '+curLv:'')+'. تصفّح بالحروف، أو استخدم خانة البحث إن أردت كلمة معينة.'; return; }
       if(ui){ ui.alpha.hidden=true; ui.pos.hidden=true; }
       host.hidden=true;
       var isAr=/[\u0600-\u06FF]/.test(s), ns=isAr?normAr(s):normT(s).replace(ART,''), hits=[], src=curLv?dict.filter(function(e){return e.lv===curLv;}):dict;
@@ -330,7 +330,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
         if(r>=0) hits.push([r,e.cur?0:1,e]);
       }
       hits.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||a[2].t.length-b[2].t.length;});
-      meta.textContent=hits.length?('لقينا '+fmt(hits.length)+' نتيجة'+(curLv?' في مستوى '+curLv:'')+(hits.length>shownS?' (بنعرض أول '+shownS+')':'')+'. امسح البحث عشان ترجع للتصفّح.'):'مفيش نتيجة'+(curLv?' في المستوى ده':'')+'. جرّب كتابة تانية، أو امسح البحث واتصفّح بالحروف.';
+      meta.textContent=hits.length?('لقينا '+fmt(hits.length)+' نتيجة'+(curLv?' في مستوى '+curLv:'')+(hits.length>shownS?' (بنعرض أول '+shownS+')':'')+'. امسح البحث للعودة إلى التصفح.'):'لا نتائج'+(curLv?' في المستوى ده':'')+'. جرّب كتابة أخرى، أو امسح البحث وتصفّح بالحروف.';
       var h='<div class="lg-dlist">'+hits.slice(0,shownS).map(function(x,i){
         var e=x[2], pn=POSN[e.pos]||'', k=e.nt+'|'+e.ar, on=mem[k]?1:0, ek=e.ok||'';
         return '<div class="lg-drow'+(ek&&FIX[ek]?' lg-fixed':'')+'"><div class="lg-dm">'+esc(e.ar)+(e.en||pn?'<small>'+esc(e.en)+(e.en&&pn?' · ':'')+pn+'</small>':'')+'</div>'+
@@ -355,7 +355,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
     buildDict(function(){
       if(cur!=='dict') return;
       ui=browseInto(host,'dict');
-      meta.textContent=fmt(rawLen||dict.length)+' كلمة في القاموس'+(curLv?' — بتشوف مستوى '+curLv:'')+'. اتصفّح بالحروف، أو استخدم خانة البحث لو عايز كلمة معينة.';
+      meta.textContent=fmt(rawLen||dict.length)+' كلمة في القاموس'+(curLv?' — تعرض مستوى '+curLv:'')+'. تصفّح بالحروف، أو استخدم خانة البحث إن أردت كلمة معينة.';
     });
   }
 
@@ -402,7 +402,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
         var lab=k.charAt(0)==='t'?(v.title||''):(k.charAt(0)==='l'?(k.split('|')[1]+': '):'')+(v.t||'');
         var val=k.charAt(0)==='t'?(v.sit||''):(v.ar||'');
         return '<li><div class="lg-fl-t" dir="auto">'+esc(lab)+'</div><div class="lg-fl-a">'+esc(val)+'</div><button type="button" class="lg-ed-x" data-edel="'+esc(k)+'" aria-label="امسح التصحيح">✕</button></li>';
-      }).join('')+'</ul>':'<p class="lg-meta">لسه مفيش تصحيحات. دوس علامة ✎ اللي جنب أي كلمة أو سطر واكتب الصح.</p>')+
+      }).join('')+'</ul>':'<p class="lg-meta">لا توجد تصحيحات بعد. اضغط علامة ✎ بجانب أي كلمة أو سطر واكتب الصواب.</p>')+
       '<div class="lg-fixpanel-b"><button type="button" class="btn btn-primary btn-sm" data-ecopy>انسخ التصحيحات كنص</button><button type="button" class="btn btn-ghost btn-sm" data-eclose>اقفل</button></div></div>';
     document.body.appendChild(host);
   }
