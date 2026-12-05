@@ -1,4 +1,4 @@
-const VERSION = 'atakallam-v48';
+const VERSION = 'atakallam-v49';
 const PRECACHE = ["./", "./404.html", "./about.html", "./alphabet.html", "./contact.html", "./conversations.html", "./grammar.html", "./index.html", "./lessons.html", "./numbers.html", "./offline.html", "./phrases.html", "./privacy.html", "./test.html", "./words.html", "./assets/styles.css", "./assets/app.js", "./languages.html", "./lang.html", "./assets/langs.js", "./assets/lang/en.json", "./assets/lang/de.json", "./assets/lang/ru.json", "./manifest.webmanifest", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/favicon-32.png", "./assets/apple-touch-icon.png", "./fonts/Baloo2-600-latin.woff2", "./fonts/Baloo2-700-latin.woff2", "./fonts/Baloo2-800-latin.woff2", "./fonts/IBMPlexSansArabic-400-arabic.woff2", "./fonts/IBMPlexSansArabic-400-latin.woff2", "./fonts/IBMPlexSansArabic-500-arabic.woff2", "./fonts/IBMPlexSansArabic-500-latin.woff2", "./fonts/IBMPlexSansArabic-600-arabic.woff2", "./fonts/IBMPlexSansArabic-600-latin.woff2", "./fonts/IBMPlexSansArabic-700-arabic.woff2", "./fonts/IBMPlexSansArabic-700-latin.woff2"];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(VERSION).then(function(c){
@@ -16,9 +16,9 @@ self.addEventListener('fetch', function(e){
   if (e.request.method !== 'GET') return;
   var url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
-  // ملفات البيانات والكود: الشبكة أولاً حتى لا يخدم نشر جديد نسخة قديمة من الكاش
+  // ملفات البيانات والكود: الشبكة أولاً وبتجاوز كاش المتصفح حتى لا يخدم نشر جديد نسخة قديمة
   if (/\.(json|js|css)$/i.test(url.pathname)) {
-    e.respondWith(fetch(e.request).then(function(res){
+    e.respondWith(fetch(e.request,{cache:'reload'}).then(function(res){
       var copy = res.clone();
       caches.open(VERSION).then(function(c){ c.put(e.request, copy); });
       return res;
