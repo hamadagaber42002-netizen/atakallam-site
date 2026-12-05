@@ -1,0 +1,87 @@
+name: bidi-pass-once
+on:
+  push:
+    paths:
+      - '.github/workflows/bidi-pass-once.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Wrap foreign words inside Arabic text
+        run: |
+          python3 - <<'PY'
+          import re, glob, sys, io
+          AR = re.compile(r'[\u0600-\u06FF]')
+          RUN = re.compile(r"[A-Za-z\u0400-\u04FF][A-Za-z\u0400-\u04FF0-9 .,'\u2019\u0300-\u036F\-/&]*")
+          TAG = re.compile(r'(<[^>]*>)')
+          def patch(text):
+              parts = TAG.split(text)
+              stack = []; skip = 0; out = []; n = 0
+              for p in parts:
+                  if p.startswith('<') and p.endswith('>'):
+                      low = p.lower()
+                      if low.startswith('<!--'):
+                          out.append(p); continue
+                      if low.startswith('</'):
+                          tag = low[2:].split()[0].rstrip('>')
+                          if stack: stack.pop()
+                          if tag in ('script','style','title') and skip > 0: skip -= 1
+                          out.append(p); continue
+                      if low.startswith('<script') or low.startswith('<style') or low.startswith('<title'):
+                          skip += 1
+                      m = re.search(r'class="([^"]*)"', p)
+                      stack.append(m.group(1) if m else '')
+                      out.append(p); continue
+                  if skip > 0 or not AR.search(p):
+                      out.append(p); continue
+                  if any('pron' in c for c in stack):
+                      out.append(p); continue
+                  def rep(mo):
+                      nonlocal n
+                      s = mo.group(0); core = s.rstrip(' .')
+                      if not core: return s
+                      n += 1
+                      return '<span class="ltr">' + core + '</span>' + s[len(core):]
+                  out.append(RUN.sub(rep, p))
+              return ''.join(out), n
+          files = sorted(f for f in glob.glob('*.html') if 'google' not in f)
+          if len(files) < 25:
+              print('ABORT: only %d html files found' % len(files)); sys.exit(1)
+          total = 0; report = []
+          for f in files:
+              src = io.open(f, encoding='utf-8').read()
+              new, n = patch(src)
+              if n:
+                  io.open(f, 'w', encoding='utf-8').write(new)
+                  total += n; report.append('%s=%d' % (f, n))
+          if total < 100:
+              print('ABORT: only %d wraps, expected more' % total); sys.exit(1)
+          print('wrapped total=%d files=%d' % (total, len(report)))
+          print(' '.join(report))
+          bad = []
+          for f in files:
+              src = io.open(f, encoding='utf-8').read()
+              _, n = patch(src)
+              if n: bad.append('%s=%d' % (f, n))
+          if bad:
+              print('ABORT: still unwrapped: %s' % bad); sys.exit(1)
+          print('verify: zero unwrapped foreign runs left in Arabic prose')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add -A '*.html'
+          git commit -m "Wrap foreign words inside Arabic sentences in an ltr isolate so the browser stops reordering them"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/bidi-pass-once.yml
+          git commit -m "Remove the one-off bidi pass workflow"
+          git push origin HEAD:main
