@@ -27,6 +27,7 @@
   var LVCODES=['A1','A2','B1','B2','C1','C2','N'];
   var CARDCODES=['A1','A2','B1','B2','C1','C2'];
   var LVNAME={A1:'مبتدئ أول',A2:'مبتدئ',B1:'متوسط',B2:'متوسط متقدم',C1:'متقدم',C2:'إتقان',N:'كلمات نادرة'};
+  var LVNOTE={en:"كيف قُسمت المستويات: كل كلمة موجودة في قائمة Oxford 3000/5000 أخذت مستواها من القائمة نفسها (oxfordlearnersdictionaries.com/wordlists/oxford3000-5000)، وهي المرجع عند أي اختلاف. والكلمات التي ليست في القائمة موزّعة حسب تكرارها في الكلام اليومي، وهذا التوزيع تقدير قديم لم يُنشر مصدره. وما لا مستوى له يبقى في القاموس دون مستوى.",de:"كيف قُسمت المستويات في الألمانية: التوزيع الحالي تقدير قديم حسب تكرار الكلمة، ولم نجد بعد قائمة مرجعية منشورة نبني عليها، فبقي كما هو ولم نغيّره.",ru:"كيف قُسمت المستويات في الروسية: من «Новый частотный словарь русской лексики» (Ляшевская و Шаров، dict.ruslang.ru) وفيه 19,816 كلمة مرتبة بالتكرار: A1 أول 600 كلمة، A2 من 601 إلى 1500، B1 من 1501 إلى 3000، B2 من 3001 إلى 5000، C1 من 5001 إلى 8000، C2 من 8001 إلى آخر القائمة. وكل كلمة ليست في القائمة تبقى دون مستوى."};
   var PER=120;
 
   var data=null, dict=null, rawLen=0, groups=null, letters=null, cur='dict', scrollFns=[];
@@ -48,7 +49,7 @@
     var has=!!FIX[k];
     return '<button type="button" class="lg-ed-btn'+(has?' on':'')+'" data-ek="'+esc(k)+'" data-ef="'+esc(f||'')+'" data-ep="'+esc(p||'')+'" data-ea="'+esc(a||'')+'" data-el="'+esc(lab||'')+'"'+(isTitle?' data-et="1"':'')+' aria-label="عدّل" title="عدّل">'+(has?'✓':'✎')+'</button>';
   }
-  function lvMemCount(k){ var c=0; for(var key in mem){ if(mem[key]===k) c++; } return c; }
+  function lvMemCount(k){ var c=0; if(!dict) return 0; for(var i=0;i<dict.length;i++){ var e=dict[i]; if(e.lv===k && mem[e.nt+'|'+e.ar]) c++; } return c; }
   function byLv(x){ return !curLv || x.lv===curLv; }
 
   setHead(L.ar,'قاموس فيه '+fmt(n.dict)+' كلمة بمعانيها العربية، و'+n.words+' كلمة مختارة بالمواضيع، و'+n.sents+' جملة، و'+n.dlgs+' محادثة.');
@@ -94,7 +95,7 @@
       '<div class="lg-start-col"><div class="lg-start-h">أو اختر مستواك<span>إن لم تكن مبتدئاً، فانتقل إلى المستوى الذي يناسبك — من A2 إلى C2.</span></div>'+
       '<div class="lg-lv-grid">'+CARDCODES.map(card).join('')+'</div></div></div>'+
       '<p class="lg-lv-all"><button type="button" class="chip'+(curLv?'':' on')+'" data-lv="">كل المستويات</button><span class="lg-lv-hint">'+chosen+'</span></p>'+
-      '<p class="lg-lv-hint lg-lv-note">كيف قُسمت المستويات: A1 أشيع 600 كلمة، ثم A2 وB1 وB2 وC1 وC2 حسب تكرار الكلمة في الكلام اليومي، والكلمات التي تقع خارج قوائم التكرار الشائعة تبقى في القاموس دون مستوى. التقسيم تقريبي، والمحتوى المختار موزَّع عليه بالمنهج.</p>';
+      '<p class="lg-lv-hint lg-lv-note">'+LVNOTE[L.c]+'</p>';
     host.onclick=function(ev){ var b=ev.target.closest('[data-lv]'); if(!b) return; setLv(b.getAttribute('data-lv')||null); };
   }
   function setLv(k){
