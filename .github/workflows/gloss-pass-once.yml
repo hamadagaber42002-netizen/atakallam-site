@@ -1,0 +1,89 @@
+name: gloss-pass-once
+on:
+  push:
+    paths:
+      - '.github/workflows/gloss-pass-once.yml'
+permissions:
+  contents: write
+jobs:
+  pass:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Remove dialect senses that lead a gloss, keeping the MSA senses
+        run: |
+          python3 - <<'PY'
+          import json, sys, collections
+
+          DIA = {
+              "أيوه","كويس","وحش","عيش","جبنة","لبن","لحمة","فراخ","أوضة","شنطة","عربية","فلوس",
+              "دلوقتي","النهارده","بكرة","إمبارح","عايز","عايزة","بتاع","اللي","ده","دي","دول",
+              "شوية","أوي","خالص","معلش","بص","برضه","عشان","مفيش","إزاي","فين","إمتى","ليه",
+              "مين","إيه","الشغل","المرتب","التليفون","الدكتور","البيت","الشباك","الترابيزة",
+              "النور","الدولاب","الكوبري","كافيه","التلج","السما","عيّان","الدوا","السخونية",
+              "جعان","الفطار","الغدا","العشا","الشوربة","الرز","التاني","عيلة","غلطة","مبسوط",
+              "اتنين","تلاتة","تمانية","مية","من غير","شاف",
+          }
+          LV = {'1':'A1','2':'A2','3':'B1','4':'B2','5':'C1','6':'C2','7':'N'}
+          report = {}
+          for code in ("de","en","ru"):
+              dp = 'assets/dict/dict-%s.json' % code
+              lp = 'assets/lang/%s.json' % code
+              with open(dp, encoding='utf-8') as f:
+                  rows = json.load(f)
+              with open(lp, encoding='utf-8') as f:
+                  lv = json.load(f).get('lvstr','')
+              if not isinstance(rows, list):
+                  print('ABORT: %s not a list' % code); sys.exit(1)
+              before = len(rows)
+              changed = collections.Counter()
+              total = collections.Counter()
+              untouched = collections.Counter()
+              for i, r in enumerate(rows):
+                  if not isinstance(r, list) or len(r) < 4:
+                      print('ABORT: bad row in %s' % code); sys.exit(1)
+                  g = r[3]
+                  if not g:
+                      continue
+                  lvl = LV.get(lv[i:i+1], '?')
+                  total[lvl] += 1
+                  segs = [s.strip() for s in str(g).split('،') if s.strip()]
+                  keep = [s for s in segs if s not in DIA]
+                  if keep and len(keep) < len(segs):
+                      r[3] = ' ، '.join(keep)
+                      changed[lvl] += 1
+                  elif len(segs) == 1 and segs[0] in DIA:
+                      untouched[lvl] += 1
+              with open(dp, 'w', encoding='utf-8') as f:
+                  json.dump(rows, f, ensure_ascii=False, separators=(',',':'))
+              with open(dp, encoding='utf-8') as f:
+                  check = json.load(f)
+              if len(check) != before:
+                  print('ABORT: %s row count %d -> %d' % (code, before, len(check))); sys.exit(1)
+              for r in check:
+                  if r[3] is not None and str(r[3]).strip() == '':
+                      print('ABORT: %s produced an empty gloss' % code); sys.exit(1)
+              report[code] = {
+                  'rows': before,
+                  'glosses_per_level': dict(total),
+                  'changed_per_level': dict(changed),
+                  'changed_total': sum(changed.values()),
+                  'whole_gloss_left_alone': dict(untouched),
+              }
+          print(json.dumps(report, ensure_ascii=False, indent=1))
+          PY
+      - name: Commit the gloss pass
+        run: |
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add assets/dict/dict-de.json assets/dict/dict-en.json assets/dict/dict-ru.json
+          git commit -m "dictionaries: drop the dialect sense where it led an MSA gloss"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/gloss-pass-once.yml
+          git commit -m "Remove the one-off gloss pass workflow"
+          git push origin HEAD:main
