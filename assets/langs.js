@@ -64,7 +64,7 @@
   function say(t){ return '<button type="button" class="spk" data-say="'+esc(t)+'" data-lang="'+L.tts+'" aria-label="اسمع" title="اسمع">'+SVG+'</button>'; }
   function realCounts(){ if(!data||!data.levels) return; var w=0,s=0,d=0,k;
     for(k in data.levels){ w+=data.levels[k].w||0; s+=data.levels[k].s||0; d+=data.levels[k].d||0; }
-    setHead(L.ar,'قاموس فيه '+fmt(n.dict)+' كلمة بمعانيها العربية، و'+w+' كلمة مختارة بالمواضيع، و'+s+' جملة، و'+d+' محادثة.'); }
+    setHead(L.ar,'قاموس فيه '+fmt(rawLen||n.dict)+' كلمة بمعانيها العربية، و'+w+' كلمة مختارة بالمواضيع، و'+s+' جملة، و'+d+' محادثة.'); }
   function loadCur(cb){ if(data){cb();realCounts();return;} fetch('assets/lang/'+L.c+'.json').then(function(r){return r.json();}).then(function(d){data=d;cb();realCounts();}).catch(function(){panel.innerHTML='<div class="tip">تعذّر تحميل المحتوى. حاول مرة أخرى عند عودة الاتصال.</div>';}); }
 
   /* ---------- levels ---------- */
@@ -207,7 +207,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
     Promise.all([p1,p2]).then(function(v){
       var raw=v[1], lvs=data.lvstr||'', estr=data.estr||'', out=[], seen={};
       rawLen=raw.length;
-      try{ var _realLen=(raw&&raw.length)||0; if(_realLen){ var _ld=document.getElementById('lg-lede'); if(_ld) _ld.textContent=_ld.textContent.replace(/قاموس فيه [\d,]+ كلمة/,'قاموس فيه '+fmt(_realLen)+' كلمة'); } }catch(e){}
+      try{ realCounts(); }catch(e){}
       data.words.forEach(function(g){g.r.forEach(function(w){ var bare=normT(w[0].replace(ART,'')), k='w|'+w[0], f=FIX[k]||{}; seen[bare]=1; out.push({t:f.t||w[0],art:'',pr:(function(v){return /[\u0600-\u06FF]/.test(v||'')?'':(v||'');})(f.pr||w[1]),prAr:(function(v){return /[\u0600-\u06FF]/.test(v||'')?(v||''):'';})(f.pr||w[1]),ar:f.ar||w[2],en:'',pos:'',cur:1,lv:g.lv||'A2',nt:bare,na:normAr(f.ar||w[2]),ne:'',ok:k}); });});
       raw.forEach(function(e,i){ var nt=normT(e[0]); if(seen[nt]) return; var c=lvs.charAt(i)||'7', k='d|'+e[0], f=FIX[k]||{}; out.push({t:f.t||e[0],art:e[1],pr:f.pr||e[2],ar:f.ar||e[3],en:e[4],pos:e[5],prAr:e[6]||'',cur:0,lv:LVCODES[(parseInt(c,10)||7)-1],est:(estr.charAt(i)==='1'),nt:nt,na:normAr(f.ar||e[3]),ne:(e[4]||'').toLowerCase(),ok:k}); });
       var loc=L.c==='ru'?'ru':(L.c==='de'?'de':'en');
