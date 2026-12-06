@@ -1,0 +1,51 @@
+name: gramru-msa2-once
+on:
+  push:
+    paths:
+      - '.github/workflows/gramru-msa2-once.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Russian grammar page paragraphs in MSA
+        run: |
+          python3 - <<'PY'
+          import io, re, sys
+          P = 'grammar-ru.html'
+          t = io.open(P, encoding='utf-8').read()
+          M = [[" / الروسي", " / الروسية"], ["القواعد — الروسي", "القواعد — الروسية"], ["قواعد الروسي من الصفر: الجنس والضمائر وتصريف الفعل، وبعدها الحالات الست والماضي والمستقبل والأفعال الحركية. كل قاعدة بمثال مسموع، ومقسومة على مستويات من ", "قواعد الروسية من الصفر: الجنس والضمائر وتصريف الفعل، وبعدها الحالات الست والماضي والمستقبل والأفعال الحركية. كل قاعدة بمثال مسموع، ومقسومة على مستويات من "], ["في الروسي كل اسم له جنس، والجنس مهم لأن الصفة والفعل في الماضي يتغيّران بحسبه. وغالباً: المذكر ينتهي بحرف ساكن، المؤنث بـ ", "في الروسية كل اسم له جنس، والجنس مهم لأن الصفة والفعل في الماضي يتغيّران بحسبه. وغالباً: المذكر ينتهي بحرف ساكن، والمؤنث بـ "], [" بتستخدم للجمع وللمفرد الرسمي كمان، زي «حضرتك».", " تُستخدم للجمع وللمفرد الرسمي أيضاً، مثل «حضرتك»."], [" بيظهر في الماضي والمستقبل بس.", " يظهر في الماضي والمستقبل فقط."], [" لما ننفي وجود حاجة، والاسم بعدها غالباً بياخد حالة الجر.", " لنفي وجود شيء، والاسم بعدها غالباً يأخذ حالة الجر."], ["أداة الاستفهام الأول، وبعدها الفعل. السؤال اللي جوابه اه/لأ: نفس ترتيب الجملة العادية، والنغمة بس هي اللي بتتغير.", "أداة الاستفهام أولاً، وبعدها الفعل. والسؤال الذي جوابه نعم/لا: نفس ترتيب الجملة العادية، والنغمة وحدها هي التي تتغير."], ["الفاعل بياخد الحالة الرفع ", "الفاعل يأخذ حالة الرفع "], ["بتستخدم مع ", "تُستخدم مع "], [" ومع حروف جر زي ", " ومع حروف جر مثل "], [" (من غير).", " (بلا)."], ["المفعول به المباشر بياخد النصب: ", "المفعول به المباشر يأخذ النصب: "], [" (على) في الكلام عن المكان، الاسم بياخد الحالة الجرية: ", " (على) في الكلام عن المكان، يأخذ الاسم حالة الجر: "], [" (مع) ومع الآلة اللي بنعمل بيها الحاجة، ومع أفعال زي ", " (مع) ومع الآلة التي نعمل بها، ومع أفعال مثل "], [" (يشتغل كـ).", " (يعمل كـ)."], ["الأمر في الروسي بيتكوّن من جذر الفعل: ", "صيغة الأمر في الروسية تُبنى من جذر الفعل: "], ["، ولو بنطلب من حد بأدب بنضيف ", "، وإذا طلبنا من أحد بأدب نضيف "], [")، والتام بيوصف النتيجة والخلاص (", ")، والتام يصف النتيجة والإتمام ("], ["جرّب اللي اتعلمته في ", "جرّب ما تعلمته في "], ["، واسمع نفس الأمثلة تاني من صفحة ", "، واسمع الأمثلة نفسها مرة أخرى من صفحة "], ["الروسي", "الروسية"]]
+          missing = []; total = 0
+          for old, new in M:
+              pat = '>' + re.escape(old) + '<'
+              c = len(re.findall(pat, t))
+              if c == 0:
+                  missing.append(old[:40]); continue
+              t = re.sub(pat, lambda m: '>' + new + '<', t)
+              total += c
+          print('replaced %d; missing %d' % (total, len(missing)))
+          if missing: [print('  MISSING: ' + x) for x in missing]; sys.exit(1)
+          io.open(P, 'w', encoding='utf-8').write(t)
+          s = io.open('sw.js', encoding='utf-8').read()
+          v = int(re.search(r"'atakallam-v(\d+)'", s).group(1))
+          io.open('sw.js', 'w', encoding='utf-8').write(s.replace("'atakallam-v%d'" % v, "'atakallam-v%d'" % (v + 1)))
+          print('sw v%d -> v%d' % (v, v + 1))
+
+          PY
+      - name: Commit
+        run: |
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add grammar-ru.html sw.js
+          git commit -m "Russian grammar page: explanations in MSA"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/gramru-msa2-once.yml
+          git commit -m "Remove the one-off grammar workflow"
+          git push origin HEAD:main
