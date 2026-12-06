@@ -1,0 +1,150 @@
+name: en-pages-once
+on:
+  push:
+    paths:
+      - '.github/workflows/en-pages-once.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Build English phrases and conversations pages from the data
+        run: |
+          python3 - <<'PY'
+          import json, re, io, html
+
+          BASE = 'https://hamadagaber42002-netizen.github.io/atakallam-site/'
+
+          def esc(s):
+              return html.escape(s, quote=True)
+
+          def shell_parts(path):
+              s = io.open(path, encoding='utf-8').read()
+              head, rest = s.split('<section><div class="wrap">', 1)
+              tail = '</main>' + s.split('</main>', 1)[1]
+              return head, tail
+
+          def btn(shell, text):
+              svg = re.search(r'<svg viewBox="0 0 24 24".*?</svg>', shell, re.S).group(0)
+              return ('<button type="button" class="spk" data-say="%s" aria-label="اسمع" title="اسمع">%s</button>'
+                      % (esc(text), svg))
+
+          def common(head, slug, title, desc, crumb, h1, lede, buttons, nav_cur):
+              head = re.sub(r'<title>.*?</title>', '<title>%s</title>' % esc(title), head, flags=re.S)
+              head = re.sub(r'<link rel="canonical" href="[^"]*">',
+                            '<link rel="canonical" href="%s%s">' % (BASE, slug), head)
+              head = re.sub(r'<meta name="description" content="[^"]*">',
+                            '<meta name="description" content="%s">' % esc(desc), head)
+              head = re.sub(r'<meta property="og:title" content="[^"]*">',
+                            '<meta property="og:title" content="%s">' % esc(title), head)
+              head = re.sub(r'<meta property="og:description" content="[^"]*">',
+                            '<meta property="og:description" content="%s">' % esc(desc), head)
+              nav = ('<nav class="nav" id="site-nav">'
+                     '<a href="index.html">الرئيسية</a>'
+                     '<a href="lessons.html">الدروس</a>'
+                     '<a href="grammar.html">القواعد</a>'
+                     '<a href="lang-en.html">الكلمات</a>'
+                     '<a href="numbers.html">الأرقام</a>'
+                     '<a href="en-phrases.html"%s>جمل</a>'
+                     '<a href="en-conversations.html"%s>المحادثات</a>'
+                     '<a href="test.html">الاختبار</a>'
+                     '<a href="about.html">عن التطبيق</a>'
+                     '<a class="cta" href="index.html#download">حمّل التطبيق</a></nav>'
+                     % (' aria-current="page"' if nav_cur == 'phrases' else '',
+                        ' aria-current="page"' if nav_cur == 'conversations' else ''))
+              head = re.sub(r'<nav class="nav" id="site-nav">.*?</nav>', lambda m: nav, head, flags=re.S)
+              head = re.sub(r'<div class="crumbs">.*?</div>',
+                            '<div class="crumbs"><a href="index.html">الرئيسية</a> / <a href="languages.html">اللغات</a> / <a href="lang-en.html">الإنجليزية</a> / %s</div>' % crumb,
+                            head, flags=re.S)
+              head = re.sub(r'<h1>.*?</h1>', '<h1>%s</h1>' % esc(h1), head, flags=re.S)
+              head = re.sub(r'<p class="lede">.*?</p>', '<p class="lede">%s</p>' % esc(lede), head, flags=re.S)
+              head = re.sub(r'<p style="margin-top:14px">.*?</p>',
+                            '<p style="margin-top:14px">%s</p>' % buttons, head, flags=re.S)
+              return head
+
+          data = json.load(io.open('assets/lang/en.json', encoding='utf-8'))
+
+          # ---------- phrases ----------
+          head, tail = shell_parts('de-phrases.html')
+          n_phr = sum(len(g['r']) for g in data['sents'])
+          phr_lede = ('%d جملة إنجليزية من الحياة اليومية، موزعة على المواقف: تعارف، ومساعدة، ومطعم، وسفر، وعمل، ورأي. '
+                      'كل جملة مكتوب نطقها بالعربي ومعناها، وبجانبها زر لسماعها.' % n_phr)
+          head = common(head, 'en-phrases.html', 'جمل إنجليزية يومية — أتكلم',
+                        '%d جملة إنجليزية يومية بالنطق العربي والمعنى، موزعة على المواقف.' % n_phr,
+                        'جمل', 'جمل إنجليزية يومية', phr_lede,
+                        '<a class="btn btn-ghost" href="lang-en.html">كلمات الإنجليزية</a> '
+                        '<a class="btn btn-ghost" href="en-conversations.html">محادثات إنجليزية</a> '
+                        '<a class="btn btn-ghost" href="test.html">اختبر نفسك</a>', 'phrases')
+          BTN = btn(io.open('de-phrases.html', encoding='utf-8').read(), 'x')
+          out = [head]
+          out.append('<section><div class="wrap">\n  <div class="tip" style="margin-bottom:20px">إذا كانت الجملة طويلة، فاقسمها إلى نصفين. النطق العربي المكتوب يساعدك في البداية، لكن الصوت هو الذي يضبط النغمة.</div>\n</div></section>\n')
+          for g in data['sents']:
+              title = g['t'].split('—')[0].strip()
+              out.append('<section><div class="wrap">\n')
+              out.append('  <h2>%s <small style="color:var(--ink-soft);font-size:.72em;font-weight:400">%s</small></h2>\n'
+                         % (esc(title), esc(g.get('lv', ''))))
+              cards = []
+              for en, pron, ar in g['r']:
+                  cards.append('<div class="phrase"><div class="en">%s</div><div class="pron">%s</div><div class="ar">%s</div>%s</div>'
+                               % (esc(en), esc(pron), esc(ar), btn(io.open('de-phrases.html', encoding='utf-8').read(), en)))
+              out.append('  <div class="phrases">' + ''.join(cards) + '</div>\n')
+              out.append('</div></section>\n\n')
+          out.append(tail)
+          io.open('en-phrases.html', 'w', encoding='utf-8').write(''.join(out))
+
+          # ---------- conversations ----------
+          head, tail = shell_parts('de-conversations.html')
+          dl = data['dlgs']
+          n_lines = sum(len(d['lines']) for d in dl)
+          conv_lede = ('%d حواراً كاملاً بين شخصين، %d سطراً. كل سطر فيه الإنجليزية، ونطقه بالعربي، ومعناه. '
+                       'اقرأ الحوار مرة بصوتك، ومرة أخرى دون أن تنظر إلى الترجمة.' % (len(dl), n_lines))
+          head = common(head, 'en-conversations.html', 'محادثات إنجليزية — أتكلم',
+                        '%d حواراً إنجليزياً كاملاً بالنطق العربي والمعنى، من التعارف للمطعم والسفر والعمل.' % len(dl),
+                        'المحادثات', 'محادثات إنجليزية', conv_lede,
+                        '<a class="btn btn-ghost" href="en-phrases.html">جمل إنجليزية يومية</a> '
+                        '<a class="btn btn-ghost" href="lang-en.html">كلمات الإنجليزية</a> '
+                        '<a class="btn btn-ghost" href="test.html">اختبر نفسك</a>', 'conversations')
+          dshell = io.open('de-conversations.html', encoding='utf-8').read()
+          out = [head]
+          out.append('<section><div class="wrap">\n  <div class="tip" style="margin-bottom:20px">الحوارات مرتبة من التعارف والمطعم إلى السفر والعمل. اسمع السطر الأول، ثم قل السطر التالي دون أن تفتح النص.</div>\n')
+          for i, d in enumerate(dl, 1):
+              out.append('<div class="convo" id="c%d"><h3>%d. %s <small style="color:var(--ink-soft);font-size:.7em;font-weight:400">%s</small></h3>'
+                         % (i, i, esc(d['title']), esc(d.get('lv', ''))))
+              for j, (who, en, pron, ar) in enumerate(d['lines']):
+                  cls = 'bubble' if j % 2 == 0 else 'bubble b'
+                  out.append('<div class="%s"><div class="av">%s</div><div class="body"><div class="who">%s</div>'
+                             '<div class="en">%s</div><div class="pron">%s</div><div class="ar">%s</div>'
+                             '<div class="acts">%s</div></div></div>'
+                             % (cls, esc(who[:2]), esc(who), esc(en), esc(pron), esc(ar), btn(dshell, en)))
+              out.append('</div>\n')
+          out.append('</div></section>\n\n')
+          out.append(tail)
+          io.open('en-conversations.html', 'w', encoding='utf-8').write(''.join(out))
+
+          print('phrases', n_phr, 'convos', len(dl), 'lines', n_lines)
+
+          PY
+          python3 - <<'PY2'
+          import io, re
+          s=io.open('sw.js',encoding='utf-8').read()
+          v=int(re.search(r"'atakallam-v(\d+)'", s).group(1))
+          io.open('sw.js','w',encoding='utf-8').write(s.replace("'atakallam-v%d'"%v,"'atakallam-v%d'"%(v+1)))
+          print('sw v%d -> v%d'%(v,v+1))
+          PY2
+      - name: Commit
+        run: |
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add en-phrases.html en-conversations.html sw.js
+          git commit -m "English pages: full phrases and conversations built from the level data"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/en-pages-once.yml
+          git commit -m "Remove the one-off English pages workflow"
+          git push origin HEAD:main
