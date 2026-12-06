@@ -1,0 +1,43 @@
+name: gloss-clean-once
+on:
+  push:
+    paths:
+      - '.github/workflows/gloss-clean-once.yml'
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Last dialect gloss and cache bump
+        run: |
+          python3 - <<'PY'
+          import json, io
+          p = 'assets/dict/dict-de.json'
+          d = json.load(io.open(p, encoding='utf-8'))
+          assert d[14682][3] == 'مالوش ، حالوش ، حفار', d[14682][3]
+          d[14682][3] = 'حفار'
+          io.open(p, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
+          s = io.open('sw.js', encoding='utf-8').read()
+          assert "'atakallam-v70'" in s
+          io.open('sw.js', 'w', encoding='utf-8').write(s.replace("'atakallam-v70'", "'atakallam-v71'"))
+          print('ok')
+
+          PY
+      - name: Commit and drop the QA folder
+        run: |
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add assets/dict/dict-de.json sw.js
+          git rm -r --ignore-unmatch qa
+          git commit -m "Dictionaries: last dialect gloss; drop QA folder; bump cache to v71"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/gloss-clean-once.yml
+          git commit -m "Remove the one-off gloss cleanup workflow"
+          git push origin HEAD:main
