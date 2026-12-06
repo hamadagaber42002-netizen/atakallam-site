@@ -1,0 +1,44 @@
+name: dedup2-once
+on:
+  push:
+    paths:
+      - '.github/workflows/dedup2-once.yml'
+permissions:
+  contents: write
+jobs:
+  dedup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Record any remaining references
+        run: |
+          grep -rl 'en-phrases.html\|en-conversations.html' --include='*.html' --include='*.xml' --include='*.json' --include='*.js' . || echo 'NO REFERENCES'
+          exit 0
+      - name: Delete the duplicate English pages
+        run: |
+          git rm -q en-phrases.html en-conversations.html
+          git rm -q .github/workflows/dedup-en-once.yml || true
+          python3 - <<'PY'
+          import io, re
+          s=io.open('sw.js',encoding='utf-8').read()
+          v=int(re.search(r"'atakallam-v(\d+)'", s).group(1))
+          io.open('sw.js','w',encoding='utf-8').write(s.replace("'atakallam-v%d'"%v,"'atakallam-v%d'"%(v+1)))
+          print('sw v%d -> v%d'%(v,v+1))
+          PY
+          grep -rn 'en-phrases\|en-conversations' --include='*.html' --include='*.xml' --include='*.json' --include='*.js' . || echo 'CLEAN'
+          exit 0
+      - name: Commit
+        run: |
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Remove the duplicate English phrase and conversation pages"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/dedup2-once.yml
+          git commit -m "Remove the dedup workflow"
+          git push origin HEAD:main
