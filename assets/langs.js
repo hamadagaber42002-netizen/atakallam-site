@@ -52,7 +52,7 @@
   function lvMemCount(k){ var c=0; if(!dict) return 0; for(var i=0;i<dict.length;i++){ var e=dict[i]; if(e.lv===k && mem[e.nt+'|'+e.ar]) c++; } return c; }
   function byLv(x){ return !curLv || x.lv===curLv; }
 
-  setHead(L.ar,'قاموس فيه '+fmt(n.dict)+' كلمة بمعانيها العربية، و'+n.words+' كلمة مختارة بالمواضيع، و'+n.sents+' جملة، و'+n.dlgs+' محادثة.');
+  setHead(L.ar,'قاموس فيه '+fmt(n.dict)+' كلمة بمعانيها العربية، و'+arCount(n.words,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+'، و'+arCount(n.sents,'جملة واحدة','جملتان','جمل','جملة')+'، و'+arCount(n.dlgs,'محادثة واحدة','محادثتان','محادثات','محادثة')+'.');
   var tabs=[['dict','قاموس'],['words','كلمات'],['sents','جمل'],['dlg','محادثات']];
   root.innerHTML='<section id="lg-levels" class="lg-levels"></section>'+
     '<div class="chips lg-tabs" role="tablist">'+tabs.map(function(t){return '<button type="button" class="chip" role="tab" data-tab="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div><div id="lg-panel"></div>'+
@@ -64,7 +64,7 @@
   function say(t){ return '<button type="button" class="spk" data-say="'+esc(t)+'" data-lang="'+L.tts+'" aria-label="اسمع" title="اسمع">'+SVG+'</button>'; }
   function realCounts(){ if(!data||!data.levels) return; var w=0,s=0,d=0,k;
     for(k in data.levels){ w+=data.levels[k].w||0; s+=data.levels[k].s||0; d+=data.levels[k].d||0; }
-    setHead(L.ar,'قاموس فيه '+fmt(rawLen||n.dict)+' كلمة بمعانيها العربية، و'+w+' كلمة مختارة بالمواضيع، و'+s+' جملة، و'+d+' محادثة.'); }
+    setHead(L.ar,'قاموس فيه '+fmt(rawLen||n.dict)+' كلمة بمعانيها العربية، و'+arCount(w,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+'، و'+arCount(s,'جملة واحدة','جملتان','جمل','جملة')+'، و'+arCount(d,'محادثة واحدة','محادثتان','محادثات','محادثة')+'.'); }
   function loadCur(cb){ if(data){cb();realCounts();return;} fetch('assets/lang/'+L.c+'.json').then(function(r){return r.json();}).then(function(d){data=d;cb();realCounts();}).catch(function(){panel.innerHTML='<div class="tip">تعذّر تحميل المحتوى. حاول مرة أخرى عند عودة الاتصال.</div>';}); }
 
   /* ---------- levels ---------- */
@@ -72,8 +72,9 @@
     var host=document.getElementById('lg-levels'); if(!host) return;
     if(!data){ host.innerHTML=''; return; }
     var lv=data.levels||{};
-    function statsTxt(x){ return fmt(x.w)+' كلمة مختارة · '+fmt(x.s)+' جملة · '+fmt(x.d)+' محادثة'; }
-    function stats(x){ return '<span>'+fmt(x.w)+' كلمة مختارة</span><span>'+fmt(x.s)+' جملة</span><span>'+fmt(x.d)+' محادثة</span>'; }
+    function arCount(n,one,dual,plur,sing){ n=Number(n)||0; if(n===1) return one; if(n===2) return dual; var m=n%100; if(m>=3&&m<=10) return fmt(n)+' '+plur; return fmt(n)+' '+sing; }
+    function statsTxt(x){ return arCount(x.w,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+' · '+arCount(x.s,'جملة واحدة','جملتان','جمل','جملة')+' · '+arCount(x.d,'محادثة واحدة','محادثتان','محادثات','محادثة'); }
+    function stats(x){ return '<span>'+arCount(x.w,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+'</span><span>'+arCount(x.s,'جملة واحدة','جملتان','جمل','جملة')+'</span><span>'+arCount(x.d,'محادثة واحدة','محادثتان','محادثات','محادثة')+'</span>'; }
     function card(k){
       var x=lv[k]||{w:0,s:0,d:0,dict:0}, tot=x.w+x.dict, got=lvMemCount(k), pct=tot?Math.min(100,Math.round(got*100/tot)):0;
       var thin=(!x.s&&!x.d)?'<span class="lg-lv-thin">لا توجد جمل ولا محادثات في هذا المستوى بعد — القاموس فيه '+fmt(x.dict)+' كلمة</span>':'';
@@ -154,8 +155,8 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
       }
       function render(){
         var arr=list(), slice=arr.slice(0,shown);
-        meta.textContent=fmt(arr.length)+' محادثة'+(curLv?' في مستوى '+curLv:'')+(sit?' — '+sit:'')+(arr.length>shown?' (نعرض أول '+shown+')':'');
-        wrap.innerHTML=slice.map(dlgHtml).join('')+(arr.length>shown?'<p style="text-align:center;margin:14px 0"><button type="button" class="btn btn-ghost btn-sm" id="lg-dmore">عرض '+Math.min(8,arr.length-shown)+' محادثة أخرى</button></p>':'<p class="lg-meta" style="text-align:center">خلصت المحادثات — '+fmt(arr.length)+' محادثة.</p>');
+        meta.textContent=arCount(arr.length,'محادثة واحدة','محادثتان','محادثات','محادثة')+(curLv?' في مستوى '+curLv:'')+(sit?' — '+sit:'')+(arr.length>shown?' (نعرض أول '+shown+')':'');
+        wrap.innerHTML=slice.map(dlgHtml).join('')+(arr.length>shown?'<p style="text-align:center;margin:14px 0"><button type="button" class="btn btn-ghost btn-sm" id="lg-dmore">عرض '+arCount(Math.min(8,arr.length-shown),'محادثة أخرى','محادثتان أخريان','محادثات أخرى','محادثة أخرى')+'</button></p>':'<p class="lg-meta" style="text-align:center">انتهت المحادثات — '+arCount(arr.length,'محادثة واحدة','محادثتان','محادثات','محادثة')+'.</p>');
         var m=document.getElementById('lg-dmore'); if(m) m.onclick=function(){ shown+=8; render(); };
       }
       function playAll(d,btn){
