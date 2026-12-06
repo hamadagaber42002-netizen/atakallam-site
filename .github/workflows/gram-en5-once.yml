@@ -1,0 +1,241 @@
+name: gram-en5-once
+on:
+  push:
+    paths:
+      - '.github/workflows/gram-en5-once.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Expand English C2
+        run: |
+          python3 - <<'PY'
+          import io, re
+
+          SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 8.6a4.5 4.5 0 0 1 0 6.8l-1-1.2a3.2 3.2 0 0 0 0-4.4l1-1.2z"/><path d="M18.8 6a8 8 0 0 1 0 12l-1-1.2a6.6 6.6 0 0 0 0-9.6l1-1.2z"/></svg>'
+          NAMES = {'A1': 'مبتدئ', 'A2': 'ما قبل المتوسط', 'B1': 'متوسط', 'B2': 'فوق المتوسط', 'C1': 'متقدم', 'C2': 'إتقان'}
+          ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+          LANG_CHIPS = ('<a class="chip on" href="grammar.html">الإنجليزية</a>'
+                        '<a class="chip" href="grammar-de.html">الألمانية</a>'
+                        '<a class="chip" href="grammar-ru.html">الروسية</a>')
+
+          def rows_html(rows):
+              out = []
+              for en, pron, ar in rows:
+                  say = re.sub(r'<[^>]+>', '', en).replace('"', '&quot;')
+                  out.append('<div class="row"><div class="en">%s</div><div class="pron">%s</div><div class="ar">%s</div>'
+                             '<button type="button" class="spk" data-say="%s" aria-label="اسمع" title="اسمع">%s</button></div>'
+                             % (en, pron, ar, say, SVG))
+              return ''.join(out)
+
+          ROW = re.compile(r'<div class="row">\s*<div class="en">(.*?)</div>\s*<div class="pron">(.*?)</div>\s*<div class="ar">(.*?)</div>', re.S)
+
+          def parse_rows(table):
+              return [(a.strip(), b.strip(), c.strip()) for a, b, c in ROW.findall(table)]
+
+          def plain(t):
+              return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t)).strip()
+
+          def build_main(total_note, by_level):
+              total = sum(len(v) for v in by_level.values())
+              chips = ''.join('<a class="chip" href="#%s">%s · %d</a>' % (c.lower(), c, len(by_level[c]))
+                              for c in ORDER if by_level.get(c))
+              parts = ['<main id="main">\n<div class="wrap page-head">\n'
+                       '  <div class="crumbs"><a href="index.html">الرئيسية</a> / <a href="lessons.html">الدروس</a> / القواعد</div>\n'
+                       '  <h1>القواعد — الإنجليزية</h1>\n'
+                       '  <p class="lede">%s %d قاعدة موزّعة على مستويات من <span class="ltr">A1</span> إلى <span class="ltr">C2</span>، بشرح بالعربية وأمثلة مسموعة.</p>\n'
+                       '  <div class="chips" style="margin:0 0 12px">%s</div>\n'
+                       '  <div class="chips" style="margin:0 0 18px">%s</div>\n'
+                       '</div>\n' % (total_note, total, LANG_CHIPS, chips)]
+              for c in ORDER:
+                  if not by_level.get(c):
+                      continue
+                  topics = by_level[c]
+                  parts.append('<section id="%s"><div class="wrap">\n  <h2>المستوى <span class="ltr">%s</span> — %s <span style="font-size:.62em;font-weight:600;color:var(--ink-soft)">· %d قاعدة</span></h2>\n'
+                               % (c.lower(), c, NAMES[c], len(topics)))
+                  for title, lede, table in topics:
+                      parts.append('  <h3 style="margin-top:26px">%s</h3>\n  <p class="lede">%s</p>\n  %s\n' % (title, lede, table))
+                  parts.append('</div></section>\n')
+              parts.append('<section><div class="wrap"><div class="tip">كل مستوى مبني على الذي قبله. جرّب نفس القواعد في <a href="test.html">الاختبار</a>، واسمع الأمثلة في صفحة <a href="lang.html?l=en">الإنجليزية</a>.</div></div></section>\n</main>')
+              return ''.join(parts), total
+
+          NEW = [
+           ('C2', 'القلب بعد الظروف السلبية',
+            'إذا بدأت الجملة بظرف سلبي مثل <span class="ltr">rarely, seldom, never, hardly</span> انتقل الفعل المساعد قبل الفاعل.',
+            [('Rarely do we see such courage.', 'ريرلي دو وي سي سَتش كَرِج', 'نادراً ما نرى شجاعة كهذه'), ('Never have I felt so welcome.', 'نيڤَر هاف آي فيلت سو ويلكَم', 'لم أشعر قط بمثل هذا الترحيب')]),
+           ('C2', 'القلب بعد <span class="ltr">only</span>',
+            'عبارة تبدأ بـ <span class="ltr">only</span> في أول الجملة تجلب الفعل المساعد قبل الفاعل.',
+            [('Only then did I understand the problem.', 'أونلي ذِن دِد آي أندَرستاند ذَ بروبلَم', 'عندها فقط فهمت المشكلة'), ('Only after the meeting did she call me.', 'أونلي آفتَر ذَ ميتينج دِد شِي كول مي', 'بعد الاجتماع فقط اتصلت بي')]),
+           ('C2', 'القلب مع <span class="ltr">so / such</span>',
+            'عند إبراز درجة الصفة في بداية الجملة يحدث قلب: <span class="ltr">So great was …</span>',
+            [('So great was the damage that the road closed.', 'سو جريت واز ذَ دامِج ذات ذَ رود كلوزد', 'كان الضرر كبيراً حتى أُغلق الطريق'), ('Such was her anger that she left.', 'سَتش واز هير أنجَر ذات شِي لِفت', 'كان غضبها بحيث رحلت')]),
+           ('C2', 'القلب المكاني',
+            'إذا بدأت الجملة بعبارة مكانية انتقل الفعل كاملاً قبل الفاعل، ويُستعمل كثيراً في الوصف.',
+            [('On the wall hung an old painting.', 'أون ذَ وول هَنج أن أولد بينتينج', 'على الحائط كانت معلقة لوحة قديمة'), ('At the door stood a tall man.', 'أت ذَ دور ستود أ تول مان', 'عند الباب وقف رجل طويل')]),
+           ('C2', 'الشرط المقلوب بـ <span class="ltr">had</span>',
+            'في الشرط الثالث الرسمي يمكن حذف <span class="ltr">if</span> وقلب <span class="ltr">had</span> مع الفاعل.',
+            [('Had I known, I would have called.', 'هاد آي نون آي وود هاف كولد', 'لو كنت علمت لاتصلت'), ('Had she left earlier, she would have caught the train.', 'هاد شِي لِفت إيرليَر شِي وود هاف كوت ذَ ترين', 'لو رحلت أبكر للحقت القطار')]),
+           ('C2', '<span class="ltr">should</span> في الشرط الرسمي',
+            'نحذف <span class="ltr">if</span> ونبدأ بـ <span class="ltr">Should</span> في الأسلوب الرسمي والمراسلات.',
+            [('Should you need help, please contact us.', 'شود يو نيد هيلب بليز كانتاكت أس', 'إذا احتجت مساعدة فاتصل بنا'), ('Should the weather change, the event will move indoors.', 'شود ذَ ويذَر تشينج ذي إيڤِنت ويل موڤ إندورز', 'إذا تغير الطقس سينتقل الحدث إلى الداخل')]),
+           ('C2', '<span class="ltr">were to</span>',
+            'تعبر عن افتراض بعيد أو خطة مقدرة، وتأتي في الشرط الرسمي.',
+            [('If he were to win, everything would change.', 'إف هي وير تو وين إڤريثينج وود تشينج', 'لو كان سيفوز لتغير كل شيء'), ('Were she to refuse, we would have no choice.', 'وير شِي تو رِفيوز وي وود هاف نو تشويس', 'لو رفضت لما كان لدينا خيار')]),
+           ('C2', '<span class="ltr">What I need is …</span>',
+            'جملة اسمية توكيدية تضع المعلومة المهمة في نهاية الجملة بعد <span class="ltr">is/was</span>.',
+            [('What I need is a quiet room.', 'ووت آي نيد إز أ كوايِت روم', 'ما أحتاجه غرفة هادئة'), ('What surprised me was her reaction.', 'ووت سَربرايزد مي واز هير ريأكشِن', 'ما أدهشني كان رد فعلها')]),
+           ('C2', '<span class="ltr">it is … that</span> للتوكيد',
+            'تركيب توكيدي يبرز عنصراً معيناً: <span class="ltr">It was Ali who called</span>.',
+            [('It was Ali who called, not Omar.', 'إت واز علي هو كولد نوت عُمَر', 'علي هو من اتصل لا عمر'), ('It is this book that changed my mind.', 'إت إز ذِس بوك ذات تشينجد ماي مايند', 'هذا الكتاب هو ما غير رأيي')]),
+           ('C2', '<span class="ltr">the very</span> للتوكيد',
+            'تعني «ذاته» وتوضع قبل الاسم لتوكيد أنه المقصود بعينه.',
+            [('This is the very place where we met.', 'ذِس إز ذَ فيري بليس وير وي مِت', 'هذا هو المكان نفسه الذي التقينا فيه'), ('He lost the very thing he needed.', 'هي لوست ذَ فيري ثينج هي نيدِد', 'أضاع الشيء نفسه الذي كان يحتاجه')]),
+           ('C2', '<span class="ltr">can&rsquo;t have / couldn&rsquo;t have</span>',
+            'نفي الاستنتاج في الماضي: من المستحيل أن يكون الشيء قد حدث.',
+            [('She can&rsquo;t have seen us.', 'شِي كانت هاف سين أس', 'من المستحيل أن تكون قد رأتنا'), ('They couldn&rsquo;t have finished so quickly.', 'ذَي كودِنت هاف فِنِشت سو كويكلي', 'من المستحيل أنهم أنهوا بهذه السرعة')]),
+           ('C2', '<span class="ltr">may well / might well</span>',
+            'تعني أن الاحتمال قوي وله ما يبرره.',
+            [('She may well be right.', 'شِي مي ويل بي رايت', 'قد تكون محقة تماماً'), ('He might well have forgotten.', 'هي مايت ويل هاف فورجوتِن', 'قد يكون نسي فعلاً')]),
+           ('C2', '<span class="ltr">would sooner</span>',
+            'تعني «يفضل» مثل <span class="ltr">would rather</span>، ويأتي بعدها مصدر بلا <span class="ltr">to</span>.',
+            [('I would sooner walk than wait for the bus.', 'آي وود سونَر ووك ذان وايت فور ذَ بَس', 'أفضل أن أمشي على أن أنتظر الحافلة'), ('She would sooner resign than lie.', 'شِي وود سونَر رِزاين ذان لاي', 'تفضل الاستقالة على الكذب')]),
+           ('C2', '<span class="ltr">albeit</span>',
+            'تعني «وإن كان»، وتأتي قبل صفة أو عبارة قصيرة في الأسلوب الرسمي.',
+            [('He agreed, albeit reluctantly.', 'هي أجريد أولبيت رِلَكتِنتلي', 'وافق وإن كان على مضض'), ('The plan worked, albeit slowly.', 'ذَ بلان ويركت أولبيت سلولي', 'نجحت الخطة وإن كانت ببطء')]),
+           ('C2', '<span class="ltr">notwithstanding</span>',
+            'تعني «رغم»، ويمكن أن تأتي قبل الاسم أو بعده أو في نهاية الجملة.',
+            [('Notwithstanding the difficulties, they succeeded.', 'نوتويذستاندينج ذَ دِفِكُلتيز ذَي سَكزيدد', 'رغم الصعوبات نجحوا'), ('The decision stands, his objections notwithstanding.', 'ذَ دِسِجِن ستاندز هيز أوبجكشِنز نوتويذستاندينج', 'القرار قائم رغم اعتراضاته')]),
+           ('C2', '<span class="ltr">insofar as</span>',
+            'تعني «من حيث» أو «بالقدر الذي»، وتحدد نطاق الحكم.',
+            [('The plan is sound insofar as it is affordable.', 'ذَ بلان إز ساوند إنصوفار آز إت إز أفوردَبِل', 'الخطة سليمة من حيث إنها ممكنة التكلفة'), ('I agree insofar as the facts are clear.', 'آي أجري إنصوفار آز ذَ فاكتس آر كلير', 'أوافق بالقدر الذي تكون فيه الحقائق واضحة')]),
+           ('C2', '<span class="ltr">lest</span>',
+            'رابط رسمي قديم يعني «لئلا»، ويأتي بعده <span class="ltr">should</span> أو الفعل في صيغته الأساسية.',
+            [('Speak quietly lest you wake the child.', 'سبيك كوايِتلي لِست يو ويك ذَ تشايلد', 'تحدث بهدوء لئلا توقظ الطفل'), ('He said nothing lest he should offend her.', 'هي سيد ناثينج لِست هي شود أوفيند هير', 'لم يقل شيئاً لئلا يجرحها')]),
+           ('C2', '<span class="ltr">in the event that</span>',
+            'صيغة رسمية تعني «في حال»، وتأتي بدل <span class="ltr">if</span> في العقود والوثائق.',
+            [('In the event that the flight is cancelled, we will refund you.', 'إن ذي إيڤِنت ذات ذَ فلايت إز كانسِلد وي ويل رِفَند يو', 'في حال إلغاء الرحلة سنعيد لك المبلغ'), ('In the event that it rains, the ceremony moves inside.', 'إن ذي إيڤِنت ذات إت رينز ذَ سيرِموني موڤز إنسايد', 'في حال نزول المطر ينتقل الحفل إلى الداخل')]),
+           ('C2', '<span class="ltr">on the grounds that</span>',
+            'تعني «بحجة أن» أو «استناداً إلى»، وتأتي بعدها جملة كاملة.',
+            [('He refused on the grounds that the price was too high.', 'هي رِفيوزد أون ذَ جراوندز ذات ذَ برايس واز تو هاي', 'رفض بحجة أن السعر مرتفع جداً'), ('She was dismissed on the grounds that she had lied.', 'شِي واز دِسمِست أون ذَ جراوندز ذات شِي هاد لايد', 'فُصلت بحجة أنها كذبت')]),
+           ('C2', '<span class="ltr">by virtue of</span>',
+            'تعني «بحكم» أو «بفضل»، وتأتي قبل الاسم.',
+            [('She got the post by virtue of her experience.', 'شِي جوت ذَ بوست باي ڤيرتشو أوف هير إكسبيريِنس', 'نالت المنصب بحكم خبرتها'), ('By virtue of the agreement, the land belongs to the state.', 'باي ڤيرتشو أوف ذي أجريمِنت ذَ لاند بِلونجز تو ذَ ستيت', 'بموجب الاتفاق تعود الأرض إلى الدولة')]),
+           ('C2', '<span class="ltr">hence / thus</span>',
+            'ظرفان رسميان للنتيجة، و<span class="ltr">thus</span> أكثر شيوعاً في الكتابة الأكاديمية.',
+            [('The data were incomplete; hence the delay.', 'ذَ ديتا وير إنكَمبليت هِنس ذَ ديلَي', 'كانت البيانات ناقصة، ومن ثم التأخير'), ('He spoke last; thus he had the final word.', 'هي سبوك لاست ذَس هي هاد ذَ فاينَل ويرد', 'تحدث أخيراً، وهكذا كانت له الكلمة الأخيرة')]),
+           ('C2', '<span class="ltr">thereby</span>',
+            'تعني «وبذلك»، وتربط النتيجة مباشرة بالفعل السابق، ويأتي بعدها <span class="ltr">-ing</span> غالباً.',
+            [('She resigned, thereby ending the dispute.', 'شِي رِزايند ذيرباي إندينج ذَ دِسبيوت', 'استقالت وبذلك أنهت الخلاف'), ('He apologised, thereby avoiding a lawsuit.', 'هي أبولُجايزد ذيرباي أفويدينج أ لوسوت', 'اعتذر وبذلك تجنب دعوى قضائية')]),
+           ('C2', '<span class="ltr">whereby</span>',
+            'تعني «بموجبه» أو «بحيث»، وتصف آلية عمل شيء في الأسلوب القانوني والرسمي.',
+            [('They agreed a system whereby costs are shared.', 'ذَي أجريد أ سِستَم ويرباي كوستس آر شيرد', 'اتفقوا على نظام تُتقاسم بموجبه التكاليف'), ('A process whereby waste is recycled.', 'أ بروسِس ويرباي ويست إز ريسايكلد', 'عملية يُعاد بموجبها تدوير النفايات')]),
+           ('C2', '<span class="ltr">as it were</span>',
+            'تعني «إن جاز التعبير»، وتخفف المجاز في الكلام.',
+            [('He is, as it were, the heart of the team.', 'هي إز آز إت وير ذَ هارت أوف ذَ تيم', 'هو، إن جاز التعبير، قلب الفريق'), ('She became, as it were, a second mother to them.', 'شِي بيكيم آز إت وير أ سيكِند مَذَر تو ذِم', 'صارت، إن جاز التعبير، أماً ثانية لهم')]),
+           ('C2', '<span class="ltr">if anything</span>',
+            'تعني «إن كان ثمة فرق فـ»، وتضيف تصحيحاً أو مفارقة.',
+            [('The situation is, if anything, worse.', 'ذَ سِتشويشِن إز إف إنيثينج ويرس', 'الوضع إن كان ثمة فرق فهو أسوأ'), ('He was not angry; if anything, he was relieved.', 'هي واز نوت أنجري إف إنيثينج هي واز رِليڤد', 'لم يكن غاضباً، بل كان مرتاحاً إن كان ثمة فرق')]),
+           ('C2', '<span class="ltr">not to mention</span>',
+            'تضيف معلومة أقوى من السابقة لدعم الحجة.',
+            [('The flat is small, not to mention expensive.', 'ذَ فلات إز سمول نوت تو مينشِن إكسبِنسِڤ', 'الشقة صغيرة، فضلاً عن أنها غالية'), ('He was late, not to mention rude.', 'هي واز ليت نوت تو مينشِن رود', 'تأخر، فضلاً عن وقاحته')]),
+           ('C2', '<span class="ltr">let alone</span>',
+            'تعني «فضلاً عن» في السياق السلبي، وتشير إلى ما هو أبعد.',
+            [('He cannot walk, let alone run.', 'هي كانت ووك ليت ألون رَن', 'لا يستطيع المشي فضلاً عن الجري'), ('She never travels abroad, let alone alone.', 'شِي نيڤَر تراڤِلز أبرود ليت ألون ألون', 'لا تسافر إلى الخارج قط فضلاً عن السفر وحدها')]),
+           ('C2', '<span class="ltr">all but</span>',
+            'تعني «كاد» أو «تقريباً تماماً» قبل الفعل أو الصفة.',
+            [('The project was all but finished.', 'ذَ بروجكت واز أول بَت فِنِشت', 'كان المشروع على وشك الانتهاء تماماً'), ('He all but admitted the truth.', 'هي أول بَت أدمِتِد ذَ تروث', 'كاد يعترف بالحقيقة')]),
+           ('C2', '<span class="ltr">anything but</span>',
+            'تعني «كل شيء إلا» أي النقيض التام.',
+            [('The journey was anything but pleasant.', 'ذَ جيرني واز إنيثينج بَت بليزِنت', 'كانت الرحلة كل شيء إلا أن تكون ممتعة'), ('She is anything but lazy.', 'شِي إز إنيثينج بَت ليزي', 'هي أبعد ما تكون عن الكسل')]),
+           ('C2', '<span class="ltr">nothing short of</span>',
+            'تعني «ليس أقل من»، وتصف شيئاً استثنائياً.',
+            [('The result was nothing short of a miracle.', 'ذَ رِزَلت واز ناثينج شورت أوف أ ميركِل', 'كانت النتيجة معجزة بكل معنى الكلمة'), ('It was nothing short of insulting.', 'إت واز ناثينج شورت أوف إنسَلتينج', 'كان ذلك إهانة صريحة')]),
+           ('C2', '<span class="ltr">be that as it may</span>',
+            'تعني «مهما كان الأمر»، وتُستخدم للانتقال مع الاعتراض الجزئي.',
+            [('Be that as it may, we must decide today.', 'بي ذات آز إت مي وي مَست دِسايد تُدَي', 'مهما كان الأمر فعلينا أن نقرر اليوم'), ('Be that as it may, the rule still applies.', 'بي ذات آز إت مي ذَ رول ستِل أبايز', 'مهما كان الأمر فالقاعدة سارية')]),
+           ('C2', '<span class="ltr">suffice it to say</span>',
+            'تعني «يكفي أن أقول»، وتُختصر بها التفاصيل في الأسلوب الرسمي.',
+            [('Suffice it to say, the plan failed.', 'سَفايس إت تو سَي ذَ بلان فيلد', 'يكفي أن أقول إن الخطة فشلت'), ('Suffice it to say, we were not pleased.', 'سَفايس إت تو سَي وي وير نوت بليزد', 'يكفي أن أقول إننا لم نكن راضين')]),
+           ('C2', '<span class="ltr">it goes without saying</span>',
+            'تعني «من نافلة القول»، وتقدم أمراً بديهياً.',
+            [('It goes without saying that safety comes first.', 'إت جوز ويذاوت سيينج ذات سيفتي كَمز فيرست', 'من نافلة القول أن السلامة أولاً'), ('It goes without saying that we support you.', 'إت جوز ويذاوت سيينج ذات وي سَبورت يو', 'من نافلة القول أننا ندعمك')]),
+           ('C2', '<span class="ltr">needless to say</span>',
+            'تعني «بغير حاجة إلى القول»، وتُستخدم للتعليق على أمر متوقع.',
+            [('Needless to say, he arrived late again.', 'نيدلِس تو سَي هي أرايڤد ليت أجين', 'بغير حاجة إلى القول وصل متأخراً مرة أخرى'), ('Needless to say, the tickets sold out.', 'نيدلِس تو سَي ذَ تيكِتس سولد أوت', 'بغير حاجة إلى القول نُفدت التذاكر')]),
+          ]
+
+
+          def main():
+              s = io.open('grammar.html', encoding='utf-8').read()
+              i = s.index('<main id="main">')
+              j = s.index('</main>') + len('</main>')
+              main_html = s[i:j]
+              blocks = []
+              for sec in re.split(r'<section[^>]*>', main_html)[1:]:
+                  sec = sec.split('</section>')[0]
+                  m = re.search(r'<h2>.*?<span class="ltr">([ABC][12])</span>', sec, re.S)
+                  lvl = m.group(1) if m else None
+                  if not lvl:
+                      continue
+                  for blk in re.split(r'<h3[^>]*>', sec)[1:]:
+                      title = blk.split('</h3>')[0].strip()
+                      lm = re.search(r'<p class="lede">(.*?)</p>', blk, re.S)
+                      lede = lm.group(1) if lm else ''
+                      ti = blk.find('<div class="table"')
+                      table = blk[ti:] if ti >= 0 else ''
+                      table = table.split('</div></section>')[0].rstrip()
+                      blocks.append([lvl, title, lede, table])
+
+              have = set(plain(b[1]) for b in blocks)
+              by_level, seen = {}, set()
+              for lvl, title, lede, table in blocks:
+                  k = (lvl, plain(title))
+                  if k in seen:
+                      print('skip duplicate in page:', plain(title)[:50])
+                      continue
+                  seen.add(k)
+                  by_level.setdefault(lvl, []).append((title, lede, table))
+              added = 0
+              for lvl, title, lede, rows in NEW:
+                  if plain(title) in have:
+                      print('SKIP already present:', plain(title)[:50])
+                      continue
+                  have.add(plain(title))
+                  by_level.setdefault(lvl, []).append((title, lede, '<div class="table" style="margin-bottom:30px">%s</div>' % rows_html(rows)))
+                  added += 1
+
+              new_main, total = build_main('كل قواعد الإنجليزية في صفحة واحدة،', by_level)
+              out = s[:i] + new_main + s[j:]
+              out = re.sub(r'<meta name="description" content="[^"]*">',
+                           '<meta name="description" content="كل قواعد الإنجليزية، %d قاعدة مرتبة بالمستوى من A1 إلى C2، بشرح بالعربية وأمثلة بصوت.">' % total, out, count=1)
+              io.open('grammar.html', 'w', encoding='utf-8').write(out)
+              print('added', added, 'total', total, {c: len(by_level[c]) for c in ORDER if c in by_level})
+
+          main()
+          PY
+          git --no-pager diff --stat
+      - name: Bump the service worker and commit
+        run: |
+          python3 - <<'PY'
+          import io, re
+          s = io.open('sw.js', encoding='utf-8').read()
+          v = int(re.search(r"'atakallam-v(\d+)'", s).group(1))
+          io.open('sw.js', 'w', encoding='utf-8').write(s.replace("'atakallam-v%d'" % v, "'atakallam-v%d'" % (v + 1)))
+          print('sw v%d -> v%d' % (v, v + 1))
+          PY
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "English grammar: 34 new C2 rules, 273 total"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/gram-en5-once.yml
+          git commit -m "Remove the gram-en5-once workflow"
+          git push origin HEAD:main
