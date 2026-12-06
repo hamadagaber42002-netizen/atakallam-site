@@ -1,0 +1,110 @@
+name: counts-once
+on:
+  push:
+    paths:
+      - '.github/workflows/counts-once.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Rebuild English phrase and conversation pages from data
+        run: |
+          python3 - <<'PY'
+          import json, re, io, html
+
+          def esc(s): return html.escape(s, quote=True)
+
+          def btn(svg, text):
+              return ('<button type="button" class="spk" data-say="%s" aria-label="اسمع" title="اسمع">%s</button>'
+                      % (esc(text), svg))
+
+          data = json.load(io.open('assets/lang/en.json', encoding='utf-8'))
+
+          # ---------- phrases.html ----------
+          src = io.open('phrases.html', encoding='utf-8').read()
+          svg = re.search(r'<svg viewBox="0 0 24 24".*?</svg>', src, re.S).group(0)
+          head, rest = src.split('<section><div class="wrap">', 1)
+          tail = '</main>' + src.split('</main>', 1)[1]
+          n = sum(len(g['r']) for g in data['sents'])
+          head = re.sub(r'<p class="lede">.*?</p>',
+              '<p class="lede">%s</p>' % esc('%d جملة تستخدمها كل يوم: سلام، وشكر، واعتذار، وسؤال عن الطريق، وكلام في العمل. اسمع كل جملة، ثم قلها بصوت عالٍ دون أن تنظر.' % n),
+              head, flags=re.S)
+          cards = []
+          for g in data['sents']:
+              for en, pron, ar in g['r']:
+                  cards.append('<div class="phrase"><div class="en">%s</div><div class="pron">%s</div><div class="ar">%s</div>%s</div>'
+                               % (esc(en), esc(pron), esc(ar), btn(svg, en)))
+          out = [head, '<section><div class="wrap">\n  <div class="tip" style="margin-bottom:20px">إذا كانت الجملة طويلة، فاقسمها إلى نصفين. النطق المكتوب بالعربية يساعدك على البدء، لكن الصوت هو الذي يضبط النغمة.</div>\n']
+          out.append('  <div class="phrases">' + ''.join(cards) + '</div>\n</div></section>\n\n')
+          out.append(tail)
+          io.open('phrases.html', 'w', encoding='utf-8').write(''.join(out))
+
+          # ---------- conversations.html ----------
+          src = io.open('conversations.html', encoding='utf-8').read()
+          svg = re.search(r'<svg viewBox="0 0 24 24".*?</svg>', src, re.S).group(0)
+          head, rest = src.split('<section><div class="wrap">', 1)
+          tail = '</main>' + src.split('</main>', 1)[1]
+          dl = data['dlgs']
+          nl = sum(len(d['lines']) for d in dl)
+          head = re.sub(r'<p class="lede">.*?</p>',
+              '<p class="lede">%s</p>' % esc('%d حواراً كاملاً بين شخصين، %d سطراً. كل سطر فيه الإنجليزية، والنطق بالعربية، والمعنى بالعربية. اقرأ الحوار مرة بصوتك، ومرة أخرى دون النظر إلى الترجمة.' % (len(dl), nl)),
+              head, flags=re.S)
+          out = [head, '<section><div class="wrap">\n']
+          for i, d in enumerate(dl, 1):
+              out.append('<div class="convo" id="m%d"><h3>%d. %s</h3>' % (i, i, esc(d['title'])))
+              for j, (who, en, pron, ar) in enumerate(d['lines']):
+                  cls = 'bubble' if j % 2 == 0 else 'bubble b'
+                  out.append('<div class="%s"><div class="av">%s</div><div class="body"><div class="who">%s</div>'
+                             '<div class="en">%s</div><div class="pron">%s</div><div class="ar">%s</div>'
+                             '<div class="acts">%s</div></div></div>'
+                             % (cls, esc(who[:2]), esc(who), esc(en), esc(pron), esc(ar), btn(svg, en)))
+              out.append('</div>\n')
+          out.append('</div></section>\n\n')
+          out.append(tail)
+          io.open('conversations.html', 'w', encoding='utf-8').write(''.join(out))
+          print('phrases', n, 'convos', len(dl), 'lines', nl)
+
+          PY
+      - name: Fix stated counts
+        run: |
+          python3 - <<'PY2'
+          import io, re, sys
+          M = [
+            ("about.html", "<li>137 \u062c\u0645\u0644\u0629 \u064a\u0648\u0645\u064a\u0629 \u0648 20 \u0645\u062d\u0627\u062f\u062b\u0629 \u0643\u0627\u0645\u0644\u0629</li>", "<li>161 \u062c\u0645\u0644\u0629 \u064a\u0648\u0645\u064a\u0629 \u0648 54 \u0645\u062d\u0627\u062f\u062b\u0629 \u0643\u0627\u0645\u0644\u0629</li>"),
+            ("about.html", "<li>\u0623\u0643\u062b\u0631 \u0645\u0646 1020 \u0643\u0644\u0645\u0629 \u0641\u064a 42 \u0645\u0648\u0636\u0648\u0639</li>", "<li>1020 \u0643\u0644\u0645\u0629 \u0641\u064a 42 \u0645\u0648\u0636\u0648\u0639\u0627\u064b</li>"),
+            ("index.html", "<b>137</b>", "<b>161</b>"),
+            ("languages.html", "421 \u0643\u0644\u0645\u0629 \u0645\u062e\u062a\u0627\u0631\u0629</span><span class=\"lg-stat\">94 \u062c\u0645\u0644\u0629", "421 \u0643\u0644\u0645\u0629 \u0645\u062e\u062a\u0627\u0631\u0629</span><span class=\"lg-stat\">102 \u062c\u0645\u0644\u0629"),
+            ("words.html", "42 \u0645\u0648\u0636\u0648\u0639\u0627\u064b \u0648\u0623\u0643\u062b\u0631 \u0645\u0646 1020 \u0643\u0644\u0645\u0629", "42 \u0645\u0648\u0636\u0648\u0639\u0627\u064b \u06481020 \u0643\u0644\u0645\u0629"),
+          ]
+          total=0; missing=[]
+          for P, old, new in M:
+              t=io.open(P,encoding='utf-8').read()
+              c=t.count(old)
+              if c==0:
+                  missing.append(P+': '+old[:40]); continue
+              io.open(P,'w',encoding='utf-8').write(t.replace(old,new)); total+=c
+          print('replaced %d; missed %d' % (total,len(missing)))
+          for x in missing: print(' MISSED: '+x)
+          s=io.open('sw.js',encoding='utf-8').read()
+          v=int(re.search(r"'atakallam-v(\d+)'", s).group(1))
+          io.open('sw.js','w',encoding='utf-8').write(s.replace("'atakallam-v%d'"%v,"'atakallam-v%d'"%(v+1)))
+          print('sw v%d -> v%d'%(v,v+1))
+          PY2
+      - name: Commit
+        run: |
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Counts: full English phrase and conversation sets, stated numbers corrected"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/counts-once.yml
+          git commit -m "Remove the counts workflow"
+          git push origin HEAD:main
