@@ -1,0 +1,61 @@
+name: gloss-fix-once
+on:
+  push:
+    paths:
+      - '.github/workflows/gloss-fix-once.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Rewrite dialect glosses
+        run: |
+          python3 - <<'PY'
+          import json, io, collections
+          M = json.loads(r'''{"de": {"732": "ف ، لذا ، إذا", "4893": "هذا ، هذه ، هؤلاء", "4924": "شيء ، عرضة ، بند", "5273": "أنت ، أنتِ ، حضرتك", "5274": "أنت ، أنتِ ، حضرتك", "8351": "موضوع ، شيء ، عرضة", "10267": "هذه الأيام ، في الوقت الحاضر", "10907": "هم ، هن", "10909": "أنتم ، حضرتكم ، ها", "11206": "يضفي طابعاً دولياً", "11335": "لا ، ليس ، ما", "11422": "أولئك", "11423": "ذاك", "11424": "ذلك", "14950": "نحن", "15684": "حسناً", "15937": "لا ، ليس ، ما", "16023": "لا ، ليس ، ما", "16095": "لا ، ليس ، ما", "16096": "لا ، ليس ، ما", "16194": "لا ، ليس ، ما", "16476": "حسناً ، موافق", "16478": "حسناً ، أوكي", "16479": "حسناً ، صحيح", "16676": "طقم ملابس", "19019": "كلب بري آسيوي", "19233": "قضية ، موضوع ، شيء", "20932": "ك ، إياك ، أنت ، أنتِ", "25545": "ما ، ماذا ، الذي", "25998": "كيف ، كم", "26141": "نحن", "27086": "ثانٍ"}, "en": {"297": "المشيمة", "3825": "كلب بري آسيوي", "6022": "حاجّ", "6479": "كيف ، كم", "6967": "يضفي طابعاً دولياً", "9037": "لا ، ما ، لم", "9193": "حسناً ، موافق ، أوكي", "9381": "طقم ملابس", "11628": "ثانٍ ، ثانية", "13223": "أن ، لكي ، ذلك ، تلك", "13229": "لهم ، هم ، هن", "13231": "هم ، هن ، إياهم", "13258": "هم ، هن ، هي", "13270": "شيء", "13412": "هذه الأيام ، اليوم", "14283": "نحن", "14346": "ما ، ماذا", "14613": "ك ، أنت ، أنتِ ، حضرتك"}, "ru": {"305": "لنذهب ، دعنا نذهب", "2404": "شيء ، عرضة ، بند", "3124": "ثانٍ", "3153": "أنت ، أنتِ ، حضرتك", "3154": "أنت ، أنتِ ، حضرتك ، أنتم", "4868": "خير ، حسناً", "5017": "كفى", "6420": "لنذهب ، دعنا نذهب", "6421": "لنذهب ، دعنا نذهب", "7195": "ك ، مثل ، كيف", "8349": "بدلة", "8797": "صحيح ، تمام ، حسناً", "9753": "حفار", "9758": "حفار", "10442": "نحن", "10850": "طقم ملابس", "10865": "كيف ، على قدر ما ، بقدر ما", "10987": "لا ، ما ، ممنوع", "11009": "شيء", "11573": "حسناً ، آ", "12089": "قبول ، موافقة ، تصديق", "12125": "أوكي ، تمام", "12130": "حسناً ، صحيح ، بخير", "12238": "هم ، هن", "14981": "لنذهب ، دعنا نذهب ، هيا", "15127": "موضوع ، مادة", "17827": "اليوم ، هذه الأيام", "17843": "هذا ، هذه ، هؤلاء", "19658": "ذلك", "19835": "أولئك", "19934": "الآن", "20066": "ما ، ذلك", "20176": "ذلك", "20509": "المرء ، أنت ، أنتِ", "21651": "حاجّ", "21704": "كفى", "22352": "ما ، ماذا", "22845": "معدات ، تجهيزات"}}''')
+          rep = []
+          for lg in ('de', 'en', 'ru'):
+              p = 'assets/dict/dict-%s.json' % lg
+              d = json.load(io.open(p, encoding='utf-8'))
+              L = json.load(io.open('assets/lang/%s.json' % lg, encoding='utf-8'))
+              keys = list(L['levels'].keys()); lv = L['lvstr']
+              m = M[lg]
+              per = collections.Counter()
+              for k, new in m.items():
+                  i = int(k)
+                  old = d[i][3]
+                  if old == new:
+                      print('ABORT %s %d: unchanged' % (lg, i)); raise SystemExit(1)
+                  d[i][3] = new
+                  per[keys[int(lv[i]) - 1]] += 1
+              io.open(p, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
+              rep.append('%s: %d glosses rewritten; per level: %s' % (lg, len(m), json.dumps(dict(sorted(per.items())), ensure_ascii=False)))
+          s = io.open('sw.js', encoding='utf-8').read()
+          assert "'atakallam-v69'" in s, 'unexpected sw version'
+          io.open('sw.js', 'w', encoding='utf-8').write(s.replace("'atakallam-v69'", "'atakallam-v70'"))
+          rep.append('sw.js -> v70')
+          io.open('qa/fixed.md', 'w', encoding='utf-8').write('\n'.join(rep) + '\n')
+          for f in ('qa/gloss-de.tsv', 'qa/gloss-en.tsv', 'qa/gloss-ru.tsv', 'qa/rows.tsv', 'qa/report.md'):
+              import os
+              if os.path.exists(f):
+                  os.remove(f)
+          print('\n'.join(rep))
+
+          PY
+      - name: Commit
+        run: |
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add assets/dict sw.js qa
+          git commit -m "Dictionaries: rewrite dialect glosses in MSA; bump cache to v70"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/gloss-fix-once.yml
+          git commit -m "Remove the one-off gloss fix workflow"
+          git push origin HEAD:main
