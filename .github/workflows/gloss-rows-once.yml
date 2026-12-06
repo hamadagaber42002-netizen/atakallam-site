@@ -1,0 +1,48 @@
+name: gloss-rows-once
+on:
+  push:
+    paths:
+      - '.github/workflows/gloss-rows-once.yml'
+permissions:
+  contents: write
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Dump flagged rows with headwords
+        run: |
+          python3 - <<'PY'
+          import json, io, re, os, collections
+          PAT = re.compile(r'''(?<![\u0621-\u064A])(بتاعتي|بالظبط|دلوقتي|بتاعته|عايزين|من غير|مظبوط|بتاعة|انتوا|عربية|عاوزة|عايزة|هتكون|بعدين|هيكون|معايا|بقالي|دلوقت|مالوش|علشان|تاني|عاوز|كتير|مفيش|أوكي|عايز|امتى|انتي|اوكي|إزاي|إحنا|حاجة|احنا|اللي|ماشي|عليا|فيها|كويس|هقول|شويه|ازاي|شوية|هعمل|معلش|خالص|عشان|تمام|خلاص|هروح|بتاع|بتوع|برضه|إمتى|حاجه|برضو|إيه|شوف|دول|انا|جوه|هات|فيه|أهو|اهو|هما|كدا|لسه|أوي|برا|حلو|ليه|لسا|طيب|ايه|زيك|كده|اوي|فين|يلا|إنت|ليا|أنا|انت|هيا|خد|دح|بص|مش|دي|زي|ده|دا|بس)(?![\u0621-\u064A])''')
+          os.makedirs('qa', exist_ok=True)
+          out = []
+          for lg in ('de', 'en', 'ru'):
+              d = json.load(io.open('assets/dict/dict-%s.json' % lg, encoding='utf-8'))
+              L = json.load(io.open('assets/lang/%s.json' % lg, encoding='utf-8'))
+              lv = L['lvstr']; keys = list(L['levels'].keys())
+              for i, e in enumerate(d):
+                  g = e[3] if len(e) > 3 else ''
+                  if not g or not PAT.search(g):
+                      continue
+                  lvl = keys[int(lv[i]) - 1] if i < len(lv) and lv[i].isdigit() and 1 <= int(lv[i]) <= len(keys) else '?'
+                  out.append('%s\t%d\t%s\t%s\t%s\t%s' % (lg, i, lvl, e[0], e[5] if len(e) > 5 else '', g))
+          io.open('qa/rows.tsv', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+          print('rows', len(out))
+
+          PY
+      - name: Commit
+        run: |
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add qa
+          git commit -m "QA: flagged dictionary rows with headwords"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/gloss-rows-once.yml
+          git commit -m "Remove the one-off gloss rows workflow"
+          git push origin HEAD:main
