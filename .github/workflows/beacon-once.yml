@@ -1,0 +1,53 @@
+name: beacon-once
+on:
+  push:
+    paths:
+      - '.github/workflows/beacon-once.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Insert the analytics beacon
+        run: |
+          python3 - <<'PY'
+          import io, glob
+          TOKEN = 'e72d6a5fb8a24791a12f32055bd86852'
+          SNIP = ("<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
+                  "data-cf-beacon='{\"token\": \"%s\"}'></script>" % TOKEN)
+          n = 0
+          for p in sorted(glob.glob('*.html')):
+              s = io.open(p, encoding='utf-8').read()
+              if 'cloudflareinsights' in s or '</body>' not in s:
+                  print('skip', p)
+                  continue
+              s = s.replace('</body>', '  ' + SNIP + '\n</body>', 1)
+              io.open(p, 'w', encoding='utf-8').write(s)
+              n += 1
+          print('pages updated', n)
+          PY
+          git --no-pager diff --stat
+      - name: Bump the service worker and commit
+        run: |
+          python3 - <<'PY'
+          import io, re
+          s = io.open('sw.js', encoding='utf-8').read()
+          v = int(re.search(r"'atakallam-v(\d+)'", s).group(1))
+          io.open('sw.js', 'w', encoding='utf-8').write(s.replace("'atakallam-v%d'" % v, "'atakallam-v%d'" % (v + 1)))
+          print('sw v%d -> v%d' % (v, v + 1))
+          PY
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Cloudflare Web Analytics beacon to every page"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/beacon-once.yml
+          git commit -m "Remove the beacon-once workflow"
+          git push origin HEAD:main
