@@ -1,0 +1,51 @@
+name: nums-msa-once
+on:
+  push:
+    paths:
+      - '.github/workflows/nums-msa-once.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Numbers pages in MSA
+        run: |
+          python3 - <<'PY'
+          import io, re, sys
+          M = {
+            'de-numbers.html': [("\u0623\u0631\u0642\u0627\u0645 \u0627\u0644\u062a\u0644\u064a\u0641\u0648\u0646", "\u0623\u0631\u0642\u0627\u0645 \u0627\u0644\u0647\u0627\u062a\u0641")],
+            'ru-numbers.html': [("\u0648\u0645\u0634 \u0645\u0646\u0642\u0648\u0644", "\u0648\u0644\u0645 \u064a\u064f\u0646\u0642\u0644"), ("\u0627\u062a\u0639\u0645\u0644 \u0641\u064a \u0645\u0635\u0631", "\u0635\u064f\u0646\u0639 \u0641\u064a \u0645\u0635\u0631")],
+          }
+          total=0; missing=[]
+          for P, pairs in M.items():
+              t = io.open(P, encoding='utf-8').read()
+              for old,new in pairs:
+                  c = t.count(old)
+                  if c==0:
+                      missing.append(P+': '+old); continue
+                  t = t.replace(old,new); total += c
+              io.open(P,'w',encoding='utf-8').write(t)
+          print('replaced %d; missing %d' % (total, len(missing)))
+          if missing: [print(' MISSING: '+x) for x in missing]; sys.exit(1)
+          s=io.open('sw.js',encoding='utf-8').read()
+          v=int(re.search(r"'atakallam-v(\d+)'", s).group(1))
+          io.open('sw.js','w',encoding='utf-8').write(s.replace("'atakallam-v%d'"%v,"'atakallam-v%d'"%(v+1)))
+          print('sw v%d -> v%d'%(v,v+1))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add de-numbers.html ru-numbers.html sw.js
+          git commit -m "Numbers pages: phone wording and footer in MSA"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/nums-msa-once.yml
+          git commit -m "Remove the one-off numbers workflow"
+          git push origin HEAD:main
