@@ -1,0 +1,52 @@
+name: plural-fix2-once
+on:
+  push:
+    paths:
+      - '.github/workflows/plural-fix2-once.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Arabic number agreement in the level counters
+        run: |
+          python3 - <<'PY'
+          import io, sys
+          P = 'assets/langs.js'
+          t = io.open(P, encoding='utf-8').read()
+          pairs = [["و'+n.words+' كلمة مختارة بالمواضيع، و'+n.sents+' جملة، و'+n.dlgs+' محادثة.'", "و'+arCount(n.words,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+'، و'+arCount(n.sents,'جملة واحدة','جملتان','جمل','جملة')+'، و'+arCount(n.dlgs,'محادثة واحدة','محادثتان','محادثات','محادثة')+'.'"], ["و'+w+' كلمة مختارة بالمواضيع، و'+s+' جملة، و'+d+' محادثة.'", "و'+arCount(w,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+'، و'+arCount(s,'جملة واحدة','جملتان','جمل','جملة')+'، و'+arCount(d,'محادثة واحدة','محادثتان','محادثات','محادثة')+'.'"], ["fmt(x.w)+' كلمة مختارة · '+fmt(x.s)+' جملة · '+fmt(x.d)+' محادثة'", "arCount(x.w,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+' · '+arCount(x.s,'جملة واحدة','جملتان','جمل','جملة')+' · '+arCount(x.d,'محادثة واحدة','محادثتان','محادثات','محادثة')"], ["'<span>'+fmt(x.w)+' كلمة مختارة</span><span>'+fmt(x.s)+' جملة</span><span>'+fmt(x.d)+' محادثة</span>'", "'<span>'+arCount(x.w,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+'</span><span>'+arCount(x.s,'جملة واحدة','جملتان','جمل','جملة')+'</span><span>'+arCount(x.d,'محادثة واحدة','محادثتان','محادثات','محادثة')+'</span>'"], ["meta.textContent=fmt(arr.length)+' محادثة'", "meta.textContent=arCount(arr.length,'محادثة واحدة','محادثتان','محادثات','محادثة')"], ["Math.min(8,arr.length-shown)+' محادثة أخرى</button>", "arCount(Math.min(8,arr.length-shown),'محادثة أخرى','محادثتان أخريان','محادثات أخرى','محادثة أخرى')+'</button>"], ["خلصت المحادثات — '+fmt(arr.length)+' محادثة.", "انتهت المحادثات — '+arCount(arr.length,'محادثة واحدة','محادثتان','محادثات','محادثة')+'."]]
+          for old, new in pairs:
+              c = t.count(old)
+              if c != 1:
+                  print('ABORT: %d occurrences of %r' % (c, old[:60])); sys.exit(1)
+              t = t.replace(old, new)
+          anchor = 'function statsTxt(x){'
+          if t.count(anchor) != 1:
+              print('ABORT: anchor'); sys.exit(1)
+          t = t.replace(anchor, "function arCount(n,one,dual,plur,sing){ n=Number(n)||0; if(n===1) return one; if(n===2) return dual; var m=n%100; if(m>=3&&m<=10) return fmt(n)+' '+plur; return fmt(n)+' '+sing; }\n    " + anchor)
+          io.open(P, 'w', encoding='utf-8').write(t)
+          s = io.open('sw.js', encoding='utf-8').read()
+          assert "'atakallam-v71'" in s
+          io.open('sw.js', 'w', encoding='utf-8').write(s.replace("'atakallam-v71'", "'atakallam-v72'"))
+          print('patched', len(pairs), 'templates; sw -> v72')
+
+          PY
+      - name: Syntax check
+        run: node --check assets/langs.js
+      - name: Commit
+        run: |
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add assets/langs.js sw.js
+          git commit -m "Arabic number agreement in the level counters; bump cache to v72"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/plural-fix2-once.yml
+          git commit -m "Remove the one-off plural workflow"
+          git push origin HEAD:main
