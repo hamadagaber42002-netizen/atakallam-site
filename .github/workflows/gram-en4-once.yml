@@ -1,0 +1,320 @@
+name: gram-en4-once
+on:
+  push:
+    paths:
+      - '.github/workflows/gram-en4-once.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Expand English B2 and C1
+        run: |
+          python3 - <<'PY'
+          import io, re
+
+          SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 8.6a4.5 4.5 0 0 1 0 6.8l-1-1.2a3.2 3.2 0 0 0 0-4.4l1-1.2z"/><path d="M18.8 6a8 8 0 0 1 0 12l-1-1.2a6.6 6.6 0 0 0 0-9.6l1-1.2z"/></svg>'
+          NAMES = {'A1': 'مبتدئ', 'A2': 'ما قبل المتوسط', 'B1': 'متوسط', 'B2': 'فوق المتوسط', 'C1': 'متقدم', 'C2': 'إتقان'}
+          ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+          LANG_CHIPS = ('<a class="chip on" href="grammar.html">الإنجليزية</a>'
+                        '<a class="chip" href="grammar-de.html">الألمانية</a>'
+                        '<a class="chip" href="grammar-ru.html">الروسية</a>')
+
+          def rows_html(rows):
+              out = []
+              for en, pron, ar in rows:
+                  say = re.sub(r'<[^>]+>', '', en).replace('"', '&quot;')
+                  out.append('<div class="row"><div class="en">%s</div><div class="pron">%s</div><div class="ar">%s</div>'
+                             '<button type="button" class="spk" data-say="%s" aria-label="اسمع" title="اسمع">%s</button></div>'
+                             % (en, pron, ar, say, SVG))
+              return ''.join(out)
+
+          ROW = re.compile(r'<div class="row">\s*<div class="en">(.*?)</div>\s*<div class="pron">(.*?)</div>\s*<div class="ar">(.*?)</div>', re.S)
+
+          def parse_rows(table):
+              return [(a.strip(), b.strip(), c.strip()) for a, b, c in ROW.findall(table)]
+
+          def plain(t):
+              return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t)).strip()
+
+          def build_main(total_note, by_level):
+              total = sum(len(v) for v in by_level.values())
+              chips = ''.join('<a class="chip" href="#%s">%s · %d</a>' % (c.lower(), c, len(by_level[c]))
+                              for c in ORDER if by_level.get(c))
+              parts = ['<main id="main">\n<div class="wrap page-head">\n'
+                       '  <div class="crumbs"><a href="index.html">الرئيسية</a> / <a href="lessons.html">الدروس</a> / القواعد</div>\n'
+                       '  <h1>القواعد — الإنجليزية</h1>\n'
+                       '  <p class="lede">%s %d قاعدة موزّعة على مستويات من <span class="ltr">A1</span> إلى <span class="ltr">C2</span>، بشرح بالعربية وأمثلة مسموعة.</p>\n'
+                       '  <div class="chips" style="margin:0 0 12px">%s</div>\n'
+                       '  <div class="chips" style="margin:0 0 18px">%s</div>\n'
+                       '</div>\n' % (total_note, total, LANG_CHIPS, chips)]
+              for c in ORDER:
+                  if not by_level.get(c):
+                      continue
+                  topics = by_level[c]
+                  parts.append('<section id="%s"><div class="wrap">\n  <h2>المستوى <span class="ltr">%s</span> — %s <span style="font-size:.62em;font-weight:600;color:var(--ink-soft)">· %d قاعدة</span></h2>\n'
+                               % (c.lower(), c, NAMES[c], len(topics)))
+                  for title, lede, table in topics:
+                      parts.append('  <h3 style="margin-top:26px">%s</h3>\n  <p class="lede">%s</p>\n  %s\n' % (title, lede, table))
+                  parts.append('</div></section>\n')
+              parts.append('<section><div class="wrap"><div class="tip">كل مستوى مبني على الذي قبله. جرّب نفس القواعد في <a href="test.html">الاختبار</a>، واسمع الأمثلة في صفحة <a href="lang.html?l=en">الإنجليزية</a>.</div></div></section>\n</main>')
+              return ''.join(parts), total
+
+          NEW = [
+           ('B2', 'المستقبل التام',
+            '<span class="ltr">will have + التصريف الثالث</span> لما سيكون قد اكتمل قبل وقت في المستقبل.',
+            [('By next June I will have finished the course.', 'باي نيكست جون آي ويل هاف فِنِشت ذَ كورس', 'بحلول يونيو القادم سأكون قد أنهيت الدورة'), ('She will have left by then.', 'شِي ويل هاف لِفت باي ذِن', 'ستكون قد رحلت بحلول ذلك الوقت')]),
+           ('B2', 'المستقبل المستمر',
+            '<span class="ltr">will be + -ing</span> لما سيكون جارياً في لحظة معينة في المستقبل.',
+            [('At eight tomorrow I will be driving to work.', 'أت إيت تُمارو آي ويل بي درايفينج تو ويرك', 'في الثامنة غداً سأكون في طريقي إلى العمل'), ('They will be waiting for us at the airport.', 'ذَي ويل بي وايتينج فور أس أت ذي إيربورت', 'سيكونون في انتظارنا في المطار')]),
+           ('B2', 'الماضي التام المستمر',
+            '<span class="ltr">had been + -ing</span> لعمل كان جارياً لفترة قبل حدث ماضٍ آخر.',
+            [('She had been working there for ten years when she resigned.', 'شِي هاد بين ويركينج ذير فور تِن ييرز وين شِي رِزايند', 'كانت تعمل هناك عشر سنوات حين استقالت'), ('The ground was wet because it had been raining.', 'ذَ جراوند واز ويت بيكوز إت هاد بين راينينج', 'كانت الأرض مبتلة لأن المطر كان ينزل')]),
+           ('B2', '<span class="ltr">have something done</span>',
+            'هذا التركيب يعني أن شخصاً آخر يقوم بالعمل لنا، لا أننا نقوم به بأنفسنا.',
+            [('I had my car repaired yesterday.', 'آي هاد ماي كار رِبيرد يِستَردَي', 'أصلحتُ سيارتي عند الميكانيكي أمس'), ('She is having her hair cut.', 'شِي إز هافينج هير هير كَت', 'هي تقصّ شعرها عند المصفف')]),
+           ('B2', '<span class="ltr">be supposed to</span>',
+            'تعني ما يُتوقع أو ما يجب حسب اتفاق أو قاعدة، وتُستخدم كثيراً في الكلام اليومي.',
+            [('You are supposed to wear a seat belt.', 'يو آر سَبوزد تو وير أ سيت بيلت', 'المفروض أن ترتدي حزام الأمان'), ('The train was supposed to arrive at six.', 'ذَ ترين واز سَبوزد تو أرايڤ أت سيكس', 'كان المفروض أن يصل القطار في السادسة')]),
+           ('B2', '<span class="ltr">be used to / get used to</span>',
+            '<span class="ltr">be used to + -ing</span> تعني «معتاد على»، و<span class="ltr">get used to</span> «يصير معتاداً». لا تُخلط مع <span class="ltr">used to + مصدر</span> التي تعني عادة في الماضي.',
+            [('I am used to getting up early.', 'آي آم يوزد تو جيتينج أب إيرلي', 'أنا معتاد على الاستيقاظ مبكراً'), ('She will get used to the noise.', 'شِي ويل جيت يوزد تو ذَ نويز', 'ستعتاد على الضجيج')]),
+           ('B2', '<span class="ltr">ought to</span>',
+            'تعني «ينبغي» وتقترب من <span class="ltr">should</span> لكنها أرقى قليلاً، وتُستعمل للنصيحة والاحتمال القوي.',
+            [('You ought to see a doctor.', 'يو أوت تو سي أ دوكتَر', 'ينبغي أن ترى طبيباً'), ('The parcel ought to arrive today.', 'ذَ بارسِل أوت تو أرايڤ تُدَي', 'المفروض أن يصل الطرد اليوم')]),
+           ('B2', 'الشرط المختلط',
+            'نمزج زمنين: شرط في الماضي ونتيجة في الحاضر، أو شرط في الحاضر ونتيجة في الماضي.',
+            [('If I had studied medicine, I would be a doctor now.', 'إف آي هاد ستوديد ميدِسِن آي وود بي أ دوكتَر ناو', 'لو كنت درست الطب لكنت طبيباً الآن'), ('If she were more careful, she would not have lost the file.', 'إف شِي وير مور كيرفُل شِي وود نوت هاف لوست ذَ فايل', 'لو كانت أكثر حذراً لما أضاعت الملف')]),
+           ('B2', '<span class="ltr">if only</span>',
+            'تعبير عن تمنٍّ أو أسف قوي، ويأتي مع الماضي البسيط أو الماضي التام مثل الشرط.',
+            [('If only I had more time.', 'إف أونلي آي هاد مور تايم', 'ليت عندي وقتاً أكثر'), ('If only she had told me earlier.', 'إف أونلي شِي هاد تولد مي إيرليَر', 'ليتها أخبرتني أبكر')]),
+           ('B2', 'فعل + مفعول + <span class="ltr">to</span>',
+            'أفعال مثل <span class="ltr">advise, allow, encourage, remind, warn</span> تأخذ مفعولاً ثم <span class="ltr">to + مصدر</span>.',
+            [('They advised us to wait.', 'ذَي أدفايزد أس تو وايت', 'نصحونا بالانتظار'), ('She reminded me to call him.', 'شِي رِمايندد مي تو كول هيم', 'ذكّرتني بأن أتصل به')]),
+           ('B2', 'أفعال الحواس + مفعول + <span class="ltr">-ing</span>',
+            'بعد <span class="ltr">see, hear, watch, feel</span> يأتي مفعول ثم <span class="ltr">-ing</span> للعمل الجاري، أو مصدر بلا <span class="ltr">to</span> للعمل الكامل.',
+            [('I saw him crossing the street.', 'آي سو هيم كروسينج ذَ ستريت', 'رأيته يعبر الشارع'), ('We heard her sing the whole song.', 'وي هيرد هير سِنج ذَ هول سونج', 'سمعناها تغني الأغنية كاملة')]),
+           ('B2', '<span class="ltr">stop / remember / forget</span> + <span class="ltr">-ing</span> أو <span class="ltr">to</span>',
+            'بعد <span class="ltr">-ing</span> يكون العمل قد بدأ أو حدث، وبعد <span class="ltr">to</span> يكون العمل قادماً أو غرضاً.',
+            [('He stopped smoking last year.', 'هي ستوبت سموكينج لاست يير', 'توقف عن التدخين العام الماضي'), ('He stopped to smoke.', 'هي ستوبت تو سموك', 'توقف لكي يدخن'), ('I remember locking the door.', 'آي ريميمبَر لوكينج ذَ دور', 'أتذكر أني أغلقت الباب')]),
+           ('B2', '<span class="ltr">try</span> + <span class="ltr">-ing</span> أو <span class="ltr">to</span>',
+            '<span class="ltr">try + -ing</span> تجربة شيء لمعرفة نتيجته، و<span class="ltr">try + to</span> محاولة قد تفشل.',
+            [('Try restarting the phone.', 'تراي ريستارتينج ذَ فون', 'جرّب أن تعيد تشغيل الهاتف'), ('I tried to open the window but it was stuck.', 'آي ترايد تو أوبِن ذَ ويندو بَت إت واز ستَك', 'حاولت أن أفتح النافذة لكنها كانت عالقة')]),
+           ('B2', '<span class="ltr">need</span> + <span class="ltr">-ing</span>',
+            'مع الأشياء التي تحتاج إلى عمل، نستعمل <span class="ltr">need + -ing</span> بمعنى مبني للمجهول: <span class="ltr">the car needs washing</span>.',
+            [('The car needs washing.', 'ذَ كار نيدز واشينج', 'السيارة تحتاج إلى غسيل'), ('These shoes need repairing.', 'ذيز شوز نيد رِبيرينج', 'هذا الحذاء يحتاج إلى إصلاح')]),
+           ('B2', '<span class="ltr">the same as / different from</span>',
+            'المقارنة بين شيئين: <span class="ltr">the same as</span> للتشابه و<span class="ltr">different from</span> للاختلاف، وفي الكلام الأمريكي تُقبل <span class="ltr">different than</span>.',
+            [('My bag is the same as yours.', 'ماي باج إز ذَ سيم آز يورز', 'حقيبتي مثل حقيبتك'), ('This design is different from the old one.', 'ذِس دِزاين إز دِفرِنت فروم ذي أولد وَن', 'هذا التصميم مختلف عن القديم')]),
+           ('B2', '<span class="ltr">It is important that …</span>',
+            'في الأسلوب الرسمي يأتي بعد <span class="ltr">It is important/essential/necessary that</span> فعل في صيغته الأساسية أو مع <span class="ltr">should</span>.',
+            [('It is important that he be informed.', 'إت إز إمبورتِنت ذات هي بي إنفورمد', 'من المهم أن يُبلَّغ'), ('It is essential that everyone should attend.', 'إت إز إسِنشَل ذات إڤري وَن شود أتيند', 'من الضروري أن يحضر الجميع')]),
+           ('B2', 'التوكيد بـ <span class="ltr">do</span>',
+            'نضيف <span class="ltr">do/does/did</span> قبل الفعل لتوكيد الجملة المثبتة أو لنفي رأي مخالف.',
+            [('I do like this city.', 'آي دو لايك ذِس سِتي', 'أنا فعلاً أحب هذه المدينة'), ('She did call you yesterday.', 'شِي دِد كول يو يِستَردَي', 'هي اتصلت بك أمس فعلاً')]),
+           ('B2', '<span class="ltr">even though / even if</span>',
+            '<span class="ltr">even though</span> لحقيقة معروفة، و<span class="ltr">even if</span> لاحتمال قد يحدث أو لا يحدث.',
+            [('Even though it was raining, we went out.', 'إيڤِن ذو إت واز راينينج وي وينت أوت', 'رغم أن المطر كان ينزل خرجنا'), ('Even if you apologise, she will not forgive you.', 'إيڤِن إف يو أبولِجايز شِي ويل نوت فورجيف يو', 'حتى لو اعتذرت لن تسامحك')]),
+           ('B2', 'أفعال مع حرف الجر الثابت',
+            '<span class="ltr">accuse somebody of, apologise for, insist on, blame somebody for</span> تراكيب ثابتة لا يتغير حرف جرها.',
+            [('They accused him of stealing the money.', 'ذَي أكيوزد هيم أوف ستيلينج ذَ مَني', 'اتهموه بسرقة المال'), ('She apologised for being late.', 'شِي أبولُجايزد فور بيينج ليت', 'اعتذرت عن تأخرها'), ('He insists on paying.', 'هي إنسِستس أون بيينج', 'يصرّ على الدفع')]),
+           ('B2', 'اسم + حرف جر',
+            'بعض الأسماء تتطلب حرف جر ثابتاً: <span class="ltr">the reason for, an increase in, a solution to, an advantage of</span>.',
+            [('What is the reason for the delay?', 'ووت إز ذَ ريزِن فور ذَ ديلَي', 'ما سبب التأخير؟'), ('There has been an increase in prices.', 'ذير هاز بين أن إنكريس إن برايسِز', 'حدثت زيادة في الأسعار')]),
+           ('B2', 'التفضيل بـ <span class="ltr">by far</span>',
+            '<span class="ltr">by far</span> تقوّي التفضيل وتأتي قبل التفضيل أو بعده.',
+            [('She is by far the best candidate.', 'شِي إز باي فار ذَ بِست كانديديت', 'هي أفضل مرشحة بفارق كبير'), ('This is the cheapest option by far.', 'ذِس إز ذَ تشيبِست أوبشِن باي فار', 'هذا أرخص خيار بفارق كبير')]),
+           ('B2', '<span class="ltr">in case</span>',
+            '<span class="ltr">in case</span> تعني «تحسباً لـ» ولا تُتبع بـ <span class="ltr">will</span>.',
+            [('Take an umbrella in case it rains.', 'تيك أن أمبريلّا إن كيس إت رينز', 'خذ مظلة تحسباً للمطر'), ('I will call you in case I am late.', 'آي ويل كول يو إن كيس آي آم ليت', 'سأتصل بك إن تأخرت')]),
+           ('B2', '<span class="ltr">no longer / not … any more</span>',
+            'كلاهما يعني أن الحالة انتهت، و<span class="ltr">no longer</span> أكثر رسمية.',
+            [('He no longer works here.', 'هي نو لونجَر ويركس هير', 'لم يعد يعمل هنا'), ('She does not live here any more.', 'شِي دَز نوت لِيڤ هير إني مور', 'لم تعد تسكن هنا')]),
+           ('B2', '<span class="ltr">be about to</span>',
+            'تعني أن الحدث على وشك أن يحدث الآن.',
+            [('The film is about to start.', 'ذَ فيلم إز أباوت تو ستارت', 'الفيلم على وشك أن يبدأ'), ('I was about to leave when he called.', 'آي واز أباوت تو لِيڤ وين هي كولد', 'كنت على وشك الرحيل حين اتصل')]),
+           ('B2', '<span class="ltr">it takes … to</span>',
+            'نقول <span class="ltr">it takes + وقت + to + مصدر</span> للتعبير عن المدة اللازمة، أو <span class="ltr">it takes + شخص + وقت</span>.',
+            [('It takes an hour to get there.', 'إت تيكس أن آور تو جيت ذير', 'يستغرق الوصول ساعة'), ('It took me two days to finish it.', 'إت توك مي تو ديز تو فِنِش إت', 'استغرق مني يومين لإنهائه')]),
+           ('B2', '<span class="ltr">there is no point in</span> + <span class="ltr">-ing</span>',
+            'تعني «لا فائدة من»، ويأتي بعدها الاسم الفعلي.',
+            [('There is no point in arguing with him.', 'ذير إز نو بوينت إن أرجيويينج ويذ هيم', 'لا فائدة من الجدال معه'), ('There is no point in waiting any longer.', 'ذير إز نو بوينت إن وايتينج إني لونجَر', 'لا فائدة من الانتظار أكثر')]),
+           ('B2', '<span class="ltr">worth</span> + <span class="ltr">-ing</span>',
+            'تعني «يستحق»، وتأتي بعدها <span class="ltr">-ing</span> لا المصدر.',
+            [('This museum is worth visiting.', 'ذِس ميوزيام إز ويرث ڤيزِتينج', 'هذا المتحف يستحق الزيارة'), ('It is not worth spending so much money.', 'إت إز نوت ويرث سبِندينج سو مَتش مَني', 'لا يستحق إنفاق كل هذا المال')]),
+           ('B2', '<span class="ltr">look forward to</span> + <span class="ltr">-ing</span>',
+            'تعبير رسمي للتطلع إلى شيء، وحرف الجر <span class="ltr">to</span> هنا يتبعه اسم فعلي لا مصدر.',
+            [('I look forward to hearing from you.', 'آي لوك فوروارد تو هيرينج فروم يو', 'أتطلع إلى سماع ردكم'), ('We are looking forward to meeting you.', 'وي آر لوكينج فوروارد تو ميتينج يو', 'نتطلع إلى لقائك')]),
+           ('B2', '<span class="ltr">instead of</span> + <span class="ltr">-ing</span>',
+            'تعني «بدلاً من»، ويأتي بعدها اسم أو اسم فعلي.',
+            [('Let us walk instead of taking a taxi.', 'ليتس ووك إنستِد أوف تيكينج أ تاكسي', 'هيا نمشي بدلاً من أخذ سيارة أجرة'), ('She drank tea instead of coffee.', 'شِي درانك تي إنستِد أوف كوفي', 'شربت الشاي بدلاً من القهوة')]),
+           ('B2', '<span class="ltr">regardless of</span>',
+            'تعني «بغض النظر عن»، ويأتي بعدها اسم أو اسم فعلي.',
+            [('He went ahead regardless of the risks.', 'هي وينت أهيد رِجاردلِس أوف ذَ رِسكس', 'مضى قدماً بغض النظر عن المخاطر'), ('Regardless of the weather, the match will go on.', 'رِجاردلِس أوف ذَ ويذَر ذَ ماتش ويل جو أون', 'بغض النظر عن الطقس ستستمر المباراة')]),
+
+           ('C1', '<span class="ltr">would have been</span> + <span class="ltr">-ing</span>',
+            'شرط مستمر في الماضي: نتيجته كانت ستستمر لو تحقق الشرط.',
+            [('If you had told me, I would have been waiting for you.', 'إف يو هاد تولد مي آي وود هاف بين وايتينج فور يو', 'لو أخبرتني لكنت أنتظرك'), ('She would have been studying abroad by now.', 'شِي وود هاف بين ستوديينج أبرود باي ناو', 'كانت ستكون تدرس في الخارج الآن')]),
+           ('C1', '<span class="ltr">should have been</span> + <span class="ltr">-ing</span>',
+            'لوم أو توقع على عمل كان يجب أن يستمر في الماضي.',
+            [('You should have been listening.', 'يو شود هاف بين لِسِنينج', 'كان يجب أن تكون مستمعاً'), ('He should have been working, not sleeping.', 'هي شود هاف بين ويركينج نوت سليبينج', 'كان يجب أن يعمل لا أن ينام')]),
+           ('C1', '<span class="ltr">must have been</span> + <span class="ltr">-ing</span>',
+            'استنتاج قوي عن عمل كان جارياً في الماضي.',
+            [('They must have been waiting for hours.', 'ذَي مَست هاف بين وايتينج فور آورز', 'لا بد أنهم كانوا ينتظرون ساعات'), ('She must have been feeling ill.', 'شِي مَست هاف بين فيلينج إل', 'لا بد أنها كانت تشعر بالمرض')]),
+           ('C1', '<span class="ltr">needn&rsquo;t have / didn&rsquo;t need to</span>',
+            '<span class="ltr">needn&rsquo;t have + التصريف الثالث</span>: فعل حدث ولم يكن ضرورياً. <span class="ltr">didn&rsquo;t need to</span>: لم يكن ضرورياً، وقد لا يكون حدث أصلاً.',
+            [('You needn&rsquo;t have paid; it was free.', 'يو نيدِنت هاف بيد إت واز فري', 'لم يكن عليك أن تدفع، كان مجانياً'), ('I didn&rsquo;t need to pay because it was free.', 'آي دِدِنت نيد تو باي بيكوز إت واز فري', 'لم أحتج إلى الدفع لأنه كان مجانياً')]),
+           ('C1', '<span class="ltr">be to</span> + مصدر',
+            'صيغة رسمية للترتيب أو التعليمات أو القدر المكتوب، خاصة في الأخبار والوثائق.',
+            [('The president is to visit Cairo next week.', 'ذَ بريزِدِنت إز تو ڤيزِت كايرو نيكست ويك', 'من المقرر أن يزور الرئيس القاهرة الأسبوع القادم'), ('You are not to leave the building.', 'يو آر نوت تو لِيڤ ذَ بيلدينج', 'لا يُسمح لك بمغادرة المبنى')]),
+           ('C1', '<span class="ltr">be bound to / be likely to</span>',
+            '<span class="ltr">be bound to</span> تعني نتيجة مؤكدة تقريباً، و<span class="ltr">be likely to</span> احتمال قوي.',
+            [('Prices are bound to rise.', 'برايسِز آر باوند تو رايز', 'الأسعار مقبلة على الارتفاع حتماً'), ('She is likely to accept the offer.', 'شِي إز لايكلي تو أكسِبت ذي أوفَر', 'من المرجح أن تقبل العرض')]),
+           ('C1', '<span class="ltr">tend to</span>',
+            'تعني الميل العام إلى سلوك معين، وتأتي مع المصدر.',
+            [('People tend to forget names.', 'بيبِل تيند تو فورجيت نيمز', 'يميل الناس إلى نسيان الأسماء'), ('He tends to exaggerate.', 'هي تيندز تو إجزاجَرَيت', 'يميل إلى المبالغة')]),
+           ('C1', '<span class="ltr">manage to / fail to</span>',
+            '<span class="ltr">manage to</span> تعني النجاح بعد صعوبة، و<span class="ltr">fail to</span> عدم تحقيق ما كان متوقعاً.',
+            [('We managed to finish on time.', 'وي مانِجت تو فِنِش أون تايم', 'تمكنا من الإنهاء في الوقت المحدد'), ('He failed to answer the question.', 'هي فيلد تو أنسَر ذَ كويستشِن', 'لم ينجح في الإجابة عن السؤال')]),
+           ('C1', '<span class="ltr">come to / grow to</span>',
+            'أفعال تصف تدرجاً في الشعور أو الفهم مع الزمن، وتأتي مع المصدر.',
+            [('I have come to respect him.', 'آي هاف كَم تو رِسبكت هيم', 'صرت أحترمه تدريجياً'), ('She grew to love the city.', 'شِي جرو تو لَڤ ذَ سِتي', 'أحبت المدينة شيئاً فشيئاً')]),
+           ('C1', '<span class="ltr">the fact that</span>',
+            'تعبير يمهّد لجملة اسمية بعد اسم مجرد، ويُستخدم لربط فكرة كاملة بموقع الاسم.',
+            [('The fact that he lied surprised everyone.', 'ذَ فاكت ذات هي لايد سَربرايزد إڤري وَن', 'كونه كذب أدهش الجميع'), ('We accept the fact that prices change.', 'وي أكسِبت ذَ فاكت ذات برايسِز تشينج', 'نتقبل حقيقة أن الأسعار تتغير')]),
+           ('C1', '<span class="ltr">in that</span>',
+            'رابط رسمي يعني «من حيث إن»، يوضح سبب الحكم السابق.',
+            [('The plan is good in that it saves time.', 'ذَ بلان إز جود إن ذات إت سِيڤز تايم', 'الخطة جيدة من حيث إنها توفر الوقت'), ('He is lucky in that he has good friends.', 'هي إز لَكي إن ذات هي هاز جود فرِندز', 'هو محظوظ من حيث إن لديه أصدقاء جيدين')]),
+           ('C1', '<span class="ltr">as / since</span> للسبب',
+            'رابطان رسميان للسبب، ويأتيان في بداية الجملة غالباً، بخلاف <span class="ltr">because</span> المحايد.',
+            [('As it was late, we went home.', 'آز إت واز ليت وي وينت هوم', 'لأن الوقت كان متأخراً ذهبنا إلى البيت'), ('Since you are here, let us start.', 'سِنس يو آر هير ليتس ستارت', 'بما أنك هنا فلنبدأ')]),
+           ('C1', '<span class="ltr">for</span> + <span class="ltr">-ing</span>',
+            'يأتي <span class="ltr">for</span> بعد الاسم أو الصفة لبيان وظيفة الشيء، وبعده اسم فعلي.',
+            [('This tool is used for cutting wood.', 'ذِس تول إز يوزد فور كَتينج وود', 'هذه الأداة تُستخدم لقطع الخشب'), ('Thank you for helping me.', 'ثانك يو فور هيلبينج مي', 'شكراً لمساعدتك لي')]),
+           ('C1', '<span class="ltr">with</span> + اسم + <span class="ltr">-ing</span>',
+            'تركيب يصف ظرفاً مصاحباً أو سبباً، ويُستعمل كثيراً في الوصف الأدبي.',
+            [('With the sun setting, we headed home.', 'ويذ ذَ سَن سِتينج وي هيدِد هوم', 'والشمس تغرب اتجهنا إلى البيت'), ('She sat with her eyes closed.', 'شِي سات ويذ هير آيز كلوزد', 'جلست وعيناها مغمضتان')]),
+           ('C1', '<span class="ltr">having</span> + التصريف الثالث',
+            'تركيب يسبق الحدث الرئيسي لبيان أنه تم قبله، وهو بديل رسمي لـ <span class="ltr">after</span>.',
+            [('Having finished the report, she went home.', 'هافينج فِنِشت ذَ ريبورت شِي وينت هوم', 'بعد أن أنهت التقرير ذهبت إلى البيت'), ('Having been warned, he was careful.', 'هافينج بين ورند هي واز كيرفُل', 'بعد أن حُذّر كان حذراً')]),
+           ('C1', '<span class="ltr">on</span> + <span class="ltr">-ing</span>',
+            'تعني «فور» حدوث الشيء، وتأتي في الأسلوب الرسمي.',
+            [('On arriving, he called his mother.', 'أون أرايڤينج هي كولد هيز مَذَر', 'فور وصوله اتصل بأمه'), ('On hearing the news, she cried.', 'أون هيرينج ذَ نيوز شِي كرايد', 'فور سماعها الخبر بكت')]),
+           ('C1', '<span class="ltr">by</span> + <span class="ltr">-ing</span>',
+            'تبين الوسيلة أو الطريقة التي تحقق بها النتيجة.',
+            [('You can improve by practising daily.', 'يو كان إمبروڤ باي براكتِسينج دَيلي', 'يمكنك أن تتحسن بالتدريب اليومي'), ('She paid by transferring the money.', 'شِي بيد باي ترانسفيرينج ذَ مَني', 'دفعت بتحويل المال')]),
+           ('C1', '<span class="ltr">without</span> + <span class="ltr">-ing</span>',
+            'تعني «دون أن»، ويأتي بعدها اسم فعلي دائماً.',
+            [('He left without saying goodbye.', 'هي لِفت ويذاوت سيينج جودباي', 'رحل دون أن يودع'), ('You cannot learn a language without practising.', 'يو كانت ليرن أ لانجويج ويذاوت براكتِسينج', 'لا يمكنك تعلم لغة دون تدريب')]),
+           ('C1', '<span class="ltr">rather than</span>',
+            'تفضيل شيء على شيء، ويأتي بعدها اسم أو مصدر أو <span class="ltr">-ing</span> بحسب التوازي.',
+            [('I would walk rather than drive.', 'آي وود ووك راذَر ذان درايڤ', 'أفضل أن أمشي بدلاً من القيادة'), ('She chose tea rather than coffee.', 'شِي تشوز تي راذَر ذان كوفي', 'اختارت الشاي على القهوة')]),
+           ('C1', '<span class="ltr">not only … but also</span>',
+            'ربط توكيدي يضيف معلومة ثانية أهم، وقد يسبب قلباً في بداية الجملة.',
+            [('She speaks not only Arabic but also French.', 'شِي سبيكس نوت أونلي أرابِك بَت أولسو فرينتش', 'تتحدث العربية والفرنسية أيضاً'), ('Not only did he apologise, but he also paid.', 'نوت أونلي دِد هي أبولُجايز بَت هي أولسو بيد', 'لم يعتذر فقط بل دفع أيضاً')]),
+           ('C1', '<span class="ltr">so as to</span>',
+            'صيغة رسمية للغرض، ونفيها <span class="ltr">so as not to</span>.',
+            [('She left early so as to catch the train.', 'شِي لِفت إيرلي سو آز تو كاتش ذَ ترين', 'رحلت مبكراً لتلحق القطار'), ('He whispered so as not to wake the baby.', 'هي وِسبَرد سو آز نوت تو ويك ذَ بيبي', 'همس لكي لا يوقظ الطفل')]),
+           ('C1', '<span class="ltr">such that</span>',
+            'تركيب رسمي يصف نتيجة تتبع درجة معينة: <span class="ltr">so … that</span> بصورته الاسمية.',
+            [('The demand was such that prices doubled.', 'ذَ دِماند واز سَتش ذات برايسِز دَبِلد', 'كان الطلب بحيث تضاعفت الأسعار'), ('His anger was such that he could not speak.', 'هيز أنجَر واز سَتش ذات هي كود نوت سبيك', 'كان غضبه بحيث لم يستطع الكلام')]),
+           ('C1', '<span class="ltr">whether … or</span>',
+            'تطرح بديلين داخل الجملة، وتُستعمل بعد الأفعال وحروف الجر.',
+            [('I do not know whether to stay or leave.', 'آي دو نوت نو ويذَر تو ستَي أو لِيڤ', 'لا أعرف هل أبقى أم أرحل'), ('It depends on whether she agrees or not.', 'إت دِبيندز أون ويذَر شِي أجريز أو نوت', 'يعتمد على موافقتها من عدمها')]),
+           ('C1', '<span class="ltr">whatever / whoever / whichever</span>',
+            'تعني «أياً كان»، وتُستخدم للتعميم في الفاعل أو المفعول.',
+            [('Whatever you decide, I will support you.', 'ووتإڤَر يو دِسايد آي ويل سَبورت يو', 'أياً كان قرارك سأدعمك'), ('Whoever calls, say I am busy.', 'هوإڤَر كولز سَي آيم بِيزي', 'أياً كان من يتصل قل إني مشغول')]),
+           ('C1', '<span class="ltr">however</span> + صفة',
+            'تعني «مهما كان»، وتأتي الصفة أو الظرف مباشرة بعدها.',
+            [('However hard he tries, he cannot win.', 'هاوإڤَر هارد هي ترايز هي كانت وين', 'مهما حاول بشدة لا يمكنه الفوز'), ('However late it is, call me.', 'هاوإڤَر ليت إت إز كول مي', 'مهما كان الوقت متأخراً اتصل بي')]),
+           ('C1', '<span class="ltr">hardly … when</span>',
+            'تعني «لم يكد … حتى»، وتأتي بـ <span class="ltr">hardly</span> في البداية مع قلب الفعل المساعد.',
+            [('Hardly had I sat down when the phone rang.', 'هاردلي هاد آي سات داون وين ذَ فون رانج', 'لم أكن قد جلست حتى رن الهاتف'), ('She had hardly arrived when it started raining.', 'شِي هاد هاردلي أرايڤد وين إت ستارتِد راينينج', 'لم تكن قد وصلت حتى بدأ المطر')]),
+           ('C1', '<span class="ltr">it is no use</span> + <span class="ltr">-ing</span>',
+            'تعني «لا جدوى من»، وهي أقرب إلى الأسلوب المحكي من <span class="ltr">there is no point in</span>.',
+            [('It is no use crying over spilt milk.', 'إت إز نو يوز كرايينج أوفَر سبِلت مِلك', 'لا جدوى من البكاء على اللبن المسكوب'), ('It is no use asking him again.', 'إت إز نو يوز أسكينج هيم أجين', 'لا جدوى من سؤاله مرة أخرى')]),
+           ('C1', '<span class="ltr">little did I know</span>',
+            'قلب توكيدي يعبر عن مفارقة: لم أكن أعلم ما حدث بعد ذلك.',
+            [('Little did I know what was waiting for me.', 'لِتِل دِد آي نو ووت واز وايتينج فور مي', 'لم أكن أعلم ما كان ينتظرني'), ('Little did she realise the danger.', 'لِتِل دِد شِي ريالايز ذَ دينجَر', 'لم تكن تدرك الخطر')]),
+           ('C1', '<span class="ltr">much as I would like</span>',
+            'تعني «مهما كنت أرغب»، وتعبّر عن أسف مع رفض أو استثناء.',
+            [('Much as I would like to come, I cannot.', 'مَتش آز آي وود لايك تو كَم آي كانت', 'مهما كنت أرغب في الحضور لا أستطيع'), ('Much as she loves the city, she is leaving.', 'مَتش آز شِي لَڤز ذَ سِتي شِي إز لِيڤينج', 'مهما كانت تحب المدينة فهي راحلة')]),
+           ('C1', '<span class="ltr">all the more</span>',
+            'تعني «أكثر من ذلك بسبب»، وتأتي بعد سبب مذكور.',
+            [('It was raining, which made the trip all the more difficult.', 'إت واز راينينج ويتش ميد ذَ تريب أول ذَ مور دِفِكُلت', 'كان المطر ينزل، وهذا جعل الرحلة أصعب'), ('Her silence made the news all the more worrying.', 'هير سايلِنس ميد ذَ نيوز أول ذَ مور ويريينج', 'صمتها جعل الخبر أكثر إثارة للقلق')]),
+          ]
+
+
+          def main():
+              s = io.open('grammar.html', encoding='utf-8').read()
+              i = s.index('<main id="main">')
+              j = s.index('</main>') + len('</main>')
+              main_html = s[i:j]
+              blocks = []
+              for sec in re.split(r'<section[^>]*>', main_html)[1:]:
+                  sec = sec.split('</section>')[0]
+                  m = re.search(r'<h2>.*?<span class="ltr">([ABC][12])</span>', sec, re.S)
+                  lvl = m.group(1) if m else None
+                  if not lvl:
+                      continue
+                  for blk in re.split(r'<h3[^>]*>', sec)[1:]:
+                      title = blk.split('</h3>')[0].strip()
+                      lm = re.search(r'<p class="lede">(.*?)</p>', blk, re.S)
+                      lede = lm.group(1) if lm else ''
+                      ti = blk.find('<div class="table"')
+                      table = blk[ti:] if ti >= 0 else ''
+                      table = table.split('</div></section>')[0].rstrip()
+                      blocks.append([lvl, title, lede, table])
+
+              have = set(plain(b[1]) for b in blocks)
+              by_level, seen = {}, set()
+              for lvl, title, lede, table in blocks:
+                  k = (lvl, plain(title))
+                  if k in seen:
+                      print('skip duplicate in page:', plain(title)[:50])
+                      continue
+                  seen.add(k)
+                  by_level.setdefault(lvl, []).append((title, lede, table))
+              added = 0
+              for lvl, title, lede, rows in NEW:
+                  if plain(title) in have:
+                      print('SKIP already present:', plain(title)[:50])
+                      continue
+                  have.add(plain(title))
+                  by_level.setdefault(lvl, []).append((title, lede, '<div class="table" style="margin-bottom:30px">%s</div>' % rows_html(rows)))
+                  added += 1
+
+              new_main, total = build_main('كل قواعد الإنجليزية في صفحة واحدة،', by_level)
+              out = s[:i] + new_main + s[j:]
+              out = re.sub(r'<meta name="description" content="[^"]*">',
+                           '<meta name="description" content="كل قواعد الإنجليزية، %d قاعدة مرتبة بالمستوى من A1 إلى C2، بشرح بالعربية وأمثلة بصوت.">' % total, out, count=1)
+              io.open('grammar.html', 'w', encoding='utf-8').write(out)
+              print('added', added, 'total', total, {c: len(by_level[c]) for c in ORDER if c in by_level})
+
+          main()
+          PY
+          git --no-pager diff --stat
+      - name: Bump the service worker and commit
+        run: |
+          python3 - <<'PY'
+          import io, re
+          s = io.open('sw.js', encoding='utf-8').read()
+          v = int(re.search(r"'atakallam-v(\d+)'", s).group(1))
+          io.open('sw.js', 'w', encoding='utf-8').write(s.replace("'atakallam-v%d'" % v, "'atakallam-v%d'" % (v + 1)))
+          print('sw v%d -> v%d' % (v, v + 1))
+          PY
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "English grammar: 60 new B2 and C1 rules, 239 total"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/gram-en4-once.yml
+          git commit -m "Remove the gram-en4-once workflow"
+          git push origin HEAD:main
