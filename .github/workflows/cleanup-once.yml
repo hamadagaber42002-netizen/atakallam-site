@@ -1,0 +1,39 @@
+name: cleanup-once
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup-once.yml'
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Remove stray page and finished one-off workflows
+        run: |
+          git rm -q alphabet-fr.html
+          git rm -q .github/workflows/gramde-msa3-once.yml .github/workflows/plural-fix-once.yml
+          python3 - <<'PY'
+          import io, re
+          s=io.open('sw.js',encoding='utf-8').read()
+          v=int(re.search(r"'atakallam-v(\d+)'", s).group(1))
+          io.open('sw.js','w',encoding='utf-8').write(s.replace("'atakallam-v%d'"%v,"'atakallam-v%d'"%(v+1)))
+          print('sw v%d -> v%d'%(v,v+1))
+          PY
+          grep -rl 'alphabet-fr' --include='*.html' --include='*.xml' --include='*.json' --include='*.js' . | tee /tmp/refs.txt
+      - name: Commit
+        run: |
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Remove the stray French alphabet page and two finished one-off workflows"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/cleanup-once.yml
+          git commit -m "Remove the cleanup workflow"
+          git push origin HEAD:main
