@@ -73,8 +73,8 @@
     var host=document.getElementById('lg-levels'); if(!host) return;
     if(!data){ host.innerHTML=''; return; }
     var lv=data.levels||{};
-    function statsTxt(x){ return arCount(x.w,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+' · '+arCount(x.s,'جملة واحدة','جملتان','جمل','جملة')+' · '+arCount(x.d,'محادثة واحدة','محادثتان','محادثات','محادثة'); }
-    function stats(x){ return '<span>'+arCount(x.w,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+'</span><span>'+arCount(x.s,'جملة واحدة','جملتان','جمل','جملة')+'</span><span>'+arCount(x.d,'محادثة واحدة','محادثتان','محادثات','محادثة')+'</span>'; }
+    function statsTxt(x){ return arCount(x.w,'كلمة مختارة واحدة','كلمتان مختارتان','كلمات مختارة','كلمة مختارة')+' · '+arCount(x.s,'جملة واحدة','جملتان','جمل','جملة')+' · '+arCount(x.d,'محادثة واحدة','محادثتان','محادثات','محادثة'); }
+    function stats(x){ return '<span>'+arCount(x.w,'كلمة مختارة واحدة','كلمتان مختارتان','كلمات مختارة','كلمة مختارة')+'</span><span>'+arCount(x.s,'جملة واحدة','جملتان','جمل','جملة')+'</span><span>'+arCount(x.d,'محادثة واحدة','محادثتان','محادثات','محادثة')+'</span>'; }
     function card(k){
       var x=lv[k]||{w:0,s:0,d:0,dict:0}, tot=x.w+x.dict, got=lvMemCount(k), pct=tot?Math.min(100,Math.round(got*100/tot)):0;
       var thin=(!x.s&&!x.d)?'<span class="lg-lv-thin">لا توجد جمل ولا محادثات في هذا المستوى بعد — القاموس فيه '+fmt(x.dict)+' كلمة</span>':'';
