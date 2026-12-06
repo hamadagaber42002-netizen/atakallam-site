@@ -1,0 +1,48 @@
+name: rutest-msa-once
+on:
+  push:
+    paths:
+      - '.github/workflows/rutest-msa-once.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Russian test page in MSA
+        run: |
+          python3 - <<'PY'
+          import io, re, sys
+          P = 'ru-test.html'
+          t = io.open(P, encoding='utf-8').read()
+          M = [("\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u0623\u0648\u0644\u0649 \u0628\u062a\u0628\u062f\u0623", "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u0623\u0648\u0644\u0649 \u062a\u0628\u062f\u0623")]
+          total=0; missing=[]
+          for old,new in M:
+              c = t.count(old)
+              if c==0:
+                  missing.append(old); continue
+              t = t.replace(old,new); total += c
+          print('replaced %d; missing %d' % (total, len(missing)))
+          if missing: [print(' MISSING: '+x) for x in missing]; sys.exit(1)
+          io.open(P,'w',encoding='utf-8').write(t)
+          s=io.open('sw.js',encoding='utf-8').read()
+          v=int(re.search(r"'atakallam-v(\d+)'", s).group(1))
+          io.open('sw.js','w',encoding='utf-8').write(s.replace("'atakallam-v%d'"%v,"'atakallam-v%d'"%(v+1)))
+          print('sw v%d -> v%d'%(v,v+1))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add ru-test.html sw.js
+          git commit -m "Russian test page: sample line in MSA"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/rutest-msa-once.yml
+          git commit -m "Remove the one-off test workflow"
+          git push origin HEAD:main
