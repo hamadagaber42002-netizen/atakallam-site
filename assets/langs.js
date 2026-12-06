@@ -9,6 +9,7 @@
   function lsGet(k,d){ try{ var v=window.localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
   function lsSet(k,v){ try{ window.localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
   function setHead(t,l){document.getElementById('lg-title').textContent=t;document.getElementById('lg-lede').textContent=l;document.getElementById('lg-crumb').textContent=t.replace(/^.*؟ /,'');document.title=t+' — أتكلم';}
+  function arCount(n,one,dual,plur,sing){ n=Number(n)||0; if(n===1) return one; if(n===2) return dual; var m=n%100; if(m>=3&&m<=10) return fmt(n)+' '+plur; return fmt(n)+' '+sing; }
   if(!L){ setHead('اللغة غير متاحة','اختار لغة من صفحة اللغات.'); root.innerHTML='<a class="btn btn-primary" href="languages.html">كل اللغات</a>'; return; }
   if(!L.ready){
     setHead(L.ar,'');
@@ -52,7 +53,6 @@
   function lvMemCount(k){ var c=0; if(!dict) return 0; for(var i=0;i<dict.length;i++){ var e=dict[i]; if(e.lv===k && mem[e.nt+'|'+e.ar]) c++; } return c; }
   function byLv(x){ return !curLv || x.lv===curLv; }
 
-  function arCount(n,one,dual,plur,sing){ n=Number(n)||0; if(n===1) return one; if(n===2) return dual; var m=n%100; if(m>=3&&m<=10) return fmt(n)+' '+plur; return fmt(n)+' '+sing; }
     setHead(L.ar,'قاموس فيه '+fmt(n.dict)+' كلمة بمعانيها العربية، و'+arCount(n.words,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+'، و'+arCount(n.sents,'جملة واحدة','جملتان','جمل','جملة')+'، و'+arCount(n.dlgs,'محادثة واحدة','محادثتان','محادثات','محادثة')+'.');
   var tabs=[['dict','قاموس'],['words','كلمات'],['sents','جمل'],['dlg','محادثات']];
   root.innerHTML='<section id="lg-levels" class="lg-levels"></section>'+
@@ -65,7 +65,6 @@
   function say(t){ return '<button type="button" class="spk" data-say="'+esc(t)+'" data-lang="'+L.tts+'" aria-label="اسمع" title="اسمع">'+SVG+'</button>'; }
   function realCounts(){ if(!data||!data.levels) return; var w=0,s=0,d=0,k;
     for(k in data.levels){ w+=data.levels[k].w||0; s+=data.levels[k].s||0; d+=data.levels[k].d||0; }
-    function arCount(n,one,dual,plur,sing){ n=Number(n)||0; if(n===1) return one; if(n===2) return dual; var m=n%100; if(m>=3&&m<=10) return fmt(n)+' '+plur; return fmt(n)+' '+sing; }
     setHead(L.ar,'قاموس فيه '+fmt(rawLen||n.dict)+' كلمة بمعانيها العربية، و'+arCount(w,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+'، و'+arCount(s,'جملة واحدة','جملتان','جمل','جملة')+'، و'+arCount(d,'محادثة واحدة','محادثتان','محادثات','محادثة')+'.'); }
   function loadCur(cb){ if(data){cb();realCounts();return;} fetch('assets/lang/'+L.c+'.json').then(function(r){return r.json();}).then(function(d){data=d;cb();realCounts();}).catch(function(){panel.innerHTML='<div class="tip">تعذّر تحميل المحتوى. حاول مرة أخرى عند عودة الاتصال.</div>';}); }
 
