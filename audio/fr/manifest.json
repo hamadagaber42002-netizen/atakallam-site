@@ -1,3 +1,1207 @@
 {
-"Bonjour ! Je m’appelle Ahmed.": "conversations/001.opus"
+"Bonjour ! Je m’appelle Ahmed.": "conversations/001.opus",
+"Bonjour Ahmed, moi c’est Anna. Enchantée.": {
+"p": "conversations/pack-01.txt",
+"n": "002"
+},
+"Enchanté. Tu es française ?": {
+"p": "conversations/pack-01.txt",
+"n": "003"
+},
+"Oui, je suis de Lyon. Et toi ?": {
+"p": "conversations/pack-01.txt",
+"n": "004"
+},
+"Je suis égyptien, je suis du Caire.": {
+"p": "conversations/pack-01.txt",
+"n": "005"
+},
+"Tu parles bien français !": {
+"p": "conversations/pack-01.txt",
+"n": "006"
+},
+"Merci, j’apprends depuis un an.": {
+"p": "conversations/pack-01.txt",
+"n": "007"
+},
+"Bonsoir, une table pour deux, s’il vous plaît.": {
+"p": "conversations/pack-01.txt",
+"n": "008"
+},
+"Bien sûr. Par ici. Voici la carte.": {
+"p": "conversations/pack-01.txt",
+"n": "009"
+},
+"Qu’est-ce que vous recommandez ?": {
+"p": "conversations/pack-01.txt",
+"n": "010"
+},
+"Le poulet rôti est très bon.": {
+"p": "conversations/pack-01.txt",
+"n": "011"
+},
+"Parfait, je prends ça. Et une carafe d’eau.": {
+"p": "conversations/pack-01.txt",
+"n": "012"
+},
+"Très bien, j’arrive tout de suite.": {
+"p": "conversations/pack-01.txt",
+"n": "013"
+},
+"Bonjour, voici mon billet et mon passeport.": {
+"p": "conversations/pack-01.txt",
+"n": "014"
+},
+"Merci. Vous avez un bagage en soute ?": {
+"p": "conversations/pack-01.txt",
+"n": "015"
+},
+"Oui, un seul. Et un bagage à main.": {
+"p": "conversations/pack-01.txt",
+"n": "016"
+},
+"Votre vol part de la porte douze.": {
+"p": "conversations/pack-01.txt",
+"n": "017"
+},
+"Il décolle à quelle heure ?": {
+"p": "conversations/pack-01.txt",
+"n": "018"
+},
+"À quatorze heures trente.": {
+"p": "conversations/pack-01.txt",
+"n": "019"
+},
+"Merci beaucoup, bonne journée.": {
+"p": "conversations/pack-01.txt",
+"n": "020"
+},
+"Bonjour, j’ai une réservation au nom d’Ahmed.": {
+"p": "conversations/pack-02.txt",
+"n": "021"
+},
+"Un instant… Oui, deux nuits, chambre deux cent quatre.": {
+"p": "conversations/pack-02.txt",
+"n": "022"
+},
+"Le petit déjeuner est inclus ?": {
+"p": "conversations/pack-02.txt",
+"n": "023"
+},
+"Oui, de sept heures à dix heures.": {
+"p": "conversations/pack-02.txt",
+"n": "024"
+},
+"Est-ce qu’il y a le wifi dans la chambre ?": {
+"p": "conversations/pack-02.txt",
+"n": "025"
+},
+"Oui, le mot de passe est sur la clé.": {
+"p": "conversations/pack-02.txt",
+"n": "026"
+},
+"Un billet pour Paris, s’il vous plaît.": {
+"p": "conversations/pack-02.txt",
+"n": "027"
+},
+"Aller simple ou aller-retour ?": {
+"p": "conversations/pack-02.txt",
+"n": "028"
+},
+"Aller-retour, je reviens dimanche.": {
+"p": "conversations/pack-02.txt",
+"n": "029"
+},
+"Le train part à neuf heures quarante.": {
+"p": "conversations/pack-02.txt",
+"n": "030"
+},
+"Il faut changer de train ?": {
+"p": "conversations/pack-02.txt",
+"n": "031"
+},
+"Non, il est direct.": {
+"p": "conversations/pack-02.txt",
+"n": "032"
+},
+"Bonjour, je viens pour la réunion de dix heures.": {
+"p": "conversations/pack-02.txt",
+"n": "033"
+},
+"Bienvenue. La salle est au deuxième étage.": {
+"p": "conversations/pack-02.txt",
+"n": "034"
+},
+"Est-ce que le rapport est déjà distribué ?": {
+"p": "conversations/pack-02.txt",
+"n": "035"
+},
+"Oui, tout le monde l’a reçu hier.": {
+"p": "conversations/pack-02.txt",
+"n": "036"
+},
+"Parfait. J’ai quelques questions sur le budget.": {
+"p": "conversations/pack-02.txt",
+"n": "037"
+},
+"On les verra à la fin de la réunion.": {
+"p": "conversations/pack-02.txt",
+"n": "038"
+},
+"Bonjour, j’ai mal à la tête depuis hier.": {
+"p": "conversations/pack-02.txt",
+"n": "039"
+},
+"Vous avez de la fièvre ?": {
+"p": "conversations/pack-02.txt",
+"n": "040"
+},
+"Non, juste un peu de fatigue.": {
+"p": "conversations/pack-03.txt",
+"n": "041"
+},
+"Prenez ce comprimé deux fois par jour.": {
+"p": "conversations/pack-03.txt",
+"n": "042"
+},
+"Avant ou après les repas ?": {
+"p": "conversations/pack-03.txt",
+"n": "043"
+},
+"Après, et buvez beaucoup d’eau.": {
+"p": "conversations/pack-03.txt",
+"n": "044"
+},
+"Combien coûte cette chemise ?": {
+"p": "conversations/pack-03.txt",
+"n": "045"
+},
+"Elle est à vingt-cinq euros.": {
+"p": "conversations/pack-03.txt",
+"n": "046"
+},
+"Vous avez une taille plus grande ?": {
+"p": "conversations/pack-03.txt",
+"n": "047"
+},
+"Oui, voilà du quarante-deux.": {
+"p": "conversations/pack-03.txt",
+"n": "048"
+},
+"Je la prends. Je peux payer par carte ?": {
+"p": "conversations/pack-03.txt",
+"n": "049"
+},
+"Bien sûr, la caisse est là-bas.": {
+"p": "conversations/pack-03.txt",
+"n": "050"
+},
+"Excusez-moi, où est la gare ?": {
+"p": "conversations/pack-03.txt",
+"n": "051"
+},
+"Tout droit, puis à gauche.": {
+"p": "conversations/pack-03.txt",
+"n": "052"
+},
+"C’est loin d’ici ?": {
+"p": "conversations/pack-03.txt",
+"n": "053"
+},
+"Non, cinq minutes à pied.": {
+"p": "conversations/pack-03.txt",
+"n": "054"
+},
+"Il y a un bus qui y va ?": {
+"p": "conversations/pack-03.txt",
+"n": "055"
+},
+"Oui, la ligne douze.": {
+"p": "conversations/pack-03.txt",
+"n": "056"
+},
+"Allô ? Salut Karim, ça va ?": {
+"p": "conversations/pack-03.txt",
+"n": "057"
+},
+"Ça va bien, et toi ?": {
+"p": "conversations/pack-03.txt",
+"n": "058"
+},
+"Pas mal. Tu es libre samedi ?": {
+"p": "conversations/pack-03.txt",
+"n": "059"
+},
+"Oui, pourquoi ?": {
+"p": "conversations/pack-03.txt",
+"n": "060"
+},
+"On va au cinéma ?": {
+"p": "conversations/pack-04.txt",
+"n": "061"
+},
+"Bonne idée, à dix-huit heures.": {
+"p": "conversations/pack-04.txt",
+"n": "062"
+},
+"Excusez-moi, où sont les fruits ?": {
+"p": "conversations/pack-04.txt",
+"n": "063"
+},
+"Au fond, à droite.": {
+"p": "conversations/pack-04.txt",
+"n": "064"
+},
+"Vous avez des pommes ?": {
+"p": "conversations/pack-04.txt",
+"n": "065"
+},
+"Oui, elles sont en promotion.": {
+"p": "conversations/pack-04.txt",
+"n": "066"
+},
+"Je prends un kilo. Et du lait aussi.": {
+"p": "conversations/pack-04.txt",
+"n": "067"
+},
+"Autre chose ?": {
+"p": "conversations/pack-04.txt",
+"n": "068"
+},
+"Non, c’est tout. Je paie par carte.": {
+"p": "conversations/pack-04.txt",
+"n": "069"
+},
+"Un ticket pour le centre-ville, s’il vous plaît.": {
+"p": "conversations/pack-04.txt",
+"n": "070"
+},
+"Un ticket ou un carnet de dix ?": {
+"p": "conversations/pack-04.txt",
+"n": "071"
+},
+"Un carnet, c’est moins cher.": {
+"p": "conversations/pack-04.txt",
+"n": "072"
+},
+"Voilà. La ligne deux est en face.": {
+"p": "conversations/pack-04.txt",
+"n": "073"
+},
+"Combien d’arrêts jusqu’au centre ?": {
+"p": "conversations/pack-04.txt",
+"n": "074"
+},
+"Quatre arrêts, dix minutes.": {
+"p": "conversations/pack-04.txt",
+"n": "075"
+},
+"Pardon, quelle heure est-il ?": {
+"p": "conversations/pack-04.txt",
+"n": "076"
+},
+"Il est huit heures et quart.": {
+"p": "conversations/pack-04.txt",
+"n": "077"
+},
+"Déjà ? Je suis en retard !": {
+"p": "conversations/pack-04.txt",
+"n": "078"
+},
+"Le bus passe dans cinq minutes.": {
+"p": "conversations/pack-04.txt",
+"n": "079"
+},
+"Merci, j’ai un rendez-vous à neuf heures.": {
+"p": "conversations/pack-04.txt",
+"n": "080"
+},
+"Bonne chance !": {
+"p": "conversations/pack-05.txt",
+"n": "081"
+},
+"C’est ta famille sur la photo ?": {
+"p": "conversations/pack-05.txt",
+"n": "082"
+},
+"Oui, mes parents et ma sœur.": {
+"p": "conversations/pack-05.txt",
+"n": "083"
+},
+"Elle a quel âge, ta sœur ?": {
+"p": "conversations/pack-05.txt",
+"n": "084"
+},
+"Elle a dix ans. Elle est à l’école.": {
+"p": "conversations/pack-05.txt",
+"n": "085"
+},
+"Et tes parents habitent où ?": {
+"p": "conversations/pack-05.txt",
+"n": "086"
+},
+"À Marseille, près de la mer.": {
+"p": "conversations/pack-05.txt",
+"n": "087"
+},
+"Il fait beau aujourd’hui !": {
+"p": "conversations/pack-05.txt",
+"n": "088"
+},
+"Oui, mais il y a du vent.": {
+"p": "conversations/pack-05.txt",
+"n": "089"
+},
+"Tu crois qu’il va pleuvoir ?": {
+"p": "conversations/pack-05.txt",
+"n": "090"
+},
+"Peut-être ce soir. Prends un parapluie.": {
+"p": "conversations/pack-05.txt",
+"n": "091"
+},
+"Tu as raison, le ciel est gris.": {
+"p": "conversations/pack-05.txt",
+"n": "092"
+},
+"Bonjour, un café, s’il vous plaît.": {
+"p": "conversations/pack-05.txt",
+"n": "093"
+},
+"Noir ou au lait ?": {
+"p": "conversations/pack-05.txt",
+"n": "094"
+},
+"Au lait, sans sucre.": {
+"p": "conversations/pack-05.txt",
+"n": "095"
+},
+"Sur place ou à emporter ?": {
+"p": "conversations/pack-05.txt",
+"n": "096"
+},
+"À emporter. Combien ça fait ?": {
+"p": "conversations/pack-05.txt",
+"n": "097"
+},
+"Deux euros cinquante.": {
+"p": "conversations/pack-05.txt",
+"n": "098"
+},
+"Où est le magasin de chaussures ?": {
+"p": "conversations/pack-05.txt",
+"n": "099"
+},
+"Au premier étage, à côté de la pharmacie.": {
+"p": "conversations/pack-05.txt",
+"n": "100"
+},
+"Et la nourriture, c’est où ?": {
+"p": "conversations/pack-06.txt",
+"n": "101"
+},
+"Au sous-sol, il y a un grand supermarché.": {
+"p": "conversations/pack-06.txt",
+"n": "102"
+},
+"Merci, c’est fermé à quelle heure ?": {
+"p": "conversations/pack-06.txt",
+"n": "103"
+},
+"On s’assoit sur ce banc ?": {
+"p": "conversations/pack-06.txt",
+"n": "104"
+},
+"Oui, il y a de l’ombre.": {
+"p": "conversations/pack-06.txt",
+"n": "105"
+},
+"Les enfants jouent au ballon.": {
+"p": "conversations/pack-06.txt",
+"n": "106"
+},
+"Il fait bon ici, on reste un peu.": {
+"p": "conversations/pack-06.txt",
+"n": "107"
+},
+"D’accord, jusqu’au coucher du soleil.": {
+"p": "conversations/pack-06.txt",
+"n": "108"
+},
+"Je dois partir, mon train est à six heures.": {
+"p": "conversations/pack-06.txt",
+"n": "109"
+},
+"Déjà ? Merci d’être venu.": {
+"p": "conversations/pack-06.txt",
+"n": "110"
+},
+"À bientôt, on reste en contact.": {
+"p": "conversations/pack-06.txt",
+"n": "111"
+},
+"Bon voyage et fais attention à toi.": {
+"p": "conversations/pack-06.txt",
+"n": "112"
+},
+"Bonjour, je suis votre nouveau voisin.": {
+"p": "conversations/pack-06.txt",
+"n": "113"
+},
+"Bienvenue dans l’immeuble !": {
+"p": "conversations/pack-06.txt",
+"n": "114"
+},
+"Je m’appelle Ahmed, appartement douze.": {
+"p": "conversations/pack-06.txt",
+"n": "115"
+},
+"Moi, c’est Claire, au troisième.": {
+"p": "conversations/pack-06.txt",
+"n": "116"
+},
+"Si vous avez besoin de quelque chose, sonnez.": {
+"p": "conversations/pack-06.txt",
+"n": "117"
+},
+"Bonjour, je voudrais ouvrir un compte.": {
+"p": "conversations/pack-06.txt",
+"n": "118"
+},
+"Vous avez une pièce d’identité ?": {
+"p": "conversations/pack-06.txt",
+"n": "119"
+},
+"Oui, mon passeport et un justificatif de domicile.": {
+"p": "conversations/pack-06.txt",
+"n": "120"
+},
+"Très bien. Remplissez ce formulaire.": {
+"p": "conversations/pack-07.txt",
+"n": "121"
+},
+"Il y a des frais de tenue de compte ?": {
+"p": "conversations/pack-07.txt",
+"n": "122"
+},
+"Non, le compte de base est gratuit.": {
+"p": "conversations/pack-07.txt",
+"n": "123"
+},
+"Je voudrais envoyer ce colis en Égypte.": {
+"p": "conversations/pack-07.txt",
+"n": "124"
+},
+"Par avion ou par bateau ?": {
+"p": "conversations/pack-07.txt",
+"n": "125"
+},
+"Par avion, c’est urgent.": {
+"p": "conversations/pack-07.txt",
+"n": "126"
+},
+"Ça fera vingt-huit euros.": {
+"p": "conversations/pack-07.txt",
+"n": "127"
+},
+"D’accord. Je peux avoir un reçu ?": {
+"p": "conversations/pack-07.txt",
+"n": "128"
+},
+"Bonjour, je voudrais réserver une table pour quatre.": {
+"p": "conversations/pack-07.txt",
+"n": "129"
+},
+"Pour quel jour ?": {
+"p": "conversations/pack-07.txt",
+"n": "130"
+},
+"Vendredi soir, vers vingt heures.": {
+"p": "conversations/pack-07.txt",
+"n": "131"
+},
+"À vingt heures trente, c’est possible.": {
+"p": "conversations/pack-07.txt",
+"n": "132"
+},
+"Parfait. Au nom d’Ahmed.": {
+"p": "conversations/pack-07.txt",
+"n": "133"
+},
+"C’est noté, à vendredi.": {
+"p": "conversations/pack-07.txt",
+"n": "134"
+},
+"Bonjour docteur, j’ai mal au ventre depuis trois jours.": {
+"p": "conversations/pack-07.txt",
+"n": "135"
+},
+"Vous avez de la fièvre ou des nausées ?": {
+"p": "conversations/pack-07.txt",
+"n": "136"
+},
+"Un peu de fièvre le soir.": {
+"p": "conversations/pack-07.txt",
+"n": "137"
+},
+"Je vous prescris une prise de sang.": {
+"p": "conversations/pack-07.txt",
+"n": "138"
+},
+"Je dois revenir quand ?": {
+"p": "conversations/pack-07.txt",
+"n": "139"
+},
+"Ce téléphone est en promotion ?": {
+"p": "conversations/pack-07.txt",
+"n": "140"
+},
+"Oui, moins vingt pour cent cette semaine.": {
+"p": "conversations/pack-08.txt",
+"n": "141"
+},
+"Il a combien de mémoire ?": {
+"p": "conversations/pack-08.txt",
+"n": "142"
+},
+"Cent vingt-huit gigaoctets.": {
+"p": "conversations/pack-08.txt",
+"n": "143"
+},
+"La garantie est de combien de temps ?": {
+"p": "conversations/pack-08.txt",
+"n": "144"
+},
+"Deux ans, et vous pouvez l’échanger sous quinze jours.": {
+"p": "conversations/pack-08.txt",
+"n": "145"
+},
+"Je voudrais louer une voiture pour trois jours.": {
+"p": "conversations/pack-08.txt",
+"n": "146"
+},
+"Permis de conduire et carte bancaire, s’il vous plaît.": {
+"p": "conversations/pack-08.txt",
+"n": "147"
+},
+"Voilà. L’assurance est comprise ?": {
+"p": "conversations/pack-08.txt",
+"n": "148"
+},
+"Oui, tous risques. Le plein est à faire avant de rendre.": {
+"p": "conversations/pack-08.txt",
+"n": "149"
+},
+"Le retour se fait où ?": {
+"p": "conversations/pack-08.txt",
+"n": "150"
+},
+"Ici même, avant dix-huit heures.": {
+"p": "conversations/pack-08.txt",
+"n": "151"
+},
+"Deux billets, s’il vous plaît. Il y a une visite guidée ?": {
+"p": "conversations/pack-08.txt",
+"n": "152"
+},
+"Oui, à quinze heures, en français et en anglais.": {
+"p": "conversations/pack-08.txt",
+"n": "153"
+},
+"On peut prendre des photos ?": {
+"p": "conversations/pack-08.txt",
+"n": "154"
+},
+"Sans flash, s’il vous plaît.": {
+"p": "conversations/pack-08.txt",
+"n": "155"
+},
+"Et les toilettes, c’est où ?": {
+"p": "conversations/pack-08.txt",
+"n": "156"
+},
+"Bonjour, je voudrais un abonnement d’un mois.": {
+"p": "conversations/pack-08.txt",
+"n": "157"
+},
+"Vous venez quel jour ?": {
+"p": "conversations/pack-08.txt",
+"n": "158"
+},
+"Surtout le soir, après le travail.": {
+"p": "conversations/pack-08.txt",
+"n": "159"
+},
+"Il y a des cours collectifs à dix-neuf heures.": {
+"p": "conversations/pack-08.txt",
+"n": "160"
+},
+"C’est compris dans l’abonnement ?": {
+"p": "conversations/pack-09.txt",
+"n": "161"
+},
+"Oui, sauf la piscine.": {
+"p": "conversations/pack-09.txt",
+"n": "162"
+},
+"Tu es libre vendredi soir ? On t’invite à dîner.": {
+"p": "conversations/pack-09.txt",
+"n": "163"
+},
+"Avec plaisir ! Je peux apporter quelque chose ?": {
+"p": "conversations/pack-09.txt",
+"n": "164"
+},
+"Juste un dessert, si tu veux.": {
+"p": "conversations/pack-09.txt",
+"n": "165"
+},
+"Je fais un gâteau au chocolat.": {
+"p": "conversations/pack-09.txt",
+"n": "166"
+},
+"Parfait. On commence à vingt heures.": {
+"p": "conversations/pack-09.txt",
+"n": "167"
+},
+"J’arrive un peu avant.": {
+"p": "conversations/pack-09.txt",
+"n": "168"
+},
+"Bonjour, asseyez-vous. Parlez-moi de vous.": {
+"p": "conversations/pack-09.txt",
+"n": "169"
+},
+"J’ai cinq ans d’expérience dans la vente.": {
+"p": "conversations/pack-09.txt",
+"n": "170"
+},
+"Pourquoi voulez-vous changer de poste ?": {
+"p": "conversations/pack-09.txt",
+"n": "171"
+},
+"Je cherche plus de responsabilités.": {
+"p": "conversations/pack-09.txt",
+"n": "172"
+},
+"Vous êtes disponible quand ?": {
+"p": "conversations/pack-09.txt",
+"n": "173"
+},
+"À partir du mois prochain.": {
+"p": "conversations/pack-09.txt",
+"n": "174"
+},
+"Excusez-moi, mon plat est froid.": {
+"p": "conversations/pack-09.txt",
+"n": "175"
+},
+"Je suis désolé. Je vous le change tout de suite.": {
+"p": "conversations/pack-09.txt",
+"n": "176"
+},
+"Merci. Et l’addition, s’il vous plaît.": {
+"p": "conversations/pack-09.txt",
+"n": "177"
+},
+"Nous ne comptons pas le plat.": {
+"p": "conversations/pack-09.txt",
+"n": "178"
+},
+"C’est très correct, merci.": {
+"p": "conversations/pack-09.txt",
+"n": "179"
+},
+"Bonjour, je voudrais m’inscrire au cours de français.": {
+"p": "conversations/pack-09.txt",
+"n": "180"
+},
+"Vous avez votre carte d’étudiant ?": {
+"p": "conversations/pack-10.txt",
+"n": "181"
+},
+"Oui, voilà. Les cours commencent quand ?": {
+"p": "conversations/pack-10.txt",
+"n": "182"
+},
+"Le six octobre, deux fois par semaine.": {
+"p": "conversations/pack-10.txt",
+"n": "183"
+},
+"Il y a un examen à la fin ?": {
+"p": "conversations/pack-10.txt",
+"n": "184"
+},
+"Oui, un écrit et un oral.": {
+"p": "conversations/pack-10.txt",
+"n": "185"
+},
+"Bonjour, je voudrais couper un peu.": {
+"p": "conversations/pack-10.txt",
+"n": "186"
+},
+"Juste les pointes ou plus court ?": {
+"p": "conversations/pack-10.txt",
+"n": "187"
+},
+"Un peu plus court sur les côtés.": {
+"p": "conversations/pack-10.txt",
+"n": "188"
+},
+"Et la barbe ?": {
+"p": "conversations/pack-10.txt",
+"n": "189"
+},
+"Je la garde, juste un peu de forme.": {
+"p": "conversations/pack-10.txt",
+"n": "190"
+},
+"C’est combien ce tapis ?": {
+"p": "conversations/pack-10.txt",
+"n": "191"
+},
+"Cent vingt euros, c’est fait main.": {
+"p": "conversations/pack-10.txt",
+"n": "192"
+},
+"C’est trop cher pour moi. Quatre-vingt-dix ?": {
+"p": "conversations/pack-10.txt",
+"n": "193"
+},
+"Cent, et je vous offre les deux coussins.": {
+"p": "conversations/pack-10.txt",
+"n": "194"
+},
+"D’accord, ça marche.": {
+"p": "conversations/pack-10.txt",
+"n": "195"
+},
+"Bonjour, je voudrais retourner ce pull.": {
+"p": "conversations/pack-10.txt",
+"n": "196"
+},
+"Il y a un problème ?": {
+"p": "conversations/pack-10.txt",
+"n": "197"
+},
+"La taille ne me va pas. Voici le ticket.": {
+"p": "conversations/pack-10.txt",
+"n": "198"
+},
+"Vous voulez un remboursement ou un échange ?": {
+"p": "conversations/pack-10.txt",
+"n": "199"
+},
+"Un échange, si vous avez la taille au-dessus.": {
+"p": "conversations/pack-10.txt",
+"n": "200"
+},
+"Oui, en noir seulement.": {
+"p": "conversations/pack-11.txt",
+"n": "201"
+},
+"Bonjour, la climatisation ne marche pas.": {
+"p": "conversations/pack-11.txt",
+"n": "202"
+},
+"Je suis désolé. Je vous envoie quelqu’un dans dix minutes.": {
+"p": "conversations/pack-11.txt",
+"n": "203"
+},
+"Ça fait deux jours que ça ne marche pas.": {
+"p": "conversations/pack-11.txt",
+"n": "204"
+},
+"Vous voulez changer de chambre ?": {
+"p": "conversations/pack-11.txt",
+"n": "205"
+},
+"Oui, et j’aimerais un geste commercial.": {
+"p": "conversations/pack-11.txt",
+"n": "206"
+},
+"Bonjour, mon internet est en panne depuis hier.": {
+"p": "conversations/pack-11.txt",
+"n": "207"
+},
+"Pouvez-vous me donner votre numéro de client ?": {
+"p": "conversations/pack-11.txt",
+"n": "208"
+},
+"Oui, c’est le quatre-vingt-deux mille.": {
+"p": "conversations/pack-11.txt",
+"n": "209"
+},
+"La ligne sera réparée demain matin.": {
+"p": "conversations/pack-11.txt",
+"n": "210"
+},
+"Merci, et notez mon opposition à la facture.": {
+"p": "conversations/pack-11.txt",
+"n": "211"
+},
+"Bonjour, je viens pour un visa de tourisme.": {
+"p": "conversations/pack-11.txt",
+"n": "212"
+},
+"Votre dossier est complet ?": {
+"p": "conversations/pack-11.txt",
+"n": "213"
+},
+"Oui, avec les réservations d’hôtel et l’assurance.": {
+"p": "conversations/pack-11.txt",
+"n": "214"
+},
+"Le délai est de trois semaines.": {
+"p": "conversations/pack-11.txt",
+"n": "215"
+},
+"Il y a une procédure rapide ?": {
+"p": "conversations/pack-11.txt",
+"n": "216"
+},
+"Excusez-moi, la musique est très forte le soir.": {
+"p": "conversations/pack-11.txt",
+"n": "217"
+},
+"Ah bon ? Je ne le savais pas.": {
+"p": "conversations/pack-11.txt",
+"n": "218"
+},
+"Mes enfants dorment à neuf heures.": {
+"p": "conversations/pack-11.txt",
+"n": "219"
+},
+"Je vais baisser le son dès ce soir.": {
+"p": "conversations/pack-11.txt",
+"n": "220"
+},
+"Merci beaucoup, ce sera plus calme pour tout le monde.": {
+"p": "conversations/pack-12.txt",
+"n": "221"
+},
+"Et si c’est encore trop, sonnez chez moi.": {
+"p": "conversations/pack-12.txt",
+"n": "222"
+},
+"On part où ce week-end ?": {
+"p": "conversations/pack-12.txt",
+"n": "223"
+},
+"Et si on allait à la mer, à Nice ?": {
+"p": "conversations/pack-12.txt",
+"n": "224"
+},
+"Le train est cher à cette période.": {
+"p": "conversations/pack-12.txt",
+"n": "225"
+},
+"On peut réserver aujourd’hui, les prix montent après.": {
+"p": "conversations/pack-12.txt",
+"n": "226"
+},
+"D’accord. Je m’occupe de l’hôtel, tu prends les billets.": {
+"p": "conversations/pack-12.txt",
+"n": "227"
+},
+"Marché conclu, je réserve maintenant.": {
+"p": "conversations/pack-12.txt",
+"n": "228"
+},
+"Où en est le projet de migration ?": {
+"p": "conversations/pack-12.txt",
+"n": "229"
+},
+"Nous avons pris deux semaines de retard sur le calendrier.": {
+"p": "conversations/pack-12.txt",
+"n": "230"
+},
+"Quelles sont les causes exactes ?": {
+"p": "conversations/pack-12.txt",
+"n": "231"
+},
+"Le fournisseur n’a pas livré l’interface attendue.": {
+"p": "conversations/pack-12.txt",
+"n": "232"
+},
+"Proposons un report de la mise en production au quinze.": {
+"p": "conversations/pack-12.txt",
+"n": "233"
+},
+"Le tri sélectif ne fonctionne pas dans notre quartier.": {
+"p": "conversations/pack-12.txt",
+"n": "234"
+},
+"Pourtant, les bacs jaunes ont été distribués à tout le monde.": {
+"p": "conversations/pack-12.txt",
+"n": "235"
+},
+"Le problème, c’est la collecte, pas les habitants.": {
+"p": "conversations/pack-12.txt",
+"n": "236"
+},
+"Il faudrait publier un calendrier clair et le respecter.": {
+"p": "conversations/pack-12.txt",
+"n": "237"
+},
+"Et sanctionner les dépôts sauvages.": {
+"p": "conversations/pack-12.txt",
+"n": "238"
+},
+"Merci de votre présentation. Sur quelles données repose l’estimation ?": {
+"p": "conversations/pack-12.txt",
+"n": "239"
+},
+"Sur les ventes des trois dernières années.": {
+"p": "conversations/pack-12.txt",
+"n": "240"
+},
+"Avez-vous tenu compte de l’inflation ?": {
+"p": "conversations/pack-13.txt",
+"n": "241"
+},
+"Oui, mais avec une hypothèse prudente de deux pour cent.": {
+"p": "conversations/pack-13.txt",
+"n": "242"
+},
+"Je vous suggère de présenter aussi un scénario pessimiste.": {
+"p": "conversations/pack-13.txt",
+"n": "243"
+},
+"Docteur, je suis fatigué toute la journée.": {
+"p": "conversations/pack-13.txt",
+"n": "244"
+},
+"Comment sont vos repas ?": {
+"p": "conversations/pack-13.txt",
+"n": "245"
+},
+"Je saute le petit déjeuner et je mange tard le soir.": {
+"p": "conversations/pack-13.txt",
+"n": "246"
+},
+"Il faudrait un vrai petit déjeuner et un dîner plus léger.": {
+"p": "conversations/pack-13.txt",
+"n": "247"
+},
+"Est-ce que je dois prendre des compléments ?": {
+"p": "conversations/pack-13.txt",
+"n": "248"
+},
+"Qu’est-ce qui vous distingue des autres candidats ?": {
+"p": "conversations/pack-13.txt",
+"n": "249"
+},
+"J’ai déjà conduit deux transformations à effectif constant.": {
+"p": "conversations/pack-13.txt",
+"n": "250"
+},
+"Comment gérez-vous un désaccord avec votre direction ?": {
+"p": "conversations/pack-13.txt",
+"n": "251"
+},
+"En apportant des faits, et en proposant une alternative chiffrée.": {
+"p": "conversations/pack-13.txt",
+"n": "252"
+},
+"Et si la décision vous est finalement défavorable ?": {
+"p": "conversations/pack-13.txt",
+"n": "253"
+},
+"Bonjour, ma commande devait arriver lundi.": {
+"p": "conversations/pack-13.txt",
+"n": "254"
+},
+"Je vérifie… Le colis est toujours en entrepôt.": {
+"p": "conversations/pack-13.txt",
+"n": "255"
+},
+"On m’avait promis une livraison en deux jours.": {
+"p": "conversations/pack-13.txt",
+"n": "256"
+},
+"Je vous propose un remboursement des frais de port.": {
+"p": "conversations/pack-13.txt",
+"n": "257"
+},
+"D’accord, mais je veux une date ferme pour la livraison.": {
+"p": "conversations/pack-13.txt",
+"n": "258"
+},
+"Bonjour, l’annonce pour le deux-pièces est toujours valable ?": {
+"p": "conversations/pack-13.txt",
+"n": "259"
+},
+"Oui, elle est libre à partir du premier novembre.": {
+"p": "conversations/pack-13.txt",
+"n": "260"
+},
+"Le loyer comprend les charges ?": {
+"p": "conversations/pack-14.txt",
+"n": "261"
+},
+"Les charges sont de soixante euros par mois.": {
+"p": "conversations/pack-14.txt",
+"n": "262"
+},
+"Il faut un garant ?": {
+"p": "conversations/pack-14.txt",
+"n": "263"
+},
+"Oui, avec les trois derniers bulletins de salaire.": {
+"p": "conversations/pack-14.txt",
+"n": "264"
+},
+"Ma carte a été refusée au supermarché.": {
+"p": "conversations/pack-14.txt",
+"n": "265"
+},
+"Avez-vous prévenu de votre déplacement à l’étranger ?": {
+"p": "conversations/pack-14.txt",
+"n": "266"
+},
+"Non, je ne savais pas qu’il fallait le faire.": {
+"p": "conversations/pack-14.txt",
+"n": "267"
+},
+"La sécurité a bloqué le paiement par précaution.": {
+"p": "conversations/pack-14.txt",
+"n": "268"
+},
+"Elle est débloquée maintenant ?": {
+"p": "conversations/pack-14.txt",
+"n": "269"
+},
+"Oui, réessayez dans une heure.": {
+"p": "conversations/pack-14.txt",
+"n": "270"
+},
+"Bonjour, je voudrais commander un menu.": {
+"p": "conversations/pack-14.txt",
+"n": "271"
+},
+"Sur place ou en livraison ?": {
+"p": "conversations/pack-14.txt",
+"n": "272"
+},
+"En livraison, rue Victor Hugo.": {
+"p": "conversations/pack-14.txt",
+"n": "273"
+},
+"Avec une boisson ?": {
+"p": "conversations/pack-14.txt",
+"n": "274"
+},
+"Oui, une eau gazeuse. Combien de temps ?": {
+"p": "conversations/pack-14.txt",
+"n": "275"
+},
+"Trente minutes environ.": {
+"p": "conversations/pack-14.txt",
+"n": "276"
+},
+"Tu as fini le cours en ligne ?": {
+"p": "conversations/pack-14.txt",
+"n": "277"
+},
+"Presque, il me reste deux modules sur cinq.": {
+"p": "conversations/pack-14.txt",
+"n": "278"
+},
+"Les exercices sont corrigés automatiquement ?": {
+"p": "conversations/pack-14.txt",
+"n": "279"
+},
+"Oui, mais la correction manque d’explications.": {
+"p": "conversations/pack-14.txt",
+"n": "280"
+},
+"Dans ce cas, un forum entre apprenants serait utile.": {
+"p": "conversations/pack-15.txt",
+"n": "281"
+},
+"Je voudrais poser une semaine de congé en mars.": {
+"p": "conversations/pack-15.txt",
+"n": "282"
+},
+"C’est possible, mais évitez la dernière semaine.": {
+"p": "conversations/pack-15.txt",
+"n": "283"
+},
+"Pourquoi ? Il y a une échéance ?": {
+"p": "conversations/pack-15.txt",
+"n": "284"
+},
+"Oui, la clôture des comptes tombe à ce moment-là.": {
+"p": "conversations/pack-15.txt",
+"n": "285"
+},
+"Alors je prends la deuxième semaine.": {
+"p": "conversations/pack-15.txt",
+"n": "286"
+},
+"Monsieur, je souhaite discuter du loyer.": {
+"p": "conversations/pack-15.txt",
+"n": "287"
+},
+"Le bail prévoit une révision annuelle, c’est la loi.": {
+"p": "conversations/pack-15.txt",
+"n": "288"
+},
+"Oui, mais l’indice a baissé cette année.": {
+"p": "conversations/pack-15.txt",
+"n": "289"
+},
+"Exact. Je propose de maintenir le loyer et de refaire l’isolation.": {
+"p": "conversations/pack-15.txt",
+"n": "290"
+},
+"C’est acceptable, mettez-le par écrit.": {
+"p": "conversations/pack-15.txt",
+"n": "291"
+},
+"Votre méthodologie repose sur un échantillon réduit, non ?": {
+"p": "conversations/pack-15.txt",
+"n": "292"
+},
+"Cent quarante participants, ce qui reste significatif.": {
+"p": "conversations/pack-15.txt",
+"n": "293"
+},
+"Comment contrôlez-vous le biais de sélection ?": {
+"p": "conversations/pack-15.txt",
+"n": "294"
+},
+"Par un tirage aléatoire et un groupe témoin.": {
+"p": "conversations/pack-15.txt",
+"n": "295"
+},
+"Je reste réservé sur la généralisation des résultats.": {
+"p": "conversations/pack-15.txt",
+"n": "296"
+},
+"L’éolien ne peut pas remplacer le nucléaire, c’est une évidence.": {
+"p": "conversations/pack-15.txt",
+"n": "297"
+},
+"Évidence ? Les chiffres de production disent le contraire.": {
+"p": "conversations/pack-15.txt",
+"n": "298"
+},
+"L’intermittence reste le point faible, vous le reconnaissez.": {
+"p": "conversations/pack-15.txt",
+"n": "299"
+},
+"D’où l’intérêt du stockage et du pilotage de la demande.": {
+"p": "conversations/pack-15.txt",
+"n": "300"
+},
+"Le stockage coûte cher et l’opinion y est hostile.": {
+"p": "conversations/pack-16.txt",
+"n": "301"
+},
+"Hostile faute d’information, pas faute d’arguments.": {
+"p": "conversations/pack-16.txt",
+"n": "302"
+}
 }
