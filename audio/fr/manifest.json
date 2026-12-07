@@ -1693,8 +1693,8 @@
 "n": "004"
 },
 "Comment tu t’appelles ?": {
-"p": "words/pack-01.txt",
-"n": "005"
+"p": "grammar/pack-05.txt",
+"n": "056"
 },
 "Je suis égyptien.": {
 "p": "words/pack-01.txt",
@@ -1753,8 +1753,8 @@
 "n": "020"
 },
 "Je voudrais un café.": {
-"p": "words/pack-03.txt",
-"n": "021"
+"p": "grammar/pack-10.txt",
+"n": "115"
 },
 "L’addition, s’il vous plaît.": {
 "p": "words/pack-03.txt",
@@ -1813,8 +1813,8 @@
 "n": "037"
 },
 "C’est trop cher.": {
-"p": "words/pack-05.txt",
-"n": "038"
+"p": "grammar/pack-09.txt",
+"n": "103"
 },
 "Avez-vous une autre taille ?": {
 "p": "words/pack-05.txt",
@@ -1881,8 +1881,8 @@
 "n": "054"
 },
 "Je me lève à sept heures.": {
-"p": "words/pack-07.txt",
-"n": "055"
+"p": "grammar/pack-13.txt",
+"n": "145"
 },
 "Je prends le petit-déjeuner.": {
 "p": "words/pack-07.txt",
@@ -2095,5 +2095,1113 @@
 "Pas de souci.": {
 "p": "words/pack-14.txt",
 "n": "108"
+},
+"le livre": {
+"p": "grammar/pack-01.txt",
+"n": "001"
+},
+"la maison": {
+"p": "grammar/pack-01.txt",
+"n": "002"
+},
+"l’école": {
+"p": "grammar/pack-01.txt",
+"n": "003"
+},
+"un livre": {
+"p": "grammar/pack-01.txt",
+"n": "004"
+},
+"une table": {
+"p": "grammar/pack-01.txt",
+"n": "005"
+},
+"des amis": {
+"p": "grammar/pack-01.txt",
+"n": "006"
+},
+"la nation": {
+"p": "grammar/pack-01.txt",
+"n": "007"
+},
+"la liberté": {
+"p": "grammar/pack-01.txt",
+"n": "008"
+},
+"le mouvement": {
+"p": "grammar/pack-01.txt",
+"n": "009"
+},
+"les livres": {
+"p": "grammar/pack-01.txt",
+"n": "010"
+},
+"les bateaux": {
+"p": "grammar/pack-01.txt",
+"n": "011"
+},
+"les chevaux": {
+"p": "grammar/pack-01.txt",
+"n": "012"
+},
+"je suis": {
+"p": "grammar/pack-02.txt",
+"n": "013"
+},
+"tu es": {
+"p": "grammar/pack-02.txt",
+"n": "014"
+},
+"ils sont": {
+"p": "grammar/pack-02.txt",
+"n": "015"
+},
+"j’ai": {
+"p": "grammar/pack-02.txt",
+"n": "016"
+},
+"tu as": {
+"p": "grammar/pack-02.txt",
+"n": "017"
+},
+"nous avons": {
+"p": "grammar/pack-02.txt",
+"n": "018"
+},
+"je parle": {
+"p": "grammar/pack-02.txt",
+"n": "019"
+},
+"nous parlons": {
+"p": "grammar/pack-02.txt",
+"n": "020"
+},
+"ils parlent": {
+"p": "grammar/pack-02.txt",
+"n": "021"
+},
+"Je ne parle pas.": {
+"p": "grammar/pack-02.txt",
+"n": "022"
+},
+"Il n’est pas là.": {
+"p": "grammar/pack-02.txt",
+"n": "023"
+},
+"Nous n’avons pas de voiture.": {
+"p": "grammar/pack-02.txt",
+"n": "024"
+},
+"Tu parles français ?": {
+"p": "grammar/pack-03.txt",
+"n": "025"
+},
+"Est-ce que tu viens ?": {
+"p": "grammar/pack-03.txt",
+"n": "026"
+},
+"Parlez-vous anglais ?": {
+"p": "grammar/pack-03.txt",
+"n": "027"
+},
+"une voiture rouge": {
+"p": "grammar/pack-03.txt",
+"n": "028"
+},
+"une grande maison": {
+"p": "grammar/pack-03.txt",
+"n": "029"
+},
+"des livres intéressants": {
+"p": "grammar/pack-03.txt",
+"n": "030"
+},
+"je / tu / il": {
+"p": "grammar/pack-03.txt",
+"n": "031"
+},
+"nous / vous / ils": {
+"p": "grammar/pack-03.txt",
+"n": "032"
+},
+"elle / elles": {
+"p": "grammar/pack-03.txt",
+"n": "033"
+},
+"Il y a un chat.": {
+"p": "grammar/pack-03.txt",
+"n": "034"
+},
+"Il n’y a pas de place.": {
+"p": "grammar/pack-03.txt",
+"n": "035"
+},
+"Il y a des fleurs.": {
+"p": "grammar/pack-03.txt",
+"n": "036"
+},
+"C’est mon frère.": {
+"p": "grammar/pack-04.txt",
+"n": "037"
+},
+"Il est médecin.": {
+"p": "grammar/pack-04.txt",
+"n": "038"
+},
+"C’est difficile.": {
+"p": "grammar/pack-04.txt",
+"n": "039"
+},
+"dans la boîte": {
+"p": "grammar/pack-04.txt",
+"n": "040"
+},
+"sur la table": {
+"p": "grammar/pack-04.txt",
+"n": "041"
+},
+"à côté de la porte": {
+"p": "grammar/pack-04.txt",
+"n": "042"
+},
+"au marché": {
+"p": "grammar/pack-04.txt",
+"n": "043"
+},
+"du pain": {
+"p": "grammar/pack-04.txt",
+"n": "044"
+},
+"aux enfants": {
+"p": "grammar/pack-04.txt",
+"n": "045"
+},
+"mon livre": {
+"p": "grammar/pack-04.txt",
+"n": "046"
+},
+"ma sœur": {
+"p": "grammar/pack-04.txt",
+"n": "047"
+},
+"ses amis": {
+"p": "grammar/pack-04.txt",
+"n": "048"
+},
+"ce livre": {
+"p": "grammar/pack-05.txt",
+"n": "049"
+},
+"cette maison": {
+"p": "grammar/pack-05.txt",
+"n": "050"
+},
+"ces gens": {
+"p": "grammar/pack-05.txt",
+"n": "051"
+},
+"Je vais partir.": {
+"p": "grammar/pack-05.txt",
+"n": "052"
+},
+"Nous allons manger.": {
+"p": "grammar/pack-05.txt",
+"n": "053"
+},
+"Il va pleuvoir.": {
+"p": "grammar/pack-05.txt",
+"n": "054"
+},
+"Je m’appelle Sara.": {
+"p": "grammar/pack-05.txt",
+"n": "055"
+},
+"Ils s’appellent Ali et Nour.": {
+"p": "grammar/pack-05.txt",
+"n": "057"
+},
+"J’ai parlé.": {
+"p": "grammar/pack-05.txt",
+"n": "058"
+},
+"Nous avons fini.": {
+"p": "grammar/pack-05.txt",
+"n": "059"
+},
+"Ils ont vendu la voiture.": {
+"p": "grammar/pack-05.txt",
+"n": "060"
+},
+"Je suis allé au marché.": {
+"p": "grammar/pack-06.txt",
+"n": "061"
+},
+"Elle est partie tôt.": {
+"p": "grammar/pack-06.txt",
+"n": "062"
+},
+"Ils sont venus hier.": {
+"p": "grammar/pack-06.txt",
+"n": "063"
+},
+"Quand j’étais petit…": {
+"p": "grammar/pack-06.txt",
+"n": "064"
+},
+"Nous habitions à Paris.": {
+"p": "grammar/pack-06.txt",
+"n": "065"
+},
+"Il pleuvait souvent.": {
+"p": "grammar/pack-06.txt",
+"n": "066"
+},
+"Je parlerai demain.": {
+"p": "grammar/pack-06.txt",
+"n": "067"
+},
+"Nous serons là.": {
+"p": "grammar/pack-06.txt",
+"n": "068"
+},
+"Tu auras le temps.": {
+"p": "grammar/pack-06.txt",
+"n": "069"
+},
+"Je le vois.": {
+"p": "grammar/pack-06.txt",
+"n": "070"
+},
+"Elle les achète.": {
+"p": "grammar/pack-06.txt",
+"n": "071"
+},
+"Tu la connais ?": {
+"p": "grammar/pack-06.txt",
+"n": "072"
+},
+"Je lui parle.": {
+"p": "grammar/pack-07.txt",
+"n": "073"
+},
+"Il leur écrit.": {
+"p": "grammar/pack-07.txt",
+"n": "074"
+},
+"Tu lui as téléphoné ?": {
+"p": "grammar/pack-07.txt",
+"n": "075"
+},
+"J’y vais.": {
+"p": "grammar/pack-07.txt",
+"n": "076"
+},
+"Il en veut.": {
+"p": "grammar/pack-07.txt",
+"n": "077"
+},
+"Nous y pensons.": {
+"p": "grammar/pack-07.txt",
+"n": "078"
+},
+"Il est plus grand que moi.": {
+"p": "grammar/pack-07.txt",
+"n": "079"
+},
+"Elle chante mieux que lui.": {
+"p": "grammar/pack-07.txt",
+"n": "080"
+},
+"C’est aussi cher qu’avant.": {
+"p": "grammar/pack-07.txt",
+"n": "081"
+},
+"C’est le plus beau jour.": {
+"p": "grammar/pack-07.txt",
+"n": "082"
+},
+"C’est la moins chère.": {
+"p": "grammar/pack-07.txt",
+"n": "083"
+},
+"les meilleurs restaurants": {
+"p": "grammar/pack-07.txt",
+"n": "084"
+},
+"L’homme qui parle est mon oncle.": {
+"p": "grammar/pack-08.txt",
+"n": "085"
+},
+"Le livre que je lis est bon.": {
+"p": "grammar/pack-08.txt",
+"n": "086"
+},
+"La ville qu’il aime.": {
+"p": "grammar/pack-08.txt",
+"n": "087"
+},
+"J’habite ici depuis deux ans.": {
+"p": "grammar/pack-08.txt",
+"n": "088"
+},
+"J’ai travaillé pendant trois heures.": {
+"p": "grammar/pack-08.txt",
+"n": "089"
+},
+"Il est parti il y a une heure.": {
+"p": "grammar/pack-08.txt",
+"n": "090"
+},
+"Parle plus lentement.": {
+"p": "grammar/pack-08.txt",
+"n": "091"
+},
+"Finissons le travail.": {
+"p": "grammar/pack-08.txt",
+"n": "092"
+},
+"Écoutez-moi.": {
+"p": "grammar/pack-08.txt",
+"n": "093"
+},
+"Je vais au travail.": {
+"p": "grammar/pack-08.txt",
+"n": "094"
+},
+"Nous faisons du sport.": {
+"p": "grammar/pack-08.txt",
+"n": "095"
+},
+"Je peux venir.": {
+"p": "grammar/pack-08.txt",
+"n": "096"
+},
+"Il parle lentement.": {
+"p": "grammar/pack-09.txt",
+"n": "097"
+},
+"Elle travaille sérieusement.": {
+"p": "grammar/pack-09.txt",
+"n": "098"
+},
+"Répondez rapidement.": {
+"p": "grammar/pack-09.txt",
+"n": "099"
+},
+"Je mange du pain.": {
+"p": "grammar/pack-09.txt",
+"n": "100"
+},
+"Il boit de l’eau.": {
+"p": "grammar/pack-09.txt",
+"n": "101"
+},
+"Je ne bois pas de café.": {
+"p": "grammar/pack-09.txt",
+"n": "102"
+},
+"J’ai assez de temps.": {
+"p": "grammar/pack-09.txt",
+"n": "104"
+},
+"Il travaille beaucoup.": {
+"p": "grammar/pack-09.txt",
+"n": "105"
+},
+"Quel livre veux-tu ?": {
+"p": "grammar/pack-09.txt",
+"n": "106"
+},
+"Quelle heure est-il ?": {
+"p": "grammar/pack-09.txt",
+"n": "107"
+},
+"Lequel préfères-tu ?": {
+"p": "grammar/pack-09.txt",
+"n": "108"
+},
+"On va au cinéma.": {
+"p": "grammar/pack-10.txt",
+"n": "109"
+},
+"On mange ici.": {
+"p": "grammar/pack-10.txt",
+"n": "110"
+},
+"On ne sait jamais.": {
+"p": "grammar/pack-10.txt",
+"n": "111"
+},
+"J’avais déjà mangé.": {
+"p": "grammar/pack-10.txt",
+"n": "112"
+},
+"Elle était partie avant midi.": {
+"p": "grammar/pack-10.txt",
+"n": "113"
+},
+"Nous avions fini le travail.": {
+"p": "grammar/pack-10.txt",
+"n": "114"
+},
+"Il pourrait venir.": {
+"p": "grammar/pack-10.txt",
+"n": "116"
+},
+"Nous serions contents.": {
+"p": "grammar/pack-10.txt",
+"n": "117"
+},
+"Si j’avais de l’argent, j’achèterais une voiture.": {
+"p": "grammar/pack-10.txt",
+"n": "118"
+},
+"S’il pleut, je reste.": {
+"p": "grammar/pack-10.txt",
+"n": "119"
+},
+"Si tu venais, on sortirait.": {
+"p": "grammar/pack-10.txt",
+"n": "120"
+},
+"Donne-le-moi.": {
+"p": "grammar/pack-11.txt",
+"n": "121"
+},
+"Ne le lui dis pas.": {
+"p": "grammar/pack-11.txt",
+"n": "122"
+},
+"Lève-toi.": {
+"p": "grammar/pack-11.txt",
+"n": "123"
+},
+"Le film dont je parle.": {
+"p": "grammar/pack-11.txt",
+"n": "124"
+},
+"La ville où je suis né.": {
+"p": "grammar/pack-11.txt",
+"n": "125"
+},
+"Le jour où il est parti.": {
+"p": "grammar/pack-11.txt",
+"n": "126"
+},
+"Celui de droite est plus grand.": {
+"p": "grammar/pack-11.txt",
+"n": "127"
+},
+"Ceux qui travaillent réussissent.": {
+"p": "grammar/pack-11.txt",
+"n": "128"
+},
+"Celle-ci me plaît.": {
+"p": "grammar/pack-11.txt",
+"n": "129"
+},
+"C’est le mien.": {
+"p": "grammar/pack-11.txt",
+"n": "130"
+},
+"La tienne est neuve.": {
+"p": "grammar/pack-11.txt",
+"n": "131"
+},
+"Les nôtres sont prêts.": {
+"p": "grammar/pack-11.txt",
+"n": "132"
+},
+"Il faut que tu viennes.": {
+"p": "grammar/pack-12.txt",
+"n": "133"
+},
+"Je veux que tu sois là.": {
+"p": "grammar/pack-12.txt",
+"n": "134"
+},
+"Bien qu’il soit tard…": {
+"p": "grammar/pack-12.txt",
+"n": "135"
+},
+"Le livre a été écrit par un professeur.": {
+"p": "grammar/pack-12.txt",
+"n": "136"
+},
+"Les portes sont fermées.": {
+"p": "grammar/pack-12.txt",
+"n": "137"
+},
+"La décision a été prise hier.": {
+"p": "grammar/pack-12.txt",
+"n": "138"
+},
+"Il a dit qu’il viendrait.": {
+"p": "grammar/pack-12.txt",
+"n": "139"
+},
+"Elle a expliqué qu’elle était malade.": {
+"p": "grammar/pack-12.txt",
+"n": "140"
+},
+"Il m’a demandé si j’avais fini.": {
+"p": "grammar/pack-12.txt",
+"n": "141"
+},
+"Les lettres que j’ai écrites.": {
+"p": "grammar/pack-12.txt",
+"n": "142"
+},
+"La décision qu’il a prise.": {
+"p": "grammar/pack-12.txt",
+"n": "143"
+},
+"Je les ai vus.": {
+"p": "grammar/pack-12.txt",
+"n": "144"
+},
+"Ils se sont rencontrés hier.": {
+"p": "grammar/pack-13.txt",
+"n": "146"
+},
+"Elle s’est couchée tard.": {
+"p": "grammar/pack-13.txt",
+"n": "147"
+},
+"Quand j’aurai fini, je sortirai.": {
+"p": "grammar/pack-13.txt",
+"n": "148"
+},
+"Il sera déjà parti.": {
+"p": "grammar/pack-13.txt",
+"n": "149"
+},
+"Nous aurons tout préparé.": {
+"p": "grammar/pack-13.txt",
+"n": "150"
+},
+"Il pleut, donc je reste.": {
+"p": "grammar/pack-13.txt",
+"n": "151"
+},
+"Il est jeune, pourtant il est sage.": {
+"p": "grammar/pack-13.txt",
+"n": "152"
+},
+"Il a étudié, par conséquent il a réussi.": {
+"p": "grammar/pack-13.txt",
+"n": "153"
+},
+"J’en ai trois.": {
+"p": "grammar/pack-13.txt",
+"n": "154"
+},
+"Il en reste un peu.": {
+"p": "grammar/pack-13.txt",
+"n": "155"
+},
+"Combien en veux-tu ?": {
+"p": "grammar/pack-13.txt",
+"n": "156"
+},
+"J’ai déjà vu ce film.": {
+"p": "grammar/pack-14.txt",
+"n": "157"
+},
+"Il n’a jamais voyagé.": {
+"p": "grammar/pack-14.txt",
+"n": "158"
+},
+"Nous avons souvent parlé.": {
+"p": "grammar/pack-14.txt",
+"n": "159"
+},
+"Il a plus de temps que moi.": {
+"p": "grammar/pack-14.txt",
+"n": "160"
+},
+"Elle travaille autant que lui.": {
+"p": "grammar/pack-14.txt",
+"n": "161"
+},
+"J’ai moins d’argent.": {
+"p": "grammar/pack-14.txt",
+"n": "162"
+},
+"Au cas où il pleuvrait, prends un parapluie.": {
+"p": "grammar/pack-14.txt",
+"n": "163"
+},
+"Au cas où tu changerais d’avis, appelle-moi.": {
+"p": "grammar/pack-14.txt",
+"n": "164"
+},
+"Prends de l’argent au cas où.": {
+"p": "grammar/pack-14.txt",
+"n": "165"
+},
+"Il faut que je parte.": {
+"p": "grammar/pack-14.txt",
+"n": "166"
+},
+"Je doute qu’il vienne.": {
+"p": "grammar/pack-14.txt",
+"n": "167"
+},
+"Je suis content que tu sois là.": {
+"p": "grammar/pack-14.txt",
+"n": "168"
+},
+"Je regrette qu’il soit parti.": {
+"p": "grammar/pack-15.txt",
+"n": "169"
+},
+"Il faut que tu aies fini avant midi.": {
+"p": "grammar/pack-15.txt",
+"n": "170"
+},
+"Bien qu’elle ait refusé…": {
+"p": "grammar/pack-15.txt",
+"n": "171"
+},
+"J’aurais préféré rester.": {
+"p": "grammar/pack-15.txt",
+"n": "172"
+},
+"Il serait venu si tu l’avais invité.": {
+"p": "grammar/pack-15.txt",
+"n": "173"
+},
+"Nous aurions dû partir plus tôt.": {
+"p": "grammar/pack-15.txt",
+"n": "174"
+},
+"Si j’avais su, je serais venu.": {
+"p": "grammar/pack-15.txt",
+"n": "175"
+},
+"Si nous étions partis plus tôt, nous aurions évité la pluie.": {
+"p": "grammar/pack-15.txt",
+"n": "176"
+},
+"S’il avait étudié, il aurait réussi.": {
+"p": "grammar/pack-15.txt",
+"n": "177"
+},
+"Elle s’est lavée.": {
+"p": "grammar/pack-15.txt",
+"n": "178"
+},
+"Elle s’est lavé les mains.": {
+"p": "grammar/pack-15.txt",
+"n": "179"
+},
+"Ils se sont écrit des lettres.": {
+"p": "grammar/pack-15.txt",
+"n": "180"
+},
+"Le projet auquel je pense.": {
+"p": "grammar/pack-16.txt",
+"n": "181"
+},
+"La raison pour laquelle il est parti.": {
+"p": "grammar/pack-16.txt",
+"n": "182"
+},
+"Les amis avec lesquels je travaille.": {
+"p": "grammar/pack-16.txt",
+"n": "183"
+},
+"J’ai vu les enfants courant dans la cour.": {
+"p": "grammar/pack-16.txt",
+"n": "184"
+},
+"Des résultats surprenants.": {
+"p": "grammar/pack-16.txt",
+"n": "185"
+},
+"Une histoire intéressante.": {
+"p": "grammar/pack-16.txt",
+"n": "186"
+},
+"Son arrivée a surpris tout le monde.": {
+"p": "grammar/pack-16.txt",
+"n": "187"
+},
+"La décision du conseil.": {
+"p": "grammar/pack-16.txt",
+"n": "188"
+},
+"La construction du pont a duré deux ans.": {
+"p": "grammar/pack-16.txt",
+"n": "189"
+},
+"Ce livre se vend bien.": {
+"p": "grammar/pack-16.txt",
+"n": "190"
+},
+"Ça se dit souvent.": {
+"p": "grammar/pack-16.txt",
+"n": "191"
+},
+"La porte s’est ouverte.": {
+"p": "grammar/pack-16.txt",
+"n": "192"
+},
+"Il est cher ; néanmoins, il est fiable.": {
+"p": "grammar/pack-17.txt",
+"n": "193"
+},
+"En revanche, le service est lent.": {
+"p": "grammar/pack-17.txt",
+"n": "194"
+},
+"C’est utile, d’autant plus que c’est gratuit.": {
+"p": "grammar/pack-17.txt",
+"n": "195"
+},
+"C’est Ali qui a appelé.": {
+"p": "grammar/pack-17.txt",
+"n": "196"
+},
+"C’est ce livre que je veux.": {
+"p": "grammar/pack-17.txt",
+"n": "197"
+},
+"C’est demain que nous partons.": {
+"p": "grammar/pack-17.txt",
+"n": "198"
+},
+"Peut-être viendra-t-il.": {
+"p": "grammar/pack-17.txt",
+"n": "199"
+},
+"Aussi faut-il attendre.": {
+"p": "grammar/pack-17.txt",
+"n": "200"
+},
+"Ainsi va la vie.": {
+"p": "grammar/pack-17.txt",
+"n": "201"
+},
+"Il prit la lettre et sortit.": {
+"p": "grammar/pack-17.txt",
+"n": "202"
+},
+"Elle naquit en 1980.": {
+"p": "grammar/pack-17.txt",
+"n": "203"
+},
+"Ils vécurent longtemps heureux.": {
+"p": "grammar/pack-17.txt",
+"n": "204"
+},
+"Je le vois arriver.": {
+"p": "grammar/pack-18.txt",
+"n": "205"
+},
+"Je l’entends chanter.": {
+"p": "grammar/pack-18.txt",
+"n": "206"
+},
+"Elle les regarde jouer.": {
+"p": "grammar/pack-18.txt",
+"n": "207"
+},
+"Il a promis qu’il viendrait.": {
+"p": "grammar/pack-18.txt",
+"n": "208"
+},
+"Elle a dit qu’elle aurait fini avant huit heures.": {
+"p": "grammar/pack-18.txt",
+"n": "209"
+},
+"Je pensais que tu serais là.": {
+"p": "grammar/pack-18.txt",
+"n": "210"
+},
+"Il ne fume plus.": {
+"p": "grammar/pack-18.txt",
+"n": "211"
+},
+"Je ne vois personne.": {
+"p": "grammar/pack-18.txt",
+"n": "212"
+},
+"Elle n’a rien dit.": {
+"p": "grammar/pack-18.txt",
+"n": "213"
+},
+"En arrivant, il a vu le train partir.": {
+"p": "grammar/pack-18.txt",
+"n": "214"
+},
+"Il apprend en écoutant la radio.": {
+"p": "grammar/pack-18.txt",
+"n": "215"
+},
+"En travaillant, tu réussiras.": {
+"p": "grammar/pack-18.txt",
+"n": "216"
+},
+"Il fallait qu’il fût là.": {
+"p": "grammar/pack-19.txt",
+"n": "217"
+},
+"Je voulais qu’il vînt.": {
+"p": "grammar/pack-19.txt",
+"n": "218"
+},
+"Bien qu’il fût tard, il continua.": {
+"p": "grammar/pack-19.txt",
+"n": "219"
+},
+"Bien qu’il eût fini, il restait.": {
+"p": "grammar/pack-19.txt",
+"n": "220"
+},
+"Quoiqu’elle fût partie tôt…": {
+"p": "grammar/pack-19.txt",
+"n": "221"
+},
+"Il regrettait qu’ils fussent venus.": {
+"p": "grammar/pack-19.txt",
+"n": "222"
+},
+"Dès qu’il eut fini, il sortit.": {
+"p": "grammar/pack-19.txt",
+"n": "223"
+},
+"Après qu’elle fut partie, il pleura.": {
+"p": "grammar/pack-19.txt",
+"n": "224"
+},
+"Quand ils eurent mangé, ils repartirent.": {
+"p": "grammar/pack-19.txt",
+"n": "225"
+},
+"Je veux qu’il vienne.": {
+"p": "grammar/pack-19.txt",
+"n": "226"
+},
+"Il est possible qu’elle soit déjà partie.": {
+"p": "grammar/pack-19.txt",
+"n": "227"
+},
+"Si j’avais étudié, je serais médecin.": {
+"p": "grammar/pack-19.txt",
+"n": "228"
+},
+"Si elle avait été libre, elle serait venue hier.": {
+"p": "grammar/pack-20.txt",
+"n": "229"
+},
+"Si tu avais écouté, tu comprendrais.": {
+"p": "grammar/pack-20.txt",
+"n": "230"
+},
+"Je n’ai que dix minutes.": {
+"p": "grammar/pack-20.txt",
+"n": "231"
+},
+"Il ne pense qu’à son travail.": {
+"p": "grammar/pack-20.txt",
+"n": "232"
+},
+"Elle n’est arrivée qu’hier.": {
+"p": "grammar/pack-20.txt",
+"n": "233"
+},
+"Quoiqu’il soit jeune, il est compétent.": {
+"p": "grammar/pack-20.txt",
+"n": "234"
+},
+"Même s’il pleut, nous sortirons.": {
+"p": "grammar/pack-20.txt",
+"n": "235"
+},
+"Il a beau insister, elle refuse.": {
+"p": "grammar/pack-20.txt",
+"n": "236"
+},
+"Puisque tu es là, reste dîner.": {
+"p": "grammar/pack-20.txt",
+"n": "237"
+},
+"Comme il pleuvait, nous sommes restés.": {
+"p": "grammar/pack-20.txt",
+"n": "238"
+},
+"Étant donné que le magasin est fermé, nous reviendrons.": {
+"p": "grammar/pack-20.txt",
+"n": "239"
+},
+"Il a plu, si bien que le match a été annulé.": {
+"p": "grammar/pack-20.txt",
+"n": "240"
+},
+"Parle plus fort, de sorte que tout le monde entende.": {
+"p": "grammar/pack-21.txt",
+"n": "241"
+},
+"Il était fatigué à tel point qu’il s’est endormi.": {
+"p": "grammar/pack-21.txt",
+"n": "242"
+},
+"Quand il a eu fini, il est parti.": {
+"p": "grammar/pack-21.txt",
+"n": "243"
+},
+"Dès qu’elle a eu mangé, elle est sortie.": {
+"p": "grammar/pack-21.txt",
+"n": "244"
+},
+"Après qu’ils ont eu signé…": {
+"p": "grammar/pack-21.txt",
+"n": "245"
+},
+"Ce qui me plaît, c’est la musique.": {
+"p": "grammar/pack-21.txt",
+"n": "246"
+},
+"Ce que je veux, c’est du calme.": {
+"p": "grammar/pack-21.txt",
+"n": "247"
+},
+"Ce dont il a besoin, c’est de temps.": {
+"p": "grammar/pack-21.txt",
+"n": "248"
+},
+"Je crains qu’il ne vienne.": {
+"p": "grammar/pack-21.txt",
+"n": "249"
+},
+"Partons avant qu’il ne pleuve.": {
+"p": "grammar/pack-21.txt",
+"n": "250"
+},
+"Il est plus tard que je ne pensais.": {
+"p": "grammar/pack-21.txt",
+"n": "251"
+},
+"Fût-ce un instant, il a hésité.": {
+"p": "grammar/pack-21.txt",
+"n": "252"
+},
+"Dût-il y perdre la vie, il irait.": {
+"p": "grammar/pack-22.txt",
+"n": "253"
+},
+"Qu’il en soit ainsi.": {
+"p": "grammar/pack-22.txt",
+"n": "254"
+},
+"Il sortit. Que faire maintenant ? Rien ne l’attendait.": {
+"p": "grammar/pack-22.txt",
+"n": "255"
+},
+"Elle regarda la lettre. Encore une facture, évidemment.": {
+"p": "grammar/pack-22.txt",
+"n": "256"
+},
+"Il pleuvait. Bien sûr, il pleuvait.": {
+"p": "grammar/pack-22.txt",
+"n": "257"
+},
+"Ainsi parlait-il à ses élèves.": {
+"p": "grammar/pack-22.txt",
+"n": "258"
+},
+"« Viens », dit-il.": {
+"p": "grammar/pack-22.txt",
+"n": "259"
+},
+"À peine fut-il entré qu’on l’appela.": {
+"p": "grammar/pack-22.txt",
+"n": "260"
+},
+"Je clos la séance.": {
+"p": "grammar/pack-22.txt",
+"n": "261"
+},
+"Ci-gît un poète.": {
+"p": "grammar/pack-22.txt",
+"n": "262"
+},
+"Il faut faire frire les beignets.": {
+"p": "grammar/pack-22.txt",
+"n": "263"
+},
+"La plupart des étudiants travaillent.": {
+"p": "grammar/pack-22.txt",
+"n": "264"
+},
+"Plus d’un candidat a échoué.": {
+"p": "grammar/pack-23.txt",
+"n": "265"
+},
+"Beaucoup de monde est venu.": {
+"p": "grammar/pack-23.txt",
+"n": "266"
+},
+"Il est venu, il a vu, il a vaincu.": {
+"p": "grammar/pack-23.txt",
+"n": "267"
+},
+"Rien à faire. Rien à dire.": {
+"p": "grammar/pack-23.txt",
+"n": "268"
+},
+"Ni dieu, ni maître.": {
+"p": "grammar/pack-23.txt",
+"n": "269"
+},
+"C’est le meilleur livre que j’aie lu.": {
+"p": "grammar/pack-23.txt",
+"n": "270"
+},
+"C’est le seul qui soit venu.": {
+"p": "grammar/pack-23.txt",
+"n": "271"
+},
+"C’est le seul endroit où je me sente bien.": {
+"p": "grammar/pack-23.txt",
+"n": "272"
+},
+"Force est de constater l’échec.": {
+"p": "grammar/pack-23.txt",
+"n": "273"
+},
+"De prime abord, cela semble simple.": {
+"p": "grammar/pack-23.txt",
+"n": "274"
+},
+"Il a insisté à maintes reprises.": {
+"p": "grammar/pack-23.txt",
+"n": "275"
+},
+"La réunion terminée, tout le monde est parti.": {
+"p": "grammar/pack-23.txt",
+"n": "276"
+},
+"Une fois le contrat signé, nous commençons.": {
+"p": "grammar/pack-24.txt",
+"n": "277"
+},
+"Le repas fini, ils sortirent.": {
+"p": "grammar/pack-24.txt",
+"n": "278"
+},
+"Il vient de partir.": {
+"p": "grammar/pack-24.txt",
+"n": "279"
+},
+"Elle est en train d’écrire.": {
+"p": "grammar/pack-24.txt",
+"n": "280"
+},
+"Nous venons d’arriver.": {
+"p": "grammar/pack-24.txt",
+"n": "281"
 }
 }
