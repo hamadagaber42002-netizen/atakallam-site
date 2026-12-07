@@ -91,6 +91,9 @@
         if (xhr.status >= 200 && xhr.status < 300){
           try { AUDIO.map = JSON.parse(xhr.responseText) || {}; AUDIO.state = 2; }
           catch(e){ AUDIO.map = {}; AUDIO.state = 0; }
+        } else if (xhr.status === 404) {
+          /* no recordings published for this language yet: device voice is the intended path, no marker */
+          AUDIO.state = 0;
         } else { AUDIO.state = 0; AUDIO.broken = true; }
       };
       xhr.onerror = function(){ AUDIO.state = 0; AUDIO.broken = true; };
