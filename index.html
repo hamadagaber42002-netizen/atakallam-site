@@ -20,6 +20,45 @@
 <meta property="og:image" content="assets/icon-512.png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="assets/styles.css">
+
+<style>
+/* ---- home dashboard ---- */
+.hm{padding:26px 20px 10px}
+.hm-band{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(135deg,var(--dark) 0%,var(--dark) 46%,var(--accent) 100%);color:#F7FAFF;padding:26px 28px 24px;box-shadow:var(--shadow)}
+.hm-band::after{content:"";position:absolute;inset-inline-start:-70px;top:-40px;width:260px;height:260px;background:var(--cta);opacity:.16;transform:rotate(24deg);border-radius:60px;pointer-events:none}
+.hm-hi{margin:0 0 6px;font-size:.95rem;color:rgba(255,255,255,.82)}
+.hm-band h1{color:#fff;font-size:clamp(1.5rem,3.2vw,2.15rem);margin:0 0 10px;max-width:24ch}
+.hm-topic{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;font-size:.95rem;color:rgba(255,255,255,.82)}
+.hm-topic a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.hm-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.hm-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:.82rem;color:#fff}
+.hm-cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.hm-cta .btn-primary{background:var(--cta);color:var(--ctat);border-color:transparent}
+.hm-cta .btn-primary:hover{background:var(--cta);filter:brightness(.95)}
+.hm-cta .btn-ghost{color:#fff;border-color:rgba(255,255,255,.45);background:transparent}
+.hm-cta .btn-ghost:hover{background:rgba(255,255,255,.12)}
+.hm-pills{display:flex;flex-wrap:wrap;gap:10px}
+.hm-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:.88rem;font-weight:600}
+.hm-pill:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
+.hm-pill svg{width:15px;height:15px;flex:none}
+.hm-search{display:flex;gap:10px;margin:16px 0 0}
+.hm-search input{flex:1;min-width:0;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-size:.95rem}
+.hm-search .btn{padding:11px 22px;border-radius:999px}
+.hm-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 8px}
+.hm-tile{position:relative;display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 18px;color:var(--ink);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.hm-tile:hover{text-decoration:none;transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--accent)}
+.hm-ico{width:42px;height:42px;border-radius:12px;background:var(--tint);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.hm-ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hm-tile h3{margin:0 0 4px;font-size:1.02rem}
+.hm-tile p{margin:0;font-size:.86rem;color:var(--ink-soft);line-height:1.6}
+.hm-arrow{position:absolute;inset-inline-end:14px;top:16px;color:var(--ink-soft);opacity:.65;font-size:1.05rem;line-height:1}
+.hm-tile:hover .hm-arrow{color:var(--accent);opacity:1}
+.hm-soon{opacity:.72}
+.hm-soon .hm-ico{background:var(--tint);color:var(--ink-soft)}
+.hm-badge{position:absolute;inset-inline-start:14px;top:16px;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--tint);color:var(--accent);border:1px solid var(--line)}
+@media (max-width:900px){.hm-tiles{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.hm-band{padding:20px}.hm-tiles{grid-template-columns:1fr}.hm{padding:18px 14px 6px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
@@ -30,36 +69,23 @@
     <nav class="nav" id="site-nav"><a href="index.html" aria-current="page">الرئيسية</a><a href="lessons.html">الدروس</a><a href="grammar.html">القواعد</a><a href="words.html">الكلمات</a><a href="conversations.html">المحادثات</a><a href="test.html">الاختبار</a><a href="about.html">عن التطبيق</a><a class="cta" href="index.html#download">حمّل التطبيق</a></nav>
   </div>
 </header>
-<main id="main">
-<section class="hero"><div class="wrap hero-grid">
-  <div>
-    <div class="eyebrow">مجاني · دون حساب · يعمل دون اتصال</div>
-    <h1>تعلّم <span class="accent">اللغات</span><br>من أول حرف إلى المحادثة</h1>
-    <p class="lead">الشرح كله بالعربية الفصحى، والنطق مكتوب بالأحرف العربية بجانب كل كلمة وجملة، وزر صوت في كل سطر. الدروس مرتبة من البداية، ويعمل الموقع دون اتصال بعد أول زيارة.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="alphabet.html">ابدأ من الحروف</a>
-      <a class="btn btn-ghost" href="lessons.html">استعرض كل الدروس</a>
+<main id="main"><div class="wrap hm">
+  <section class="hm-band">
+    <p class="hm-hi" id="hm-hi">أهلاً بك في أتكلم</p>
+    <h1>تعلّم اللغات من أول حرف إلى المحادثة</h1>
+    <p class="hm-topic">موضوع اليوم: <a id="hm-topic" href="grammar-fr.html">قواعد الفرنسية من A1 إلى C2</a></p>
+    <div class="hm-chips"><span class="hm-chip">من A1 إلى C2</span><span class="hm-chip">بلا حساب</span><span class="hm-chip">يعمل دون اتصال</span></div>
+    <div class="hm-cta"><a class="btn btn-primary" href="lessons.html">ابدأ الدرس</a><a class="btn btn-ghost" href="test.html">اختبر نفسك</a></div>
+    <div class="hm-pills">
+      <a class="hm-pill" href="lessons.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>تدريب يومي · ١٠ دقائق</a>
+      <a class="hm-pill" href="test.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4"/><path d="M12 15V8"/><path d="M16 15v-6"/></svg>تقدّمي في الاختبار</a>
     </div>
-    <form class="hero-search" action="words.html" method="get" role="search"><input type="search" name="q" placeholder="ابحث عن كلمة بالإنجليزية أو بالعربية… مثال: water" aria-label="بحث في الكلمات" autocomplete="off"><button class="btn btn-teal" type="submit">بحث</button></form>
-    <div class="hero-note"><span>✓ دون تسجيل</span><span>✓ دون تتبع</span><span>✓ تقدمك على جهازك</span></div>
+    <form class="hm-search" action="words.html" method="get" role="search"><input type="search" name="q" placeholder="ابحث عن كلمة بالإنجليزية أو بالعربية… مثال: water" aria-label="بحث في الكلمات" autocomplete="off"><button class="btn btn-teal" type="submit">بحث</button></form>
+  </section>
+  <div class="hm-tiles">
+    <a class="hm-tile" href="alphabet.html"><span class="hm-arrow" aria-hidden="true">←</span><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/></svg></span><h3>الحروف والأصوات</h3><p>الحروف ونطقها في كل لغة</p></a>    <a class="hm-tile" href="numbers.html"><span class="hm-arrow" aria-hidden="true">←</span><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4 7 20"/><path d="M17 4l-2 16"/><path d="M4 9h16"/><path d="M3 15h16"/></svg></span><h3>الأرقام</h3><p>من صفر إلى المليار بالصوت</p></a>    <a class="hm-tile" href="words.html"><span class="hm-arrow" aria-hidden="true">←</span><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2z"/><path d="M8 7h6"/><path d="M8 11h6"/></svg></span><h3>الكلمات</h3><p>قاموس مع بحث فوري</p></a>    <a class="hm-tile" href="phrases.html"><span class="hm-arrow" aria-hidden="true">←</span><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 8h3v3a3 3 0 0 1-3 3"/><path d="M15 8h3v3a3 3 0 0 1-3 3"/><path d="M5 19h14"/></svg></span><h3>الجمل اليومية</h3><p>جمل جاهزة لكل موقف</p></a>    <a class="hm-tile" href="conversations.html"><span class="hm-arrow" aria-hidden="true">←</span><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4.5 20l1.2-4A7.5 7.5 0 1 1 20 12z"/><path d="M9 11h6"/><path d="M9 14h4"/></svg></span><h3>المحادثات</h3><p>حوارات كاملة بالنطق والمعنى</p></a>    <a class="hm-tile" href="grammar.html"><span class="hm-arrow" aria-hidden="true">←</span><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg></span><h3>القواعد</h3><p>من A1 إلى C2 بشرح عربي</p></a>    <a class="hm-tile" href="test.html"><span class="hm-arrow" aria-hidden="true">←</span><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><h3>الاختبار</h3><p>اختبر نفسك مرحلة مرحلة</p></a>    <a class="hm-tile" href="lessons.html"><span class="hm-arrow" aria-hidden="true">←</span><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v3"/><path d="M17 3v3"/><path d="M4 8h16"/><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></span><h3>خطة ٣٠ يوم</h3><p>جدول مذاكرة يومي</p></a>    <a class="hm-tile" href="languages.html"><span class="hm-arrow" aria-hidden="true">←</span><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></svg></span><h3>اللغات</h3><p>الإنجليزية والألمانية والروسية والفرنسية</p></a>    <a class="hm-tile" href="offline.html"><span class="hm-arrow" aria-hidden="true">←</span><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M4 19h16"/></svg></span><h3>التشغيل دون اتصال</h3><p>أضفه لشاشتك وافتحه بلا إنترنت</p></a>    <a class="hm-tile" href="about.html"><span class="hm-arrow" aria-hidden="true">←</span><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.6v.6"/></svg></span><h3>عن أتكلم</h3><p>كيف بُني الموقع ومَن يكتبه</p></a>    <a class="hm-tile" href="contact.html"><span class="hm-arrow" aria-hidden="true">←</span><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg></span><h3>تواصل معنا</h3><p>بلّغ عن خطأ أو اقترح إضافة</p></a>
   </div>
-</div></section>
-
-<section class="menu-sec" id="sections"><div class="wrap">
-  <div class="sec-head"><div><h2>الأقسام</h2><p>اختر القسم الذي تريد دراسته. كل قسم في صفحة مستقلة.</p></div></div>
-  <div class="menu-grid">
-    <a class="mi c1" href="alphabet.html"><b>Aa</b><div><h3>الحروف</h3><p>26 حرفاً ونطق كل حرف</p></div></a>
-    <a class="mi c2" href="numbers.html"><b>123</b><div><h3>الأرقام</h3><p>من صفر إلى مليون</p></div></a>
-    <a class="mi c3" href="words.html"><b>1020</b><div><h3>الكلمات</h3><p>42 موضوعاً مع بحث</p></div></a>
-    <a class="mi c4" href="phrases.html"><b>161</b><div><h3>الجمل</h3><p>جمل مفيدة للحياة اليومية</p></div></a>
-    <a class="mi c5" href="conversations.html"><b>20</b><div><h3>المحادثات</h3><p>حوارات كاملة بالنطق</p></div></a>
-    <a class="mi c6" href="grammar.html"><b>Gr</b><div><h3>القواعد</h3><p>الضمائر وبناء الجملة</p></div></a>
-    <a class="mi c7" href="test.html"><b>✓</b><div><h3>الاختبار</h3><p>10 مراحل ويُحفظ تقدمك</p></div></a>
-    <a class="mi c8" href="lessons.html"><b>30</b><div><h3>خطة 30 يوم</h3><p>جدول مذاكرة يومي</p></div></a>
-  </div>
-</div></section>
-
-
+</div>
 <section id="download"><div class="wrap"><div class="dl">
   <div>
     <h2>تريدها على الهاتف؟</h2>
@@ -115,5 +141,7 @@
 </footer>
 <script src="assets/app.js" defer></script>
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e72d6a5fb8a24791a12f32055bd86852"}'></script>
+<script>(function(){var h=new Date().getHours();var el=document.getElementById("hm-hi");if(el){el.textContent=(h<12?"صباح الخير":h<18?"مساء الخير":"مساء الخير")+" — أهلاً بك في أتكلم";}var T=[["قواعد الفرنسية من A1 إلى C2","grammar-fr.html"],["محادثات الفرنسية — 54 حواراً","fr-conversations.html"],["حروف الفرنسية ونطقها","alphabet-fr.html"],["الأرقام بالفرنسية حتى المليار","fr-numbers.html"],["جمل فرنسية يومية","fr-words.html"],["قواعد الألمانية من A1 إلى C2","grammar-de.html"],["قواعد الروسية من A1 إلى C2","grammar-ru.html"],["الكلمات مع البحث الفوري","words.html"]];var d=new Date();var i=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,1))/864e5)%T.length;var a=document.getElementById("hm-topic");if(a){a.textContent=T[i][0];a.href=T[i][1];}})();</script>
 </body>
 </html>
+
