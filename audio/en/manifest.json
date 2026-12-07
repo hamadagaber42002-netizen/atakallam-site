@@ -1,4 +1,4052 @@
 {
+"Hello": {
+"p": "words/pack-01.txt",
+"n": "001"
+},
+"Hi": {
+"p": "words/pack-01.txt",
+"n": "002"
+},
+"Good morning": {
+"p": "words/pack-01.txt",
+"n": "003"
+},
+"Good evening": {
+"p": "words/pack-01.txt",
+"n": "004"
+},
+"Good night": {
+"p": "words/pack-01.txt",
+"n": "005"
+},
+"Goodbye": {
+"p": "words/pack-01.txt",
+"n": "006"
+},
+"Please": {
+"p": "words/pack-01.txt",
+"n": "007"
+},
+"Thank you": {
+"p": "words/pack-01.txt",
+"n": "008"
+},
+"Sorry": {
+"p": "words/pack-01.txt",
+"n": "009"
+},
+"Excuse me": {
+"p": "words/pack-01.txt",
+"n": "010"
+},
+"Yes": {
+"p": "words/pack-01.txt",
+"n": "011"
+},
+"No": {
+"p": "words/pack-01.txt",
+"n": "012"
+},
+"Welcome": {
+"p": "words/pack-01.txt",
+"n": "013"
+},
+"Friend": {
+"p": "words/pack-01.txt",
+"n": "014"
+},
+"See you later": {
+"p": "words/pack-01.txt",
+"n": "015"
+},
+"Red": {
+"p": "words/pack-01.txt",
+"n": "016"
+},
+"Blue": {
+"p": "words/pack-01.txt",
+"n": "017"
+},
+"Green": {
+"p": "words/pack-01.txt",
+"n": "018"
+},
+"Yellow": {
+"p": "words/pack-01.txt",
+"n": "019"
+},
+"Black": {
+"p": "words/pack-01.txt",
+"n": "020"
+},
+"White": {
+"p": "words/pack-01.txt",
+"n": "021"
+},
+"Brown": {
+"p": "words/pack-01.txt",
+"n": "022"
+},
+"Orange": {
+"p": "words/pack-01.txt",
+"n": "023"
+},
+"Pink": {
+"p": "words/pack-01.txt",
+"n": "024"
+},
+"Gray": {
+"p": "words/pack-01.txt",
+"n": "025"
+},
+"Purple": {
+"p": "words/pack-01.txt",
+"n": "026"
+},
+"Beige": {
+"p": "words/pack-01.txt",
+"n": "027"
+},
+"Gold": {
+"p": "words/pack-01.txt",
+"n": "028"
+},
+"Silver": {
+"p": "words/pack-01.txt",
+"n": "029"
+},
+"Light blue": {
+"p": "words/pack-01.txt",
+"n": "030"
+},
+"Dark blue": {
+"p": "words/pack-01.txt",
+"n": "031"
+},
+"Father": {
+"p": "words/pack-01.txt",
+"n": "032"
+},
+"Mother": {
+"p": "words/pack-01.txt",
+"n": "033"
+},
+"Brother": {
+"p": "words/pack-01.txt",
+"n": "034"
+},
+"Sister": {
+"p": "words/pack-01.txt",
+"n": "035"
+},
+"Son": {
+"p": "words/pack-02.txt",
+"n": "036"
+},
+"Daughter": {
+"p": "words/pack-02.txt",
+"n": "037"
+},
+"Grandfather": {
+"p": "words/pack-02.txt",
+"n": "038"
+},
+"Grandmother": {
+"p": "words/pack-02.txt",
+"n": "039"
+},
+"Husband": {
+"p": "words/pack-02.txt",
+"n": "040"
+},
+"Wife": {
+"p": "words/pack-02.txt",
+"n": "041"
+},
+"Baby": {
+"p": "words/pack-02.txt",
+"n": "042"
+},
+"Family": {
+"p": "words/pack-02.txt",
+"n": "043"
+},
+"Uncle": {
+"p": "words/pack-02.txt",
+"n": "044"
+},
+"Aunt": {
+"p": "words/pack-02.txt",
+"n": "045"
+},
+"Cousin": {
+"p": "words/pack-02.txt",
+"n": "046"
+},
+"Parents": {
+"p": "words/pack-02.txt",
+"n": "047"
+},
+"Nephew": {
+"p": "words/pack-02.txt",
+"n": "048"
+},
+"Water": {
+"p": "words/pack-02.txt",
+"n": "049"
+},
+"Bread": {
+"p": "words/pack-02.txt",
+"n": "050"
+},
+"Rice": {
+"p": "words/pack-02.txt",
+"n": "051"
+},
+"Tea": {
+"p": "words/pack-02.txt",
+"n": "052"
+},
+"Coffee": {
+"p": "words/pack-02.txt",
+"n": "053"
+},
+"Milk": {
+"p": "words/pack-02.txt",
+"n": "054"
+},
+"Egg": {
+"p": "words/pack-02.txt",
+"n": "055"
+},
+"Meat": {
+"p": "words/pack-02.txt",
+"n": "056"
+},
+"Chicken": {
+"p": "words/pack-02.txt",
+"n": "057"
+},
+"Fish": {
+"p": "words/pack-02.txt",
+"n": "058"
+},
+"Cheese": {
+"p": "words/pack-02.txt",
+"n": "059"
+},
+"Soup": {
+"p": "words/pack-02.txt",
+"n": "060"
+},
+"Salad": {
+"p": "words/pack-02.txt",
+"n": "061"
+},
+"Apple": {
+"p": "words/pack-02.txt",
+"n": "062"
+},
+"Banana": {
+"p": "words/pack-02.txt",
+"n": "063"
+},
+"Sugar": {
+"p": "words/pack-02.txt",
+"n": "064"
+},
+"Salt": {
+"p": "words/pack-02.txt",
+"n": "065"
+},
+"Cake": {
+"p": "words/pack-02.txt",
+"n": "066"
+},
+"Juice": {
+"p": "words/pack-02.txt",
+"n": "067"
+},
+"Cat": {
+"p": "words/pack-02.txt",
+"n": "068"
+},
+"Dog": {
+"p": "words/pack-02.txt",
+"n": "069"
+},
+"Horse": {
+"p": "words/pack-03.txt",
+"n": "070"
+},
+"Cow": {
+"p": "words/pack-03.txt",
+"n": "071"
+},
+"Sheep": {
+"p": "words/pack-03.txt",
+"n": "072"
+},
+"Goat": {
+"p": "words/pack-03.txt",
+"n": "073"
+},
+"Duck": {
+"p": "words/pack-03.txt",
+"n": "074"
+},
+"Camel": {
+"p": "words/pack-03.txt",
+"n": "075"
+},
+"Lion": {
+"p": "words/pack-03.txt",
+"n": "076"
+},
+"Tiger": {
+"p": "words/pack-03.txt",
+"n": "077"
+},
+"Elephant": {
+"p": "words/pack-03.txt",
+"n": "078"
+},
+"Monkey": {
+"p": "words/pack-03.txt",
+"n": "079"
+},
+"Bird": {
+"p": "words/pack-03.txt",
+"n": "080"
+},
+"Snake": {
+"p": "words/pack-03.txt",
+"n": "081"
+},
+"Rabbit": {
+"p": "words/pack-03.txt",
+"n": "082"
+},
+"Bear": {
+"p": "words/pack-03.txt",
+"n": "083"
+},
+"Head": {
+"p": "words/pack-03.txt",
+"n": "084"
+},
+"Hair": {
+"p": "words/pack-03.txt",
+"n": "085"
+},
+"Eye": {
+"p": "words/pack-03.txt",
+"n": "086"
+},
+"Ear": {
+"p": "words/pack-03.txt",
+"n": "087"
+},
+"Nose": {
+"p": "words/pack-03.txt",
+"n": "088"
+},
+"Mouth": {
+"p": "words/pack-03.txt",
+"n": "089"
+},
+"Teeth": {
+"p": "words/pack-03.txt",
+"n": "090"
+},
+"Neck": {
+"p": "words/pack-03.txt",
+"n": "091"
+},
+"Arm": {
+"p": "words/pack-03.txt",
+"n": "092"
+},
+"Hand": {
+"p": "words/pack-03.txt",
+"n": "093"
+},
+"Finger": {
+"p": "words/pack-03.txt",
+"n": "094"
+},
+"Leg": {
+"p": "words/pack-03.txt",
+"n": "095"
+},
+"Foot": {
+"p": "words/pack-03.txt",
+"n": "096"
+},
+"Back": {
+"p": "words/pack-03.txt",
+"n": "097"
+},
+"Stomach": {
+"p": "words/pack-03.txt",
+"n": "098"
+},
+"Heart": {
+"p": "words/pack-03.txt",
+"n": "099"
+},
+"Shirt": {
+"p": "words/pack-03.txt",
+"n": "100"
+},
+"T-shirt": {
+"p": "words/pack-03.txt",
+"n": "101"
+},
+"Pants": {
+"p": "words/pack-03.txt",
+"n": "102"
+},
+"Dress": {
+"p": "words/pack-03.txt",
+"n": "103"
+},
+"Shoes": {
+"p": "words/pack-03.txt",
+"n": "104"
+},
+"Socks": {
+"p": "words/pack-04.txt",
+"n": "105"
+},
+"Hat": {
+"p": "words/pack-04.txt",
+"n": "106"
+},
+"Jacket": {
+"p": "words/pack-04.txt",
+"n": "107"
+},
+"Coat": {
+"p": "words/pack-04.txt",
+"n": "108"
+},
+"Glasses": {
+"p": "words/pack-04.txt",
+"n": "109"
+},
+"Watch": {
+"p": "words/pack-04.txt",
+"n": "110"
+},
+"Bag": {
+"p": "words/pack-04.txt",
+"n": "111"
+},
+"Scarf": {
+"p": "words/pack-04.txt",
+"n": "112"
+},
+"Gloves": {
+"p": "words/pack-04.txt",
+"n": "113"
+},
+"House": {
+"p": "words/pack-04.txt",
+"n": "114"
+},
+"Door": {
+"p": "words/pack-04.txt",
+"n": "115"
+},
+"Room": {
+"p": "words/pack-04.txt",
+"n": "116"
+},
+"Bed": {
+"p": "words/pack-04.txt",
+"n": "117"
+},
+"Kitchen": {
+"p": "words/pack-04.txt",
+"n": "118"
+},
+"Bathroom": {
+"p": "words/pack-04.txt",
+"n": "119"
+},
+"Bedroom": {
+"p": "words/pack-04.txt",
+"n": "120"
+},
+"Living room": {
+"p": "words/pack-04.txt",
+"n": "121"
+},
+"Garden": {
+"p": "words/pack-04.txt",
+"n": "122"
+},
+"Window": {
+"p": "words/pack-04.txt",
+"n": "123"
+},
+"Chair": {
+"p": "words/pack-04.txt",
+"n": "124"
+},
+"Table": {
+"p": "words/pack-04.txt",
+"n": "125"
+},
+"Key": {
+"p": "words/pack-04.txt",
+"n": "126"
+},
+"Phone": {
+"p": "words/pack-04.txt",
+"n": "127"
+},
+"Wall": {
+"p": "words/pack-04.txt",
+"n": "128"
+},
+"Floor": {
+"p": "words/pack-04.txt",
+"n": "129"
+},
+"School": {
+"p": "words/pack-04.txt",
+"n": "130"
+},
+"Teacher": {
+"p": "words/pack-04.txt",
+"n": "131"
+},
+"Student": {
+"p": "words/pack-04.txt",
+"n": "132"
+},
+"Class": {
+"p": "words/pack-04.txt",
+"n": "133"
+},
+"Book": {
+"p": "words/pack-04.txt",
+"n": "134"
+},
+"Notebook": {
+"p": "words/pack-04.txt",
+"n": "135"
+},
+"Pen": {
+"p": "words/pack-04.txt",
+"n": "136"
+},
+"Pencil": {
+"p": "words/pack-04.txt",
+"n": "137"
+},
+"Ruler": {
+"p": "words/pack-04.txt",
+"n": "138"
+},
+"Lesson": {
+"p": "words/pack-04.txt",
+"n": "139"
+},
+"Exam": {
+"p": "words/pack-05.txt",
+"n": "140"
+},
+"Homework": {
+"p": "words/pack-05.txt",
+"n": "141"
+},
+"Question": {
+"p": "words/pack-05.txt",
+"n": "142"
+},
+"Answer": {
+"p": "words/pack-05.txt",
+"n": "143"
+},
+"Doctor": {
+"p": "words/pack-05.txt",
+"n": "144"
+},
+"Nurse": {
+"p": "words/pack-05.txt",
+"n": "145"
+},
+"Engineer": {
+"p": "words/pack-05.txt",
+"n": "146"
+},
+"Farmer": {
+"p": "words/pack-05.txt",
+"n": "147"
+},
+"Driver": {
+"p": "words/pack-05.txt",
+"n": "148"
+},
+"Cook": {
+"p": "words/pack-05.txt",
+"n": "149"
+},
+"Policeman": {
+"p": "words/pack-05.txt",
+"n": "150"
+},
+"Barber": {
+"p": "words/pack-05.txt",
+"n": "151"
+},
+"Tailor": {
+"p": "words/pack-05.txt",
+"n": "152"
+},
+"Carpenter": {
+"p": "words/pack-05.txt",
+"n": "153"
+},
+"Baker": {
+"p": "words/pack-05.txt",
+"n": "154"
+},
+"Soldier": {
+"p": "words/pack-05.txt",
+"n": "155"
+},
+"Judge": {
+"p": "words/pack-05.txt",
+"n": "156"
+},
+"Worker": {
+"p": "words/pack-05.txt",
+"n": "157"
+},
+"Sun": {
+"p": "words/pack-05.txt",
+"n": "158"
+},
+"Moon": {
+"p": "words/pack-05.txt",
+"n": "159"
+},
+"Star": {
+"p": "words/pack-05.txt",
+"n": "160"
+},
+"Sky": {
+"p": "words/pack-05.txt",
+"n": "161"
+},
+"Sea": {
+"p": "words/pack-05.txt",
+"n": "162"
+},
+"River": {
+"p": "words/pack-05.txt",
+"n": "163"
+},
+"Mountain": {
+"p": "words/pack-05.txt",
+"n": "164"
+},
+"Tree": {
+"p": "words/pack-05.txt",
+"n": "165"
+},
+"Flower": {
+"p": "words/pack-05.txt",
+"n": "166"
+},
+"Rain": {
+"p": "words/pack-05.txt",
+"n": "167"
+},
+"Snow": {
+"p": "words/pack-05.txt",
+"n": "168"
+},
+"Wind": {
+"p": "words/pack-05.txt",
+"n": "169"
+},
+"Cloud": {
+"p": "words/pack-05.txt",
+"n": "170"
+},
+"Fire": {
+"p": "words/pack-05.txt",
+"n": "171"
+},
+"Stone": {
+"p": "words/pack-05.txt",
+"n": "172"
+},
+"Weather": {
+"p": "words/pack-05.txt",
+"n": "173"
+},
+"Car": {
+"p": "words/pack-06.txt",
+"n": "174"
+},
+"Bus": {
+"p": "words/pack-06.txt",
+"n": "175"
+},
+"Train": {
+"p": "words/pack-06.txt",
+"n": "176"
+},
+"Airplane": {
+"p": "words/pack-06.txt",
+"n": "177"
+},
+"Bicycle": {
+"p": "words/pack-06.txt",
+"n": "178"
+},
+"Motorcycle": {
+"p": "words/pack-06.txt",
+"n": "179"
+},
+"Boat": {
+"p": "words/pack-06.txt",
+"n": "180"
+},
+"Ship": {
+"p": "words/pack-06.txt",
+"n": "181"
+},
+"Taxi": {
+"p": "words/pack-06.txt",
+"n": "182"
+},
+"Street": {
+"p": "words/pack-06.txt",
+"n": "183"
+},
+"Road": {
+"p": "words/pack-06.txt",
+"n": "184"
+},
+"Station": {
+"p": "words/pack-06.txt",
+"n": "185"
+},
+"Airport": {
+"p": "words/pack-06.txt",
+"n": "186"
+},
+"Ticket": {
+"p": "words/pack-06.txt",
+"n": "187"
+},
+"Go": {
+"p": "words/pack-06.txt",
+"n": "188"
+},
+"Come": {
+"p": "words/pack-06.txt",
+"n": "189"
+},
+"Eat": {
+"p": "words/pack-06.txt",
+"n": "190"
+},
+"Drink": {
+"p": "words/pack-06.txt",
+"n": "191"
+},
+"Sleep": {
+"p": "words/pack-06.txt",
+"n": "192"
+},
+"Wake up": {
+"p": "words/pack-06.txt",
+"n": "193"
+},
+"Work": {
+"p": "words/pack-06.txt",
+"n": "194"
+},
+"Read": {
+"p": "words/pack-06.txt",
+"n": "195"
+},
+"Write": {
+"p": "words/pack-06.txt",
+"n": "196"
+},
+"Speak": {
+"p": "words/pack-06.txt",
+"n": "197"
+},
+"Listen": {
+"p": "words/pack-06.txt",
+"n": "198"
+},
+"Buy": {
+"p": "words/pack-06.txt",
+"n": "199"
+},
+"Sell": {
+"p": "words/pack-06.txt",
+"n": "200"
+},
+"Walk": {
+"p": "words/pack-06.txt",
+"n": "201"
+},
+"Run": {
+"p": "words/pack-06.txt",
+"n": "202"
+},
+"Sit": {
+"p": "words/pack-06.txt",
+"n": "203"
+},
+"Stand": {
+"p": "words/pack-06.txt",
+"n": "204"
+},
+"Open": {
+"p": "words/pack-06.txt",
+"n": "205"
+},
+"Close": {
+"p": "words/pack-06.txt",
+"n": "206"
+},
+"Play": {
+"p": "words/pack-06.txt",
+"n": "207"
+},
+"Big": {
+"p": "words/pack-06.txt",
+"n": "208"
+},
+"Small": {
+"p": "words/pack-07.txt",
+"n": "209"
+},
+"Long": {
+"p": "words/pack-07.txt",
+"n": "210"
+},
+"Short": {
+"p": "words/pack-07.txt",
+"n": "211"
+},
+"Happy": {
+"p": "words/pack-07.txt",
+"n": "212"
+},
+"Sad": {
+"p": "words/pack-07.txt",
+"n": "213"
+},
+"Hot": {
+"p": "words/pack-07.txt",
+"n": "214"
+},
+"Cold": {
+"p": "words/pack-07.txt",
+"n": "215"
+},
+"Fast": {
+"p": "words/pack-07.txt",
+"n": "216"
+},
+"Slow": {
+"p": "words/pack-07.txt",
+"n": "217"
+},
+"New": {
+"p": "words/pack-07.txt",
+"n": "218"
+},
+"Old": {
+"p": "words/pack-07.txt",
+"n": "219"
+},
+"Easy": {
+"p": "words/pack-07.txt",
+"n": "220"
+},
+"Hard": {
+"p": "words/pack-07.txt",
+"n": "221"
+},
+"Beautiful": {
+"p": "words/pack-07.txt",
+"n": "222"
+},
+"Good": {
+"p": "words/pack-07.txt",
+"n": "223"
+},
+"Bad": {
+"p": "words/pack-07.txt",
+"n": "224"
+},
+"Clean": {
+"p": "words/pack-07.txt",
+"n": "225"
+},
+"Dirty": {
+"p": "words/pack-07.txt",
+"n": "226"
+},
+"Strong": {
+"p": "words/pack-07.txt",
+"n": "227"
+},
+"First": {
+"p": "words/pack-07.txt",
+"n": "228"
+},
+"Second": {
+"p": "words/pack-07.txt",
+"n": "229"
+},
+"Third": {
+"p": "words/pack-07.txt",
+"n": "230"
+},
+"Fourth": {
+"p": "words/pack-07.txt",
+"n": "231"
+},
+"Fifth": {
+"p": "words/pack-07.txt",
+"n": "232"
+},
+"Last": {
+"p": "words/pack-07.txt",
+"n": "233"
+},
+"Number": {
+"p": "words/pack-07.txt",
+"n": "234"
+},
+"Half": {
+"p": "words/pack-07.txt",
+"n": "235"
+},
+"Double": {
+"p": "words/pack-07.txt",
+"n": "236"
+},
+"How many": {
+"p": "words/pack-07.txt",
+"n": "237"
+},
+"How much": {
+"p": "words/pack-07.txt",
+"n": "238"
+},
+"All": {
+"p": "words/pack-07.txt",
+"n": "239"
+},
+"Saturday": {
+"p": "words/pack-07.txt",
+"n": "240"
+},
+"Sunday": {
+"p": "words/pack-07.txt",
+"n": "241"
+},
+"Monday": {
+"p": "words/pack-07.txt",
+"n": "242"
+},
+"Tuesday": {
+"p": "words/pack-07.txt",
+"n": "243"
+},
+"Wednesday": {
+"p": "words/pack-08.txt",
+"n": "244"
+},
+"Thursday": {
+"p": "words/pack-08.txt",
+"n": "245"
+},
+"Friday": {
+"p": "words/pack-08.txt",
+"n": "246"
+},
+"Today": {
+"p": "words/pack-08.txt",
+"n": "247"
+},
+"Tomorrow": {
+"p": "words/pack-08.txt",
+"n": "248"
+},
+"Yesterday": {
+"p": "words/pack-08.txt",
+"n": "249"
+},
+"Morning": {
+"p": "words/pack-08.txt",
+"n": "250"
+},
+"Night": {
+"p": "words/pack-08.txt",
+"n": "251"
+},
+"Week": {
+"p": "words/pack-08.txt",
+"n": "252"
+},
+"Month": {
+"p": "words/pack-08.txt",
+"n": "253"
+},
+"Year": {
+"p": "words/pack-08.txt",
+"n": "254"
+},
+"Hour": {
+"p": "words/pack-08.txt",
+"n": "255"
+},
+"Minute": {
+"p": "words/pack-08.txt",
+"n": "256"
+},
+"January": {
+"p": "words/pack-08.txt",
+"n": "257"
+},
+"February": {
+"p": "words/pack-08.txt",
+"n": "258"
+},
+"March": {
+"p": "words/pack-08.txt",
+"n": "259"
+},
+"April": {
+"p": "words/pack-08.txt",
+"n": "260"
+},
+"May": {
+"p": "words/pack-08.txt",
+"n": "261"
+},
+"June": {
+"p": "words/pack-08.txt",
+"n": "262"
+},
+"July": {
+"p": "words/pack-08.txt",
+"n": "263"
+},
+"August": {
+"p": "words/pack-08.txt",
+"n": "264"
+},
+"September": {
+"p": "words/pack-08.txt",
+"n": "265"
+},
+"October": {
+"p": "words/pack-08.txt",
+"n": "266"
+},
+"November": {
+"p": "words/pack-08.txt",
+"n": "267"
+},
+"December": {
+"p": "words/pack-08.txt",
+"n": "268"
+},
+"Strawberry": {
+"p": "words/pack-08.txt",
+"n": "269"
+},
+"Mango": {
+"p": "words/pack-08.txt",
+"n": "270"
+},
+"Grapes": {
+"p": "words/pack-08.txt",
+"n": "271"
+},
+"Watermelon": {
+"p": "words/pack-08.txt",
+"n": "272"
+},
+"Peach": {
+"p": "words/pack-08.txt",
+"n": "273"
+},
+"Pear": {
+"p": "words/pack-08.txt",
+"n": "274"
+},
+"Lemon": {
+"p": "words/pack-08.txt",
+"n": "275"
+},
+"Potato": {
+"p": "words/pack-08.txt",
+"n": "276"
+},
+"Tomato": {
+"p": "words/pack-08.txt",
+"n": "277"
+},
+"Onion": {
+"p": "words/pack-09.txt",
+"n": "278"
+},
+"Garlic": {
+"p": "words/pack-09.txt",
+"n": "279"
+},
+"Carrot": {
+"p": "words/pack-09.txt",
+"n": "280"
+},
+"Cucumber": {
+"p": "words/pack-09.txt",
+"n": "281"
+},
+"Pepper": {
+"p": "words/pack-09.txt",
+"n": "282"
+},
+"Corn": {
+"p": "words/pack-09.txt",
+"n": "283"
+},
+"Beans": {
+"p": "words/pack-09.txt",
+"n": "284"
+},
+"Peas": {
+"p": "words/pack-09.txt",
+"n": "285"
+},
+"Lettuce": {
+"p": "words/pack-09.txt",
+"n": "286"
+},
+"Cabbage": {
+"p": "words/pack-09.txt",
+"n": "287"
+},
+"Eggplant": {
+"p": "words/pack-09.txt",
+"n": "288"
+},
+"Okra": {
+"p": "words/pack-09.txt",
+"n": "289"
+},
+"Spinach": {
+"p": "words/pack-09.txt",
+"n": "290"
+},
+"Dates": {
+"p": "words/pack-09.txt",
+"n": "291"
+},
+"Fig": {
+"p": "words/pack-09.txt",
+"n": "292"
+},
+"Pomegranate": {
+"p": "words/pack-09.txt",
+"n": "293"
+},
+"Guava": {
+"p": "words/pack-09.txt",
+"n": "294"
+},
+"Pineapple": {
+"p": "words/pack-09.txt",
+"n": "295"
+},
+"Melon": {
+"p": "words/pack-09.txt",
+"n": "296"
+},
+"Olive": {
+"p": "words/pack-09.txt",
+"n": "297"
+},
+"Pumpkin": {
+"p": "words/pack-09.txt",
+"n": "298"
+},
+"Breakfast": {
+"p": "words/pack-09.txt",
+"n": "299"
+},
+"Lunch": {
+"p": "words/pack-09.txt",
+"n": "300"
+},
+"Dinner": {
+"p": "words/pack-09.txt",
+"n": "301"
+},
+"Sandwich": {
+"p": "words/pack-09.txt",
+"n": "302"
+},
+"Pizza": {
+"p": "words/pack-09.txt",
+"n": "303"
+},
+"Pasta": {
+"p": "words/pack-09.txt",
+"n": "304"
+},
+"Burger": {
+"p": "words/pack-09.txt",
+"n": "305"
+},
+"Fries": {
+"p": "words/pack-09.txt",
+"n": "306"
+},
+"Honey": {
+"p": "words/pack-09.txt",
+"n": "307"
+},
+"Butter": {
+"p": "words/pack-09.txt",
+"n": "308"
+},
+"Jam": {
+"p": "words/pack-09.txt",
+"n": "309"
+},
+"Yogurt": {
+"p": "words/pack-09.txt",
+"n": "310"
+},
+"Chocolate": {
+"p": "words/pack-09.txt",
+"n": "311"
+},
+"Candy": {
+"p": "words/pack-10.txt",
+"n": "312"
+},
+"Biscuit": {
+"p": "words/pack-10.txt",
+"n": "313"
+},
+"Popcorn": {
+"p": "words/pack-10.txt",
+"n": "314"
+},
+"Ketchup": {
+"p": "words/pack-10.txt",
+"n": "315"
+},
+"Oil": {
+"p": "words/pack-10.txt",
+"n": "316"
+},
+"Vinegar": {
+"p": "words/pack-10.txt",
+"n": "317"
+},
+"Spices": {
+"p": "words/pack-10.txt",
+"n": "318"
+},
+"Grilled": {
+"p": "words/pack-10.txt",
+"n": "319"
+},
+"Fried": {
+"p": "words/pack-10.txt",
+"n": "320"
+},
+"Boiled": {
+"p": "words/pack-10.txt",
+"n": "321"
+},
+"Fresh": {
+"p": "words/pack-10.txt",
+"n": "322"
+},
+"Delicious": {
+"p": "words/pack-10.txt",
+"n": "323"
+},
+"Hungry": {
+"p": "words/pack-10.txt",
+"n": "324"
+},
+"Thirsty": {
+"p": "words/pack-10.txt",
+"n": "325"
+},
+"Full": {
+"p": "words/pack-10.txt",
+"n": "326"
+},
+"Taste": {
+"p": "words/pack-10.txt",
+"n": "327"
+},
+"Menu": {
+"p": "words/pack-10.txt",
+"n": "328"
+},
+"City": {
+"p": "words/pack-10.txt",
+"n": "329"
+},
+"Village": {
+"p": "words/pack-10.txt",
+"n": "330"
+},
+"Hospital": {
+"p": "words/pack-10.txt",
+"n": "331"
+},
+"Pharmacy": {
+"p": "words/pack-10.txt",
+"n": "332"
+},
+"Market": {
+"p": "words/pack-10.txt",
+"n": "333"
+},
+"Shop": {
+"p": "words/pack-10.txt",
+"n": "334"
+},
+"Mall": {
+"p": "words/pack-10.txt",
+"n": "335"
+},
+"Bakery": {
+"p": "words/pack-10.txt",
+"n": "336"
+},
+"Restaurant": {
+"p": "words/pack-10.txt",
+"n": "337"
+},
+"Cafe": {
+"p": "words/pack-10.txt",
+"n": "338"
+},
+"Hotel": {
+"p": "words/pack-10.txt",
+"n": "339"
+},
+"Bank": {
+"p": "words/pack-10.txt",
+"n": "340"
+},
+"Post office": {
+"p": "words/pack-10.txt",
+"n": "341"
+},
+"Library": {
+"p": "words/pack-10.txt",
+"n": "342"
+},
+"Museum": {
+"p": "words/pack-10.txt",
+"n": "343"
+},
+"Park": {
+"p": "words/pack-11.txt",
+"n": "344"
+},
+"Zoo": {
+"p": "words/pack-11.txt",
+"n": "345"
+},
+"Mosque": {
+"p": "words/pack-11.txt",
+"n": "346"
+},
+"Church": {
+"p": "words/pack-11.txt",
+"n": "347"
+},
+"Bridge": {
+"p": "words/pack-11.txt",
+"n": "348"
+},
+"Square": {
+"p": "words/pack-11.txt",
+"n": "349"
+},
+"Corner": {
+"p": "words/pack-11.txt",
+"n": "350"
+},
+"Building": {
+"p": "words/pack-11.txt",
+"n": "351"
+},
+"Office": {
+"p": "words/pack-11.txt",
+"n": "352"
+},
+"Factory": {
+"p": "words/pack-11.txt",
+"n": "353"
+},
+"Farm": {
+"p": "words/pack-11.txt",
+"n": "354"
+},
+"Beach": {
+"p": "words/pack-11.txt",
+"n": "355"
+},
+"Port": {
+"p": "words/pack-11.txt",
+"n": "356"
+},
+"Cinema": {
+"p": "words/pack-11.txt",
+"n": "357"
+},
+"Theatre": {
+"p": "words/pack-11.txt",
+"n": "358"
+},
+"Computer": {
+"p": "words/pack-11.txt",
+"n": "359"
+},
+"Laptop": {
+"p": "words/pack-11.txt",
+"n": "360"
+},
+"Mobile phone": {
+"p": "words/pack-11.txt",
+"n": "361"
+},
+"Tablet": {
+"p": "words/pack-11.txt",
+"n": "362"
+},
+"Screen": {
+"p": "words/pack-11.txt",
+"n": "363"
+},
+"Keyboard": {
+"p": "words/pack-11.txt",
+"n": "364"
+},
+"Mouse": {
+"p": "words/pack-11.txt",
+"n": "365"
+},
+"Camera": {
+"p": "words/pack-11.txt",
+"n": "366"
+},
+"Internet": {
+"p": "words/pack-11.txt",
+"n": "367"
+},
+"Website": {
+"p": "words/pack-11.txt",
+"n": "368"
+},
+"Application": {
+"p": "words/pack-11.txt",
+"n": "369"
+},
+"Video": {
+"p": "words/pack-11.txt",
+"n": "370"
+},
+"Photo": {
+"p": "words/pack-11.txt",
+"n": "371"
+},
+"Message": {
+"p": "words/pack-11.txt",
+"n": "372"
+},
+"Email": {
+"p": "words/pack-11.txt",
+"n": "373"
+},
+"Password": {
+"p": "words/pack-11.txt",
+"n": "374"
+},
+"Battery": {
+"p": "words/pack-11.txt",
+"n": "375"
+},
+"Charger": {
+"p": "words/pack-11.txt",
+"n": "376"
+},
+"Headphones": {
+"p": "words/pack-12.txt",
+"n": "377"
+},
+"Speaker": {
+"p": "words/pack-12.txt",
+"n": "378"
+},
+"Game": {
+"p": "words/pack-12.txt",
+"n": "379"
+},
+"Music": {
+"p": "words/pack-12.txt",
+"n": "380"
+},
+"Download": {
+"p": "words/pack-12.txt",
+"n": "381"
+},
+"Upload": {
+"p": "words/pack-12.txt",
+"n": "382"
+},
+"Click": {
+"p": "words/pack-12.txt",
+"n": "383"
+},
+"Type": {
+"p": "words/pack-12.txt",
+"n": "384"
+},
+"Search": {
+"p": "words/pack-12.txt",
+"n": "385"
+},
+"Share": {
+"p": "words/pack-12.txt",
+"n": "386"
+},
+"Like": {
+"p": "words/pack-12.txt",
+"n": "387"
+},
+"Follow": {
+"p": "words/pack-12.txt",
+"n": "388"
+},
+"Football": {
+"p": "words/pack-12.txt",
+"n": "389"
+},
+"Ball": {
+"p": "words/pack-12.txt",
+"n": "390"
+},
+"Team": {
+"p": "words/pack-12.txt",
+"n": "391"
+},
+"Player": {
+"p": "words/pack-12.txt",
+"n": "392"
+},
+"Match": {
+"p": "words/pack-12.txt",
+"n": "393"
+},
+"Goal": {
+"p": "words/pack-12.txt",
+"n": "394"
+},
+"Win": {
+"p": "words/pack-12.txt",
+"n": "395"
+},
+"Lose": {
+"p": "words/pack-12.txt",
+"n": "396"
+},
+"Swimming": {
+"p": "words/pack-12.txt",
+"n": "397"
+},
+"Running": {
+"p": "words/pack-12.txt",
+"n": "398"
+},
+"Boxing": {
+"p": "words/pack-12.txt",
+"n": "399"
+},
+"Wrestling": {
+"p": "words/pack-12.txt",
+"n": "400"
+},
+"Tennis": {
+"p": "words/pack-12.txt",
+"n": "401"
+},
+"Basketball": {
+"p": "words/pack-12.txt",
+"n": "402"
+},
+"Volleyball": {
+"p": "words/pack-12.txt",
+"n": "403"
+},
+"Gym": {
+"p": "words/pack-12.txt",
+"n": "404"
+},
+"Exercise": {
+"p": "words/pack-12.txt",
+"n": "405"
+},
+"Bicycle race": {
+"p": "words/pack-12.txt",
+"n": "406"
+},
+"Champion": {
+"p": "words/pack-12.txt",
+"n": "407"
+},
+"Medal": {
+"p": "words/pack-12.txt",
+"n": "408"
+},
+"Stadium": {
+"p": "words/pack-12.txt",
+"n": "409"
+},
+"Coach": {
+"p": "words/pack-12.txt",
+"n": "410"
+},
+"Referee": {
+"p": "words/pack-13.txt",
+"n": "411"
+},
+"Fan": {
+"p": "words/pack-13.txt",
+"n": "412"
+},
+"Dance": {
+"p": "words/pack-13.txt",
+"n": "413"
+},
+"Sing": {
+"p": "words/pack-13.txt",
+"n": "414"
+},
+"Draw": {
+"p": "words/pack-13.txt",
+"n": "415"
+},
+"Movie": {
+"p": "words/pack-13.txt",
+"n": "416"
+},
+"Ask": {
+"p": "words/pack-13.txt",
+"n": "417"
+},
+"Help": {
+"p": "words/pack-13.txt",
+"n": "418"
+},
+"Give": {
+"p": "words/pack-13.txt",
+"n": "419"
+},
+"Take": {
+"p": "words/pack-13.txt",
+"n": "420"
+},
+"Bring": {
+"p": "words/pack-13.txt",
+"n": "421"
+},
+"Send": {
+"p": "words/pack-13.txt",
+"n": "422"
+},
+"Receive": {
+"p": "words/pack-13.txt",
+"n": "423"
+},
+"Find": {
+"p": "words/pack-13.txt",
+"n": "424"
+},
+"Lose item": {
+"p": "words/pack-13.txt",
+"n": "425"
+},
+"Keep": {
+"p": "words/pack-13.txt",
+"n": "426"
+},
+"Put": {
+"p": "words/pack-13.txt",
+"n": "427"
+},
+"Make": {
+"p": "words/pack-13.txt",
+"n": "428"
+},
+"Do": {
+"p": "words/pack-13.txt",
+"n": "429"
+},
+"Try": {
+"p": "words/pack-13.txt",
+"n": "430"
+},
+"Use": {
+"p": "words/pack-13.txt",
+"n": "431"
+},
+"Need": {
+"p": "words/pack-13.txt",
+"n": "432"
+},
+"Want": {
+"p": "words/pack-13.txt",
+"n": "433"
+},
+"Love": {
+"p": "words/pack-13.txt",
+"n": "434"
+},
+"Know": {
+"p": "words/pack-13.txt",
+"n": "435"
+},
+"Think": {
+"p": "words/pack-13.txt",
+"n": "436"
+},
+"Understand": {
+"p": "words/pack-13.txt",
+"n": "437"
+},
+"Remember": {
+"p": "words/pack-13.txt",
+"n": "438"
+},
+"Forget": {
+"p": "words/pack-13.txt",
+"n": "439"
+},
+"Learn": {
+"p": "words/pack-13.txt",
+"n": "440"
+},
+"Teach": {
+"p": "words/pack-13.txt",
+"n": "441"
+},
+"Study": {
+"p": "words/pack-13.txt",
+"n": "442"
+},
+"Start": {
+"p": "words/pack-13.txt",
+"n": "443"
+},
+"Finish": {
+"p": "words/pack-13.txt",
+"n": "444"
+},
+"Stop": {
+"p": "words/pack-13.txt",
+"n": "445"
+},
+"Wait": {
+"p": "words/pack-14.txt",
+"n": "446"
+},
+"Look": {
+"p": "words/pack-14.txt",
+"n": "447"
+},
+"See": {
+"p": "words/pack-14.txt",
+"n": "448"
+},
+"Hear": {
+"p": "words/pack-14.txt",
+"n": "449"
+},
+"Feel": {
+"p": "words/pack-14.txt",
+"n": "450"
+},
+"Touch": {
+"p": "words/pack-14.txt",
+"n": "451"
+},
+"Smell": {
+"p": "words/pack-14.txt",
+"n": "452"
+},
+"Taste food": {
+"p": "words/pack-14.txt",
+"n": "453"
+},
+"Live": {
+"p": "words/pack-14.txt",
+"n": "454"
+},
+"Die": {
+"p": "words/pack-14.txt",
+"n": "455"
+},
+"Born": {
+"p": "words/pack-14.txt",
+"n": "456"
+},
+"Grow": {
+"p": "words/pack-14.txt",
+"n": "457"
+},
+"Cut": {
+"p": "words/pack-14.txt",
+"n": "458"
+},
+"Break": {
+"p": "words/pack-14.txt",
+"n": "459"
+},
+"Fix": {
+"p": "words/pack-14.txt",
+"n": "460"
+},
+"Build": {
+"p": "words/pack-14.txt",
+"n": "461"
+},
+"Wash": {
+"p": "words/pack-14.txt",
+"n": "462"
+},
+"Drive": {
+"p": "words/pack-14.txt",
+"n": "463"
+},
+"Fly": {
+"p": "words/pack-14.txt",
+"n": "464"
+},
+"Swim": {
+"p": "words/pack-14.txt",
+"n": "465"
+},
+"Jump": {
+"p": "words/pack-14.txt",
+"n": "466"
+},
+"Climb": {
+"p": "words/pack-14.txt",
+"n": "467"
+},
+"Fall": {
+"p": "words/pack-14.txt",
+"n": "468"
+},
+"Push": {
+"p": "words/pack-14.txt",
+"n": "469"
+},
+"Pull": {
+"p": "words/pack-14.txt",
+"n": "470"
+},
+"Carry": {
+"p": "words/pack-14.txt",
+"n": "471"
+},
+"Throw": {
+"p": "words/pack-14.txt",
+"n": "472"
+},
+"Catch": {
+"p": "words/pack-14.txt",
+"n": "473"
+},
+"Hit": {
+"p": "words/pack-14.txt",
+"n": "474"
+},
+"Kick": {
+"p": "words/pack-14.txt",
+"n": "475"
+},
+"Cry": {
+"p": "words/pack-14.txt",
+"n": "476"
+},
+"Laugh": {
+"p": "words/pack-14.txt",
+"n": "477"
+},
+"Smile": {
+"p": "words/pack-14.txt",
+"n": "478"
+},
+"Shout": {
+"p": "words/pack-14.txt",
+"n": "479"
+},
+"Win game": {
+"p": "words/pack-14.txt",
+"n": "480"
+},
+"Pay": {
+"p": "words/pack-15.txt",
+"n": "481"
+},
+"Save money": {
+"p": "words/pack-15.txt",
+"n": "482"
+},
+"Spend": {
+"p": "words/pack-15.txt",
+"n": "483"
+},
+"Borrow": {
+"p": "words/pack-15.txt",
+"n": "484"
+},
+"Lend": {
+"p": "words/pack-15.txt",
+"n": "485"
+},
+"Choose": {
+"p": "words/pack-15.txt",
+"n": "486"
+},
+"Decide": {
+"p": "words/pack-15.txt",
+"n": "487"
+},
+"Agree": {
+"p": "words/pack-15.txt",
+"n": "488"
+},
+"Refuse": {
+"p": "words/pack-15.txt",
+"n": "489"
+},
+"Allow": {
+"p": "words/pack-15.txt",
+"n": "490"
+},
+"Prevent": {
+"p": "words/pack-15.txt",
+"n": "491"
+},
+"Tall": {
+"p": "words/pack-15.txt",
+"n": "492"
+},
+"Fat": {
+"p": "words/pack-15.txt",
+"n": "493"
+},
+"Thin": {
+"p": "words/pack-15.txt",
+"n": "494"
+},
+"Young": {
+"p": "words/pack-15.txt",
+"n": "495"
+},
+"Rich": {
+"p": "words/pack-15.txt",
+"n": "496"
+},
+"Poor": {
+"p": "words/pack-15.txt",
+"n": "497"
+},
+"Busy": {
+"p": "words/pack-15.txt",
+"n": "498"
+},
+"Free": {
+"p": "words/pack-15.txt",
+"n": "499"
+},
+"Ready": {
+"p": "words/pack-15.txt",
+"n": "500"
+},
+"Sure": {
+"p": "words/pack-15.txt",
+"n": "501"
+},
+"Right": {
+"p": "words/pack-15.txt",
+"n": "502"
+},
+"Wrong": {
+"p": "words/pack-15.txt",
+"n": "503"
+},
+"Same": {
+"p": "words/pack-15.txt",
+"n": "504"
+},
+"Different": {
+"p": "words/pack-15.txt",
+"n": "505"
+},
+"Full cup": {
+"p": "words/pack-15.txt",
+"n": "506"
+},
+"Empty": {
+"p": "words/pack-15.txt",
+"n": "507"
+},
+"Heavy": {
+"p": "words/pack-15.txt",
+"n": "508"
+},
+"Light": {
+"p": "words/pack-15.txt",
+"n": "509"
+},
+"Soft": {
+"p": "words/pack-15.txt",
+"n": "510"
+},
+"Hard thing": {
+"p": "words/pack-15.txt",
+"n": "511"
+},
+"Sharp": {
+"p": "words/pack-15.txt",
+"n": "512"
+},
+"Wet": {
+"p": "words/pack-15.txt",
+"n": "513"
+},
+"Dry": {
+"p": "words/pack-15.txt",
+"n": "514"
+},
+"Deep": {
+"p": "words/pack-15.txt",
+"n": "515"
+},
+"Wide": {
+"p": "words/pack-16.txt",
+"n": "516"
+},
+"Narrow": {
+"p": "words/pack-16.txt",
+"n": "517"
+},
+"Safe": {
+"p": "words/pack-16.txt",
+"n": "518"
+},
+"Dangerous": {
+"p": "words/pack-16.txt",
+"n": "519"
+},
+"Famous": {
+"p": "words/pack-16.txt",
+"n": "520"
+},
+"Important": {
+"p": "words/pack-16.txt",
+"n": "521"
+},
+"Interesting": {
+"p": "words/pack-16.txt",
+"n": "522"
+},
+"Boring": {
+"p": "words/pack-16.txt",
+"n": "523"
+},
+"Expensive": {
+"p": "words/pack-16.txt",
+"n": "524"
+},
+"Cheap": {
+"p": "words/pack-16.txt",
+"n": "525"
+},
+"Fresh fruit": {
+"p": "words/pack-16.txt",
+"n": "526"
+},
+"Angry": {
+"p": "words/pack-16.txt",
+"n": "527"
+},
+"Afraid": {
+"p": "words/pack-16.txt",
+"n": "528"
+},
+"Worried": {
+"p": "words/pack-16.txt",
+"n": "529"
+},
+"Surprised": {
+"p": "words/pack-16.txt",
+"n": "530"
+},
+"Proud": {
+"p": "words/pack-16.txt",
+"n": "531"
+},
+"Shy": {
+"p": "words/pack-16.txt",
+"n": "532"
+},
+"Tired": {
+"p": "words/pack-16.txt",
+"n": "533"
+},
+"Sleepy": {
+"p": "words/pack-16.txt",
+"n": "534"
+},
+"Sick": {
+"p": "words/pack-16.txt",
+"n": "535"
+},
+"Healthy": {
+"p": "words/pack-16.txt",
+"n": "536"
+},
+"Calm": {
+"p": "words/pack-16.txt",
+"n": "537"
+},
+"Nervous": {
+"p": "words/pack-16.txt",
+"n": "538"
+},
+"Excited": {
+"p": "words/pack-16.txt",
+"n": "539"
+},
+"Bored": {
+"p": "words/pack-16.txt",
+"n": "540"
+},
+"Lonely": {
+"p": "words/pack-16.txt",
+"n": "541"
+},
+"Confused": {
+"p": "words/pack-16.txt",
+"n": "542"
+},
+"Comfortable": {
+"p": "words/pack-16.txt",
+"n": "543"
+},
+"Pain": {
+"p": "words/pack-16.txt",
+"n": "544"
+},
+"Happiness": {
+"p": "words/pack-16.txt",
+"n": "545"
+},
+"Sadness": {
+"p": "words/pack-16.txt",
+"n": "546"
+},
+"Love feeling": {
+"p": "words/pack-17.txt",
+"n": "547"
+},
+"Hate": {
+"p": "words/pack-17.txt",
+"n": "548"
+},
+"Hope": {
+"p": "words/pack-17.txt",
+"n": "549"
+},
+"Wish": {
+"p": "words/pack-17.txt",
+"n": "550"
+},
+"Luck": {
+"p": "words/pack-17.txt",
+"n": "551"
+},
+"Lucky": {
+"p": "words/pack-17.txt",
+"n": "552"
+},
+"Hungry feeling": {
+"p": "words/pack-17.txt",
+"n": "553"
+},
+"Thirst": {
+"p": "words/pack-17.txt",
+"n": "554"
+},
+"Hot weather": {
+"p": "words/pack-17.txt",
+"n": "555"
+},
+"Cold weather": {
+"p": "words/pack-17.txt",
+"n": "556"
+},
+"Sofa": {
+"p": "words/pack-17.txt",
+"n": "557"
+},
+"Curtain": {
+"p": "words/pack-17.txt",
+"n": "558"
+},
+"Carpet": {
+"p": "words/pack-17.txt",
+"n": "559"
+},
+"Mirror": {
+"p": "words/pack-17.txt",
+"n": "560"
+},
+"Lamp": {
+"p": "words/pack-17.txt",
+"n": "561"
+},
+"Clock": {
+"p": "words/pack-17.txt",
+"n": "562"
+},
+"Television": {
+"p": "words/pack-17.txt",
+"n": "563"
+},
+"Fridge": {
+"p": "words/pack-17.txt",
+"n": "564"
+},
+"Oven": {
+"p": "words/pack-17.txt",
+"n": "565"
+},
+"Stove": {
+"p": "words/pack-17.txt",
+"n": "566"
+},
+"Washing machine": {
+"p": "words/pack-17.txt",
+"n": "567"
+},
+"Air conditioner": {
+"p": "words/pack-17.txt",
+"n": "568"
+},
+"Plate": {
+"p": "words/pack-17.txt",
+"n": "569"
+},
+"Cup": {
+"p": "words/pack-17.txt",
+"n": "570"
+},
+"Glass": {
+"p": "words/pack-17.txt",
+"n": "571"
+},
+"Spoon": {
+"p": "words/pack-17.txt",
+"n": "572"
+},
+"Fork": {
+"p": "words/pack-17.txt",
+"n": "573"
+},
+"Knife": {
+"p": "words/pack-17.txt",
+"n": "574"
+},
+"Pot": {
+"p": "words/pack-17.txt",
+"n": "575"
+},
+"Pan": {
+"p": "words/pack-17.txt",
+"n": "576"
+},
+"Bottle": {
+"p": "words/pack-17.txt",
+"n": "577"
+},
+"Towel": {
+"p": "words/pack-17.txt",
+"n": "578"
+},
+"Soap": {
+"p": "words/pack-17.txt",
+"n": "579"
+},
+"Toothbrush": {
+"p": "words/pack-18.txt",
+"n": "580"
+},
+"Toothpaste": {
+"p": "words/pack-18.txt",
+"n": "581"
+},
+"Shampoo": {
+"p": "words/pack-18.txt",
+"n": "582"
+},
+"Broom": {
+"p": "words/pack-18.txt",
+"n": "583"
+},
+"Bucket": {
+"p": "words/pack-18.txt",
+"n": "584"
+},
+"Rope": {
+"p": "words/pack-18.txt",
+"n": "585"
+},
+"Travel": {
+"p": "words/pack-18.txt",
+"n": "586"
+},
+"Trip": {
+"p": "words/pack-18.txt",
+"n": "587"
+},
+"Journey": {
+"p": "words/pack-18.txt",
+"n": "588"
+},
+"Passport": {
+"p": "words/pack-18.txt",
+"n": "589"
+},
+"Visa": {
+"p": "words/pack-18.txt",
+"n": "590"
+},
+"Suitcase": {
+"p": "words/pack-18.txt",
+"n": "591"
+},
+"Map": {
+"p": "words/pack-18.txt",
+"n": "592"
+},
+"Tourist": {
+"p": "words/pack-18.txt",
+"n": "593"
+},
+"Guide": {
+"p": "words/pack-18.txt",
+"n": "594"
+},
+"Ticket office": {
+"p": "words/pack-18.txt",
+"n": "595"
+},
+"Platform": {
+"p": "words/pack-18.txt",
+"n": "596"
+},
+"Passenger": {
+"p": "words/pack-18.txt",
+"n": "597"
+},
+"Seat": {
+"p": "words/pack-18.txt",
+"n": "598"
+},
+"Window seat": {
+"p": "words/pack-18.txt",
+"n": "599"
+},
+"Luggage": {
+"p": "words/pack-18.txt",
+"n": "600"
+},
+"Delay": {
+"p": "words/pack-18.txt",
+"n": "601"
+},
+"Arrive": {
+"p": "words/pack-18.txt",
+"n": "602"
+},
+"Leave": {
+"p": "words/pack-18.txt",
+"n": "603"
+},
+"Stay": {
+"p": "words/pack-18.txt",
+"n": "604"
+},
+"Visit": {
+"p": "words/pack-18.txt",
+"n": "605"
+},
+"Beach holiday": {
+"p": "words/pack-18.txt",
+"n": "606"
+},
+"Mountain trip": {
+"p": "words/pack-18.txt",
+"n": "607"
+},
+"Ancient": {
+"p": "words/pack-18.txt",
+"n": "608"
+},
+"Temple": {
+"p": "words/pack-18.txt",
+"n": "609"
+},
+"Statue": {
+"p": "words/pack-18.txt",
+"n": "610"
+},
+"Pyramid": {
+"p": "words/pack-18.txt",
+"n": "611"
+},
+"Ticket price": {
+"p": "words/pack-19.txt",
+"n": "612"
+},
+"One way": {
+"p": "words/pack-19.txt",
+"n": "613"
+},
+"Round trip": {
+"p": "words/pack-19.txt",
+"n": "614"
+},
+"Reservation": {
+"p": "words/pack-19.txt",
+"n": "615"
+},
+"Money": {
+"p": "words/pack-19.txt",
+"n": "616"
+},
+"Price": {
+"p": "words/pack-19.txt",
+"n": "617"
+},
+"Pound": {
+"p": "words/pack-19.txt",
+"n": "618"
+},
+"Coin": {
+"p": "words/pack-19.txt",
+"n": "619"
+},
+"Wallet": {
+"p": "words/pack-19.txt",
+"n": "620"
+},
+"Cash": {
+"p": "words/pack-19.txt",
+"n": "621"
+},
+"Card": {
+"p": "words/pack-19.txt",
+"n": "622"
+},
+"Change": {
+"p": "words/pack-19.txt",
+"n": "623"
+},
+"Receipt": {
+"p": "words/pack-19.txt",
+"n": "624"
+},
+"Bill": {
+"p": "words/pack-19.txt",
+"n": "625"
+},
+"Discount": {
+"p": "words/pack-19.txt",
+"n": "626"
+},
+"Sale": {
+"p": "words/pack-19.txt",
+"n": "627"
+},
+"Size": {
+"p": "words/pack-19.txt",
+"n": "628"
+},
+"Try on": {
+"p": "words/pack-19.txt",
+"n": "629"
+},
+"Fits": {
+"p": "words/pack-19.txt",
+"n": "630"
+},
+"Too big": {
+"p": "words/pack-19.txt",
+"n": "631"
+},
+"Too small": {
+"p": "words/pack-19.txt",
+"n": "632"
+},
+"Colour choice": {
+"p": "words/pack-19.txt",
+"n": "633"
+},
+"Quality": {
+"p": "words/pack-19.txt",
+"n": "634"
+},
+"Brand": {
+"p": "words/pack-19.txt",
+"n": "635"
+},
+"Customer": {
+"p": "words/pack-19.txt",
+"n": "636"
+},
+"Seller": {
+"p": "words/pack-19.txt",
+"n": "637"
+},
+"Bargain": {
+"p": "words/pack-19.txt",
+"n": "638"
+},
+"Free gift": {
+"p": "words/pack-19.txt",
+"n": "639"
+},
+"Expensive price": {
+"p": "words/pack-19.txt",
+"n": "640"
+},
+"Reasonable": {
+"p": "words/pack-19.txt",
+"n": "641"
+},
+"Total": {
+"p": "words/pack-19.txt",
+"n": "642"
+},
+"Pay cash": {
+"p": "words/pack-20.txt",
+"n": "643"
+},
+"Headache": {
+"p": "words/pack-20.txt",
+"n": "644"
+},
+"Fever": {
+"p": "words/pack-20.txt",
+"n": "645"
+},
+"Cough": {
+"p": "words/pack-20.txt",
+"n": "646"
+},
+"Cold illness": {
+"p": "words/pack-20.txt",
+"n": "647"
+},
+"Flu": {
+"p": "words/pack-20.txt",
+"n": "648"
+},
+"Toothache": {
+"p": "words/pack-20.txt",
+"n": "649"
+},
+"Stomachache": {
+"p": "words/pack-20.txt",
+"n": "650"
+},
+"Backache": {
+"p": "words/pack-20.txt",
+"n": "651"
+},
+"Medicine": {
+"p": "words/pack-20.txt",
+"n": "652"
+},
+"Tablet pill": {
+"p": "words/pack-20.txt",
+"n": "653"
+},
+"Syrup": {
+"p": "words/pack-20.txt",
+"n": "654"
+},
+"Injection": {
+"p": "words/pack-20.txt",
+"n": "655"
+},
+"Bandage": {
+"p": "words/pack-20.txt",
+"n": "656"
+},
+"Blood": {
+"p": "words/pack-20.txt",
+"n": "657"
+},
+"Pressure": {
+"p": "words/pack-20.txt",
+"n": "658"
+},
+"Sugar level": {
+"p": "words/pack-20.txt",
+"n": "659"
+},
+"Temperature": {
+"p": "words/pack-20.txt",
+"n": "660"
+},
+"Pain killer": {
+"p": "words/pack-20.txt",
+"n": "661"
+},
+"Antibiotic": {
+"p": "words/pack-20.txt",
+"n": "662"
+},
+"Pharmacy shop": {
+"p": "words/pack-20.txt",
+"n": "663"
+},
+"Clinic": {
+"p": "words/pack-20.txt",
+"n": "664"
+},
+"Emergency": {
+"p": "words/pack-20.txt",
+"n": "665"
+},
+"Ambulance": {
+"p": "words/pack-20.txt",
+"n": "666"
+},
+"Operation": {
+"p": "words/pack-20.txt",
+"n": "667"
+},
+"Rest": {
+"p": "words/pack-20.txt",
+"n": "668"
+},
+"Recover": {
+"p": "words/pack-20.txt",
+"n": "669"
+},
+"Healthy food": {
+"p": "words/pack-20.txt",
+"n": "670"
+},
+"Vitamins": {
+"p": "words/pack-20.txt",
+"n": "671"
+},
+"Allergy": {
+"p": "words/pack-21.txt",
+"n": "672"
+},
+"Wound": {
+"p": "words/pack-21.txt",
+"n": "673"
+},
+"Donkey": {
+"p": "words/pack-21.txt",
+"n": "674"
+},
+"Fox": {
+"p": "words/pack-21.txt",
+"n": "675"
+},
+"Wolf": {
+"p": "words/pack-21.txt",
+"n": "676"
+},
+"Deer": {
+"p": "words/pack-21.txt",
+"n": "677"
+},
+"Frog": {
+"p": "words/pack-21.txt",
+"n": "678"
+},
+"Turtle": {
+"p": "words/pack-21.txt",
+"n": "679"
+},
+"Crocodile": {
+"p": "words/pack-21.txt",
+"n": "680"
+},
+"Shark": {
+"p": "words/pack-21.txt",
+"n": "681"
+},
+"Whale": {
+"p": "words/pack-21.txt",
+"n": "682"
+},
+"Fish sea": {
+"p": "words/pack-21.txt",
+"n": "683"
+},
+"Octopus": {
+"p": "words/pack-21.txt",
+"n": "684"
+},
+"Butterfly": {
+"p": "words/pack-21.txt",
+"n": "685"
+},
+"Bee": {
+"p": "words/pack-21.txt",
+"n": "686"
+},
+"Ant": {
+"p": "words/pack-21.txt",
+"n": "687"
+},
+"Spider": {
+"p": "words/pack-21.txt",
+"n": "688"
+},
+"Mosquito": {
+"p": "words/pack-21.txt",
+"n": "689"
+},
+"Fly insect": {
+"p": "words/pack-21.txt",
+"n": "690"
+},
+"Chicken bird": {
+"p": "words/pack-21.txt",
+"n": "691"
+},
+"Rooster": {
+"p": "words/pack-21.txt",
+"n": "692"
+},
+"Pigeon": {
+"p": "words/pack-21.txt",
+"n": "693"
+},
+"Eagle": {
+"p": "words/pack-21.txt",
+"n": "694"
+},
+"Owl": {
+"p": "words/pack-21.txt",
+"n": "695"
+},
+"Parrot": {
+"p": "words/pack-21.txt",
+"n": "696"
+},
+"Leaf": {
+"p": "words/pack-21.txt",
+"n": "697"
+},
+"Root": {
+"p": "words/pack-21.txt",
+"n": "698"
+},
+"Branch": {
+"p": "words/pack-21.txt",
+"n": "699"
+},
+"Sand": {
+"p": "words/pack-21.txt",
+"n": "700"
+},
+"Wave": {
+"p": "words/pack-21.txt",
+"n": "701"
+},
+"Island": {
+"p": "words/pack-22.txt",
+"n": "702"
+},
+"Actor": {
+"p": "words/pack-22.txt",
+"n": "703"
+},
+"Singer": {
+"p": "words/pack-22.txt",
+"n": "704"
+},
+"Artist": {
+"p": "words/pack-22.txt",
+"n": "705"
+},
+"Writer": {
+"p": "words/pack-22.txt",
+"n": "706"
+},
+"Journalist": {
+"p": "words/pack-22.txt",
+"n": "707"
+},
+"Photographer": {
+"p": "words/pack-22.txt",
+"n": "708"
+},
+"Electrician": {
+"p": "words/pack-22.txt",
+"n": "709"
+},
+"Plumber": {
+"p": "words/pack-22.txt",
+"n": "710"
+},
+"Mechanic": {
+"p": "words/pack-22.txt",
+"n": "711"
+},
+"Pilot": {
+"p": "words/pack-22.txt",
+"n": "712"
+},
+"Sailor": {
+"p": "words/pack-22.txt",
+"n": "713"
+},
+"Guard": {
+"p": "words/pack-22.txt",
+"n": "714"
+},
+"Cleaner": {
+"p": "words/pack-22.txt",
+"n": "715"
+},
+"Delivery man": {
+"p": "words/pack-22.txt",
+"n": "716"
+},
+"Cashier": {
+"p": "words/pack-22.txt",
+"n": "717"
+},
+"Manager": {
+"p": "words/pack-22.txt",
+"n": "718"
+},
+"Boss": {
+"p": "words/pack-22.txt",
+"n": "719"
+},
+"Employee": {
+"p": "words/pack-22.txt",
+"n": "720"
+},
+"Lawyer": {
+"p": "words/pack-22.txt",
+"n": "721"
+},
+"Translator": {
+"p": "words/pack-22.txt",
+"n": "722"
+},
+"Designer": {
+"p": "words/pack-22.txt",
+"n": "723"
+},
+"Programmer": {
+"p": "words/pack-22.txt",
+"n": "724"
+},
+"Scientist": {
+"p": "words/pack-22.txt",
+"n": "725"
+},
+"Professor": {
+"p": "words/pack-22.txt",
+"n": "726"
+},
+"Coach sport": {
+"p": "words/pack-22.txt",
+"n": "727"
+},
+"Businessman": {
+"p": "words/pack-22.txt",
+"n": "728"
+},
+"Shopkeeper": {
+"p": "words/pack-22.txt",
+"n": "729"
+},
+"Fisherman": {
+"p": "words/pack-22.txt",
+"n": "730"
+},
+"University": {
+"p": "words/pack-22.txt",
+"n": "731"
+},
+"College": {
+"p": "words/pack-23.txt",
+"n": "732"
+},
+"Subject": {
+"p": "words/pack-23.txt",
+"n": "733"
+},
+"Science": {
+"p": "words/pack-23.txt",
+"n": "734"
+},
+"Mathematics": {
+"p": "words/pack-23.txt",
+"n": "735"
+},
+"History": {
+"p": "words/pack-23.txt",
+"n": "736"
+},
+"Geography": {
+"p": "words/pack-23.txt",
+"n": "737"
+},
+"English subject": {
+"p": "words/pack-23.txt",
+"n": "738"
+},
+"Arabic subject": {
+"p": "words/pack-23.txt",
+"n": "739"
+},
+"Art lesson": {
+"p": "words/pack-23.txt",
+"n": "740"
+},
+"Sport lesson": {
+"p": "words/pack-23.txt",
+"n": "741"
+},
+"Library school": {
+"p": "words/pack-23.txt",
+"n": "742"
+},
+"Playground": {
+"p": "words/pack-23.txt",
+"n": "743"
+},
+"Uniform": {
+"p": "words/pack-23.txt",
+"n": "744"
+},
+"Bag school": {
+"p": "words/pack-23.txt",
+"n": "745"
+},
+"Eraser": {
+"p": "words/pack-23.txt",
+"n": "746"
+},
+"Sharpener": {
+"p": "words/pack-23.txt",
+"n": "747"
+},
+"Board": {
+"p": "words/pack-23.txt",
+"n": "748"
+},
+"Chalk": {
+"p": "words/pack-23.txt",
+"n": "749"
+},
+"Marker": {
+"p": "words/pack-23.txt",
+"n": "750"
+},
+"Page": {
+"p": "words/pack-23.txt",
+"n": "751"
+},
+"Line": {
+"p": "words/pack-23.txt",
+"n": "752"
+},
+"Word study": {
+"p": "words/pack-23.txt",
+"n": "753"
+},
+"Letter study": {
+"p": "words/pack-23.txt",
+"n": "754"
+},
+"Degree": {
+"p": "words/pack-23.txt",
+"n": "755"
+},
+"Success": {
+"p": "words/pack-23.txt",
+"n": "756"
+},
+"Fail": {
+"p": "words/pack-23.txt",
+"n": "757"
+},
+"Certificate": {
+"p": "words/pack-23.txt",
+"n": "758"
+},
+"In": {
+"p": "words/pack-23.txt",
+"n": "759"
+},
+"On": {
+"p": "words/pack-23.txt",
+"n": "760"
+},
+"At": {
+"p": "words/pack-23.txt",
+"n": "761"
+},
+"Under": {
+"p": "words/pack-24.txt",
+"n": "762"
+},
+"Above": {
+"p": "words/pack-24.txt",
+"n": "763"
+},
+"Behind": {
+"p": "words/pack-24.txt",
+"n": "764"
+},
+"In front of": {
+"p": "words/pack-24.txt",
+"n": "765"
+},
+"Between": {
+"p": "words/pack-24.txt",
+"n": "766"
+},
+"Next to": {
+"p": "words/pack-24.txt",
+"n": "767"
+},
+"Near": {
+"p": "words/pack-24.txt",
+"n": "768"
+},
+"Far from": {
+"p": "words/pack-24.txt",
+"n": "769"
+},
+"Inside": {
+"p": "words/pack-24.txt",
+"n": "770"
+},
+"Outside": {
+"p": "words/pack-24.txt",
+"n": "771"
+},
+"With": {
+"p": "words/pack-24.txt",
+"n": "772"
+},
+"Without": {
+"p": "words/pack-24.txt",
+"n": "773"
+},
+"For": {
+"p": "words/pack-24.txt",
+"n": "774"
+},
+"From": {
+"p": "words/pack-24.txt",
+"n": "775"
+},
+"To": {
+"p": "words/pack-24.txt",
+"n": "776"
+},
+"Before": {
+"p": "words/pack-24.txt",
+"n": "777"
+},
+"After": {
+"p": "words/pack-24.txt",
+"n": "778"
+},
+"During": {
+"p": "words/pack-24.txt",
+"n": "779"
+},
+"Until": {
+"p": "words/pack-24.txt",
+"n": "780"
+},
+"Since": {
+"p": "words/pack-24.txt",
+"n": "781"
+},
+"About": {
+"p": "words/pack-24.txt",
+"n": "782"
+},
+"And": {
+"p": "words/pack-24.txt",
+"n": "783"
+},
+"But": {
+"p": "words/pack-24.txt",
+"n": "784"
+},
+"Or": {
+"p": "words/pack-24.txt",
+"n": "785"
+},
+"Because": {
+"p": "words/pack-24.txt",
+"n": "786"
+},
+"So": {
+"p": "words/pack-24.txt",
+"n": "787"
+},
+"If": {
+"p": "words/pack-24.txt",
+"n": "788"
+},
+"What": {
+"p": "words/pack-24.txt",
+"n": "789"
+},
+"Where": {
+"p": "words/pack-24.txt",
+"n": "790"
+},
+"When": {
+"p": "words/pack-24.txt",
+"n": "791"
+},
+"Why": {
+"p": "words/pack-24.txt",
+"n": "792"
+},
+"Who": {
+"p": "words/pack-24.txt",
+"n": "793"
+},
+"How": {
+"p": "words/pack-24.txt",
+"n": "794"
+},
+"Which": {
+"p": "words/pack-24.txt",
+"n": "795"
+},
+"Whose": {
+"p": "words/pack-25.txt",
+"n": "796"
+},
+"Question mark": {
+"p": "words/pack-25.txt",
+"n": "797"
+},
+"Answer me": {
+"p": "words/pack-25.txt",
+"n": "798"
+},
+"Really": {
+"p": "words/pack-25.txt",
+"n": "799"
+},
+"Maybe": {
+"p": "words/pack-25.txt",
+"n": "800"
+},
+"Sure question": {
+"p": "words/pack-25.txt",
+"n": "801"
+},
+"Again": {
+"p": "words/pack-25.txt",
+"n": "802"
+},
+"Please repeat": {
+"p": "words/pack-25.txt",
+"n": "803"
+},
+"Slowly": {
+"p": "words/pack-25.txt",
+"n": "804"
+},
+"Loudly": {
+"p": "words/pack-25.txt",
+"n": "805"
+},
+"Together": {
+"p": "words/pack-25.txt",
+"n": "806"
+},
+"Alone": {
+"p": "words/pack-25.txt",
+"n": "807"
+},
+"Always": {
+"p": "words/pack-25.txt",
+"n": "808"
+},
+"Usually": {
+"p": "words/pack-25.txt",
+"n": "809"
+},
+"Sometimes": {
+"p": "words/pack-25.txt",
+"n": "810"
+},
+"Never": {
+"p": "words/pack-25.txt",
+"n": "811"
+},
+"Often": {
+"p": "words/pack-25.txt",
+"n": "812"
+},
+"Circle": {
+"p": "words/pack-25.txt",
+"n": "813"
+},
+"Square shape": {
+"p": "words/pack-25.txt",
+"n": "814"
+},
+"Triangle": {
+"p": "words/pack-25.txt",
+"n": "815"
+},
+"Rectangle": {
+"p": "words/pack-25.txt",
+"n": "816"
+},
+"Star shape": {
+"p": "words/pack-25.txt",
+"n": "817"
+},
+"Heart shape": {
+"p": "words/pack-25.txt",
+"n": "818"
+},
+"Line shape": {
+"p": "words/pack-25.txt",
+"n": "819"
+},
+"Point": {
+"p": "words/pack-25.txt",
+"n": "820"
+},
+"Meter": {
+"p": "words/pack-25.txt",
+"n": "821"
+},
+"Kilo": {
+"p": "words/pack-25.txt",
+"n": "822"
+},
+"Liter": {
+"p": "words/pack-25.txt",
+"n": "823"
+},
+"Gram": {
+"p": "words/pack-25.txt",
+"n": "824"
+},
+"Centimeter": {
+"p": "words/pack-25.txt",
+"n": "825"
+},
+"Kilometer": {
+"p": "words/pack-25.txt",
+"n": "826"
+},
+"Weight": {
+"p": "words/pack-26.txt",
+"n": "827"
+},
+"Height": {
+"p": "words/pack-26.txt",
+"n": "828"
+},
+"Width": {
+"p": "words/pack-26.txt",
+"n": "829"
+},
+"Size big": {
+"p": "words/pack-26.txt",
+"n": "830"
+},
+"Half kilo": {
+"p": "words/pack-26.txt",
+"n": "831"
+},
+"Quarter": {
+"p": "words/pack-26.txt",
+"n": "832"
+},
+"Piece": {
+"p": "words/pack-26.txt",
+"n": "833"
+},
+"Box size": {
+"p": "words/pack-26.txt",
+"n": "834"
+},
+"Bottle size": {
+"p": "words/pack-26.txt",
+"n": "835"
+},
+"Bag size": {
+"p": "words/pack-26.txt",
+"n": "836"
+},
+"Skirt": {
+"p": "words/pack-26.txt",
+"n": "837"
+},
+"Blouse": {
+"p": "words/pack-26.txt",
+"n": "838"
+},
+"Suit": {
+"p": "words/pack-26.txt",
+"n": "839"
+},
+"Tie": {
+"p": "words/pack-26.txt",
+"n": "840"
+},
+"Belt": {
+"p": "words/pack-26.txt",
+"n": "841"
+},
+"Button": {
+"p": "words/pack-26.txt",
+"n": "842"
+},
+"Pocket": {
+"p": "words/pack-26.txt",
+"n": "843"
+},
+"Zipper": {
+"p": "words/pack-26.txt",
+"n": "844"
+},
+"Underwear": {
+"p": "words/pack-26.txt",
+"n": "845"
+},
+"Pajamas": {
+"p": "words/pack-26.txt",
+"n": "846"
+},
+"Slippers": {
+"p": "words/pack-26.txt",
+"n": "847"
+},
+"Sandals": {
+"p": "words/pack-26.txt",
+"n": "848"
+},
+"Boots": {
+"p": "words/pack-26.txt",
+"n": "849"
+},
+"Ring": {
+"p": "words/pack-26.txt",
+"n": "850"
+},
+"Necklace": {
+"p": "words/pack-26.txt",
+"n": "851"
+},
+"Earrings": {
+"p": "words/pack-26.txt",
+"n": "852"
+},
+"Bracelet": {
+"p": "words/pack-26.txt",
+"n": "853"
+},
+"Perfume": {
+"p": "words/pack-26.txt",
+"n": "854"
+},
+"Makeup": {
+"p": "words/pack-26.txt",
+"n": "855"
+},
+"Cotton": {
+"p": "words/pack-26.txt",
+"n": "856"
+},
+"Wool": {
+"p": "words/pack-26.txt",
+"n": "857"
+},
+"Leather": {
+"p": "words/pack-26.txt",
+"n": "858"
+},
+"Silk": {
+"p": "words/pack-26.txt",
+"n": "859"
+},
+"Denim": {
+"p": "words/pack-27.txt",
+"n": "860"
+},
+"Job": {
+"p": "words/pack-27.txt",
+"n": "861"
+},
+"Workplace": {
+"p": "words/pack-27.txt",
+"n": "862"
+},
+"Meeting": {
+"p": "words/pack-27.txt",
+"n": "863"
+},
+"Project": {
+"p": "words/pack-27.txt",
+"n": "864"
+},
+"Company": {
+"p": "words/pack-27.txt",
+"n": "865"
+},
+"Factory work": {
+"p": "words/pack-27.txt",
+"n": "866"
+},
+"Salary": {
+"p": "words/pack-27.txt",
+"n": "867"
+},
+"Bonus": {
+"p": "words/pack-27.txt",
+"n": "868"
+},
+"Holiday work": {
+"p": "words/pack-27.txt",
+"n": "869"
+},
+"Day off": {
+"p": "words/pack-27.txt",
+"n": "870"
+},
+"Shift": {
+"p": "words/pack-27.txt",
+"n": "871"
+},
+"Overtime": {
+"p": "words/pack-27.txt",
+"n": "872"
+},
+"Contract": {
+"p": "words/pack-27.txt",
+"n": "873"
+},
+"Signature": {
+"p": "words/pack-27.txt",
+"n": "874"
+},
+"Paper": {
+"p": "words/pack-27.txt",
+"n": "875"
+},
+"File": {
+"p": "words/pack-27.txt",
+"n": "876"
+},
+"Folder": {
+"p": "words/pack-27.txt",
+"n": "877"
+},
+"Stamp": {
+"p": "words/pack-27.txt",
+"n": "878"
+},
+"Envelope": {
+"p": "words/pack-27.txt",
+"n": "879"
+},
+"Report": {
+"p": "words/pack-27.txt",
+"n": "880"
+},
+"Plan": {
+"p": "words/pack-27.txt",
+"n": "881"
+},
+"Idea": {
+"p": "words/pack-27.txt",
+"n": "882"
+},
+"Problem": {
+"p": "words/pack-27.txt",
+"n": "883"
+},
+"Solution": {
+"p": "words/pack-27.txt",
+"n": "884"
+},
+"Success work": {
+"p": "words/pack-27.txt",
+"n": "885"
+},
+"Teamwork": {
+"p": "words/pack-27.txt",
+"n": "886"
+},
+"Customer service": {
+"p": "words/pack-27.txt",
+"n": "887"
+},
+"Appointment": {
+"p": "words/pack-27.txt",
+"n": "888"
+},
+"Kind": {
+"p": "words/pack-27.txt",
+"n": "889"
+},
+"Polite": {
+"p": "words/pack-28.txt",
+"n": "890"
+},
+"Rude": {
+"p": "words/pack-28.txt",
+"n": "891"
+},
+"Honest": {
+"p": "words/pack-28.txt",
+"n": "892"
+},
+"Liar": {
+"p": "words/pack-28.txt",
+"n": "893"
+},
+"Brave": {
+"p": "words/pack-28.txt",
+"n": "894"
+},
+"Coward": {
+"p": "words/pack-28.txt",
+"n": "895"
+},
+"Smart": {
+"p": "words/pack-28.txt",
+"n": "896"
+},
+"Clever": {
+"p": "words/pack-28.txt",
+"n": "897"
+},
+"Stupid": {
+"p": "words/pack-28.txt",
+"n": "898"
+},
+"Funny": {
+"p": "words/pack-28.txt",
+"n": "899"
+},
+"Serious": {
+"p": "words/pack-28.txt",
+"n": "900"
+},
+"Active": {
+"p": "words/pack-28.txt",
+"n": "901"
+},
+"Lazy": {
+"p": "words/pack-28.txt",
+"n": "902"
+},
+"Generous": {
+"p": "words/pack-28.txt",
+"n": "903"
+},
+"Stingy": {
+"p": "words/pack-28.txt",
+"n": "904"
+},
+"Patient": {
+"p": "words/pack-28.txt",
+"n": "905"
+},
+"Nervous person": {
+"p": "words/pack-28.txt",
+"n": "906"
+},
+"Calm person": {
+"p": "words/pack-28.txt",
+"n": "907"
+},
+"Friendly": {
+"p": "words/pack-28.txt",
+"n": "908"
+},
+"Helpful": {
+"p": "words/pack-28.txt",
+"n": "909"
+},
+"Careful": {
+"p": "words/pack-28.txt",
+"n": "910"
+},
+"Careless": {
+"p": "words/pack-28.txt",
+"n": "911"
+},
+"Strong person": {
+"p": "words/pack-28.txt",
+"n": "912"
+},
+"Weak": {
+"p": "words/pack-28.txt",
+"n": "913"
+},
+"Beautiful person": {
+"p": "words/pack-28.txt",
+"n": "914"
+},
+"Ugly": {
+"p": "words/pack-28.txt",
+"n": "915"
+},
+"Famous person": {
+"p": "words/pack-28.txt",
+"n": "916"
+},
+"Sweep": {
+"p": "words/pack-28.txt",
+"n": "917"
+},
+"Mop": {
+"p": "words/pack-28.txt",
+"n": "918"
+},
+"Dust": {
+"p": "words/pack-28.txt",
+"n": "919"
+},
+"Iron clothes": {
+"p": "words/pack-28.txt",
+"n": "920"
+},
+"Fold": {
+"p": "words/pack-29.txt",
+"n": "921"
+},
+"Hang": {
+"p": "words/pack-29.txt",
+"n": "922"
+},
+"Boil water": {
+"p": "words/pack-29.txt",
+"n": "923"
+},
+"Fry eggs": {
+"p": "words/pack-29.txt",
+"n": "924"
+},
+"Bake": {
+"p": "words/pack-29.txt",
+"n": "925"
+},
+"Mix": {
+"p": "words/pack-29.txt",
+"n": "926"
+},
+"Pour": {
+"p": "words/pack-29.txt",
+"n": "927"
+},
+"Peel": {
+"p": "words/pack-29.txt",
+"n": "928"
+},
+"Chop": {
+"p": "words/pack-29.txt",
+"n": "929"
+},
+"Stir": {
+"p": "words/pack-29.txt",
+"n": "930"
+},
+"Add salt": {
+"p": "words/pack-29.txt",
+"n": "931"
+},
+"Serve": {
+"p": "words/pack-29.txt",
+"n": "932"
+},
+"Lay table": {
+"p": "words/pack-29.txt",
+"n": "933"
+},
+"Clear table": {
+"p": "words/pack-29.txt",
+"n": "934"
+},
+"Wash dishes": {
+"p": "words/pack-29.txt",
+"n": "935"
+},
+"Dry dishes": {
+"p": "words/pack-29.txt",
+"n": "936"
+},
+"Lock door": {
+"p": "words/pack-29.txt",
+"n": "937"
+},
+"Unlock": {
+"p": "words/pack-29.txt",
+"n": "938"
+},
+"Switch on": {
+"p": "words/pack-29.txt",
+"n": "939"
+},
+"Switch off": {
+"p": "words/pack-29.txt",
+"n": "940"
+},
+"Repair": {
+"p": "words/pack-29.txt",
+"n": "941"
+},
+"Paint": {
+"p": "words/pack-29.txt",
+"n": "942"
+},
+"Plant": {
+"p": "words/pack-29.txt",
+"n": "943"
+},
+"Water plants": {
+"p": "words/pack-29.txt",
+"n": "944"
+},
+"Early": {
+"p": "words/pack-29.txt",
+"n": "945"
+},
+"Late": {
+"p": "words/pack-29.txt",
+"n": "946"
+},
+"Now time": {
+"p": "words/pack-29.txt",
+"n": "947"
+},
+"Soon": {
+"p": "words/pack-29.txt",
+"n": "948"
+},
+"Later": {
+"p": "words/pack-29.txt",
+"n": "949"
+},
+"Before noon": {
+"p": "words/pack-30.txt",
+"n": "950"
+},
+"Afternoon": {
+"p": "words/pack-30.txt",
+"n": "951"
+},
+"Evening time": {
+"p": "words/pack-30.txt",
+"n": "952"
+},
+"Midnight": {
+"p": "words/pack-30.txt",
+"n": "953"
+},
+"Sunrise": {
+"p": "words/pack-30.txt",
+"n": "954"
+},
+"Sunset": {
+"p": "words/pack-30.txt",
+"n": "955"
+},
+"Daily": {
+"p": "words/pack-30.txt",
+"n": "956"
+},
+"Weekly": {
+"p": "words/pack-30.txt",
+"n": "957"
+},
+"Monthly": {
+"p": "words/pack-30.txt",
+"n": "958"
+},
+"Yearly": {
+"p": "words/pack-30.txt",
+"n": "959"
+},
+"Second time": {
+"p": "words/pack-30.txt",
+"n": "960"
+},
+"Quarter hour": {
+"p": "words/pack-30.txt",
+"n": "961"
+},
+"Half hour": {
+"p": "words/pack-30.txt",
+"n": "962"
+},
+"On time": {
+"p": "words/pack-30.txt",
+"n": "963"
+},
+"In time": {
+"p": "words/pack-30.txt",
+"n": "964"
+},
+"All day": {
+"p": "words/pack-30.txt",
+"n": "965"
+},
+"All night": {
+"p": "words/pack-30.txt",
+"n": "966"
+},
+"Weekend": {
+"p": "words/pack-30.txt",
+"n": "967"
+},
+"Season": {
+"p": "words/pack-30.txt",
+"n": "968"
+},
+"Thing": {
+"p": "words/pack-30.txt",
+"n": "969"
+},
+"Way": {
+"p": "words/pack-30.txt",
+"n": "970"
+},
+"Day life": {
+"p": "words/pack-30.txt",
+"n": "971"
+},
+"Man": {
+"p": "words/pack-30.txt",
+"n": "972"
+},
+"Woman": {
+"p": "words/pack-30.txt",
+"n": "973"
+},
+"Child": {
+"p": "words/pack-30.txt",
+"n": "974"
+},
+"People": {
+"p": "words/pack-30.txt",
+"n": "975"
+},
+"World": {
+"p": "words/pack-30.txt",
+"n": "976"
+},
+"Life": {
+"p": "words/pack-30.txt",
+"n": "977"
+},
+"Hand part": {
+"p": "words/pack-30.txt",
+"n": "978"
+},
+"Part": {
+"p": "words/pack-30.txt",
+"n": "979"
+},
+"Place": {
+"p": "words/pack-30.txt",
+"n": "980"
+},
+"Case": {
+"p": "words/pack-31.txt",
+"n": "981"
+},
+"Week time": {
+"p": "words/pack-31.txt",
+"n": "982"
+},
+"Point idea": {
+"p": "words/pack-31.txt",
+"n": "983"
+},
+"Government": {
+"p": "words/pack-31.txt",
+"n": "984"
+},
+"Company people": {
+"p": "words/pack-31.txt",
+"n": "985"
+},
+"System": {
+"p": "words/pack-31.txt",
+"n": "986"
+},
+"Program": {
+"p": "words/pack-31.txt",
+"n": "987"
+},
+"Work thing": {
+"p": "words/pack-31.txt",
+"n": "988"
+},
+"Night time": {
+"p": "words/pack-31.txt",
+"n": "989"
+},
+"Room place": {
+"p": "words/pack-31.txt",
+"n": "990"
+},
+"Fact": {
+"p": "words/pack-31.txt",
+"n": "991"
+},
+"Water thing": {
+"p": "words/pack-31.txt",
+"n": "992"
+},
+"Okay": {
+"p": "words/pack-31.txt",
+"n": "993"
+},
+"Of course": {
+"p": "words/pack-31.txt",
+"n": "994"
+},
+"Maybe later": {
+"p": "words/pack-31.txt",
+"n": "995"
+},
+"No problem": {
+"p": "words/pack-31.txt",
+"n": "996"
+},
+"Be careful": {
+"p": "words/pack-31.txt",
+"n": "997"
+},
+"Hurry up": {
+"p": "words/pack-31.txt",
+"n": "998"
+},
+"Wait me": {
+"p": "words/pack-31.txt",
+"n": "999"
+},
+"Come here": {
+"p": "words/pack-31.txt",
+"n": "1000"
+},
+"Go away": {
+"p": "words/pack-31.txt",
+"n": "1001"
+},
+"Sit down": {
+"p": "words/pack-31.txt",
+"n": "1002"
+},
+"Stand up": {
+"p": "words/pack-31.txt",
+"n": "1003"
+},
+"Look out": {
+"p": "words/pack-31.txt",
+"n": "1004"
+},
+"Well done": {
+"p": "words/pack-31.txt",
+"n": "1005"
+},
+"Good luck": {
+"p": "words/pack-31.txt",
+"n": "1006"
+},
+"Congratulations": {
+"p": "words/pack-31.txt",
+"n": "1007"
+},
+"Bless you": {
+"p": "words/pack-31.txt",
+"n": "1008"
+},
+"Cheers": {
+"p": "words/pack-31.txt",
+"n": "1009"
+},
+"Welcome home": {
+"p": "words/pack-32.txt",
+"n": "1010"
+},
+"Safe trip": {
+"p": "words/pack-32.txt",
+"n": "1011"
+},
+"Take care": {
+"p": "words/pack-32.txt",
+"n": "1012"
+},
 "Hello, how are you?": {
 "p": "phrases/pack-01.txt",
 "n": "001"
