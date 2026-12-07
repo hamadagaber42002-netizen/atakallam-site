@@ -93,13 +93,45 @@
     if (p && p.catch) p.catch(function(){ done(); speak(text, btn); });
     return true;
   }
+  var PACKS = {};
+  function playEntry(entry, btn, text){
+    if (typeof entry === 'string') return playRecorded(audioBase() + entry, btn, text);
+    var key = entry && entry.p, num = entry && entry.n;
+    if (!key || !num) return false;
+    var use = function(txt){
+      var lines = txt.split('\n'), line = null, i;
+      for (i = 0; i < lines.length; i++){
+        if (lines[i].slice(0, lines[i].indexOf(' ')) === num){ line = lines[i]; break; }
+      }
+      if (!line){ speak(text, btn); return; }
+      try {
+        var bin = atob(line.slice(line.indexOf(' ') + 1));
+        var buf = new Uint8Array(bin.length), j;
+        for (j = 0; j < bin.length; j++) buf[j] = bin.charCodeAt(j);
+        var url = URL.createObjectURL(new Blob([buf], {type: 'audio/ogg'}));
+        if (!playRecorded(url, btn, text)) speak(text, btn);
+      } catch (e){ speak(text, btn); }
+    };
+    if (PACKS[key]) { use(PACKS[key]); return true; }
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', audioBase() + key, true);
+      xhr.onload = function(){
+        if (xhr.status >= 200 && xhr.status < 300){ PACKS[key] = xhr.responseText; use(xhr.responseText); }
+        else { speak(text, btn); }
+      };
+      xhr.onerror = function(){ speak(text, btn); };
+      xhr.send();
+    } catch (e){ return false; }
+    return true;
+  }
   document.addEventListener('click', function(e){
     var b = e.target.closest('[data-say]');
     if (!b) return;
     e.preventDefault();
     var text = (b.getAttribute('data-say') || '').replace(/\s+/g, ' ').trim();
-    var file = AUDIO.map[text];
-    if (file && playRecorded(audioBase() + file, b, text)) return;
+    var entry = AUDIO.map[text];
+    if (entry && playEntry(entry, b, text)) return;
     speak(text, b);
   });
 
