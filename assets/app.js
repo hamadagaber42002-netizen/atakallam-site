@@ -58,12 +58,52 @@
     }
     synth.speak(u);
   }
+  /* ---- recorded audio: real files first, device voice as fallback ---- */
+  var AUDIO = { state: 0, map: {} }, player = null;
+  function audioBase(){ return 'audio/' + pageLang().split('-')[0] + '/'; }
+  function loadAudioManifest(){
+    if (AUDIO.state) return;
+    AUDIO.state = 1;
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', audioBase() + 'manifest.json', true);
+      xhr.onload = function(){
+        if (xhr.status >= 200 && xhr.status < 300){
+          try { AUDIO.map = JSON.parse(xhr.responseText) || {}; AUDIO.state = 2; }
+          catch(e){ AUDIO.map = {}; AUDIO.state = 0; }
+        } else { AUDIO.state = 0; }
+      };
+      xhr.onerror = function(){ AUDIO.state = 0; };
+      xhr.send();
+    } catch(e){ AUDIO.state = 0; }
+  }
+  function playRecorded(src, btn, text){
+    var a;
+    try { a = new Audio(src); } catch(e){ return false; }
+    if (player){ try { player.pause(); } catch(e){} }
+    player = a;
+    var done = function(){
+      if (btn){ btn.classList.remove('playing'); if (current === btn) current = null; }
+      player = null;
+    };
+    a.onended = done;
+    a.onerror = function(){ done(); speak(text, btn); };
+    if (btn){ if (current) current.classList.remove('playing'); current = btn; btn.classList.add('playing'); }
+    var p = a.play();
+    if (p && p.catch) p.catch(function(){ done(); speak(text, btn); });
+    return true;
+  }
   document.addEventListener('click', function(e){
     var b = e.target.closest('[data-say]');
     if (!b) return;
     e.preventDefault();
-    speak(b.getAttribute('data-say'), b);
+    var text = (b.getAttribute('data-say') || '').replace(/\s+/g, ' ').trim();
+    var file = AUDIO.map[text];
+    if (file && playRecorded(audioBase() + file, b, text)) return;
+    speak(text, b);
   });
+
+  loadAudioManifest();
 
   /* ---- words filter ---- */
   var search = document.getElementById('word-search');
