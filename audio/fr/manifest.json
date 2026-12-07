@@ -33,8 +33,8 @@
 "n": "009"
 },
 "Qu’est-ce que vous recommandez ?": {
-"p": "conversations/pack-02.txt",
-"n": "010"
+"p": "words/pack-03.txt",
+"n": "022"
 },
 "Le poulet rôti est très bon.": {
 "p": "conversations/pack-02.txt",
@@ -73,8 +73,8 @@
 "n": "019"
 },
 "Merci beaucoup, bonne journée.": {
-"p": "conversations/pack-03.txt",
-"n": "020"
+"p": "words/pack-02.txt",
+"n": "009"
 },
 "Bonjour, j’ai une réservation au nom d’Ahmed.": {
 "p": "conversations/pack-03.txt",
@@ -101,8 +101,8 @@
 "n": "026"
 },
 "Un billet pour Paris, s’il vous plaît.": {
-"p": "conversations/pack-04.txt",
-"n": "027"
+"p": "words/pack-04.txt",
+"n": "029"
 },
 "Aller simple ou aller-retour ?": {
 "p": "conversations/pack-04.txt",
@@ -1269,8 +1269,8 @@
 "n": "016"
 },
 "quatre": {
-"p": "alphabet/pack-03.txt",
-"n": "017"
+"p": "numbers/pack-01.txt",
+"n": "005"
 },
 "route": {
 "p": "alphabet/pack-03.txt",
@@ -1305,8 +1305,8 @@
 "n": "025"
 },
 "zéro": {
-"p": "alphabet/pack-04.txt",
-"n": "026"
+"p": "numbers/pack-01.txt",
+"n": "001"
 },
 "père": {
 "p": "alphabet/pack-04.txt",
@@ -1355,5 +1355,745 @@
 "ex æquo": {
 "p": "alphabet/pack-05.txt",
 "n": "038"
+},
+"un": {
+"p": "numbers/pack-01.txt",
+"n": "002"
+},
+"deux": {
+"p": "numbers/pack-01.txt",
+"n": "003"
+},
+"trois": {
+"p": "numbers/pack-01.txt",
+"n": "004"
+},
+"cinq": {
+"p": "numbers/pack-01.txt",
+"n": "006"
+},
+"six": {
+"p": "numbers/pack-01.txt",
+"n": "007"
+},
+"sept": {
+"p": "numbers/pack-01.txt",
+"n": "008"
+},
+"huit": {
+"p": "numbers/pack-02.txt",
+"n": "009"
+},
+"neuf": {
+"p": "numbers/pack-02.txt",
+"n": "010"
+},
+"dix": {
+"p": "numbers/pack-02.txt",
+"n": "011"
+},
+"onze": {
+"p": "numbers/pack-02.txt",
+"n": "012"
+},
+"douze": {
+"p": "numbers/pack-02.txt",
+"n": "013"
+},
+"treize": {
+"p": "numbers/pack-02.txt",
+"n": "014"
+},
+"quatorze": {
+"p": "numbers/pack-02.txt",
+"n": "015"
+},
+"quinze": {
+"p": "numbers/pack-02.txt",
+"n": "016"
+},
+"seize": {
+"p": "numbers/pack-03.txt",
+"n": "017"
+},
+"dix-sept": {
+"p": "numbers/pack-03.txt",
+"n": "018"
+},
+"dix-huit": {
+"p": "numbers/pack-03.txt",
+"n": "019"
+},
+"dix-neuf": {
+"p": "numbers/pack-03.txt",
+"n": "020"
+},
+"vingt": {
+"p": "numbers/pack-03.txt",
+"n": "021"
+},
+"trente": {
+"p": "numbers/pack-03.txt",
+"n": "022"
+},
+"quarante": {
+"p": "numbers/pack-03.txt",
+"n": "023"
+},
+"cinquante": {
+"p": "numbers/pack-03.txt",
+"n": "024"
+},
+"soixante": {
+"p": "numbers/pack-04.txt",
+"n": "025"
+},
+"soixante-dix": {
+"p": "numbers/pack-04.txt",
+"n": "026"
+},
+"quatre-vingts": {
+"p": "numbers/pack-04.txt",
+"n": "027"
+},
+"quatre-vingt-dix": {
+"p": "numbers/pack-04.txt",
+"n": "028"
+},
+"vingt et un": {
+"p": "numbers/pack-04.txt",
+"n": "029"
+},
+"vingt-deux": {
+"p": "numbers/pack-04.txt",
+"n": "030"
+},
+"vingt-trois": {
+"p": "numbers/pack-04.txt",
+"n": "031"
+},
+"vingt-quatre": {
+"p": "numbers/pack-04.txt",
+"n": "032"
+},
+"vingt-cinq": {
+"p": "numbers/pack-05.txt",
+"n": "033"
+},
+"vingt-six": {
+"p": "numbers/pack-05.txt",
+"n": "034"
+},
+"vingt-sept": {
+"p": "numbers/pack-05.txt",
+"n": "035"
+},
+"vingt-huit": {
+"p": "numbers/pack-05.txt",
+"n": "036"
+},
+"vingt-neuf": {
+"p": "numbers/pack-05.txt",
+"n": "037"
+},
+"soixante et onze": {
+"p": "numbers/pack-05.txt",
+"n": "038"
+},
+"soixante-douze": {
+"p": "numbers/pack-05.txt",
+"n": "039"
+},
+"quatre-vingt-un": {
+"p": "numbers/pack-05.txt",
+"n": "040"
+},
+"quatre-vingt-deux": {
+"p": "numbers/pack-06.txt",
+"n": "041"
+},
+"quatre-vingt-onze": {
+"p": "numbers/pack-06.txt",
+"n": "042"
+},
+"quatre-vingt-dix-neuf": {
+"p": "numbers/pack-06.txt",
+"n": "043"
+},
+"cent": {
+"p": "numbers/pack-06.txt",
+"n": "044"
+},
+"cent un": {
+"p": "numbers/pack-06.txt",
+"n": "045"
+},
+"cent dix": {
+"p": "numbers/pack-06.txt",
+"n": "046"
+},
+"deux cents": {
+"p": "numbers/pack-06.txt",
+"n": "047"
+},
+"deux cent un": {
+"p": "numbers/pack-06.txt",
+"n": "048"
+},
+"cinq cents": {
+"p": "numbers/pack-07.txt",
+"n": "049"
+},
+"mille": {
+"p": "numbers/pack-07.txt",
+"n": "050"
+},
+"mille un": {
+"p": "numbers/pack-07.txt",
+"n": "051"
+},
+"deux mille": {
+"p": "numbers/pack-07.txt",
+"n": "052"
+},
+"dix mille": {
+"p": "numbers/pack-07.txt",
+"n": "053"
+},
+"cent mille": {
+"p": "numbers/pack-07.txt",
+"n": "054"
+},
+"un million": {
+"p": "numbers/pack-07.txt",
+"n": "055"
+},
+"deux millions": {
+"p": "numbers/pack-07.txt",
+"n": "056"
+},
+"un milliard": {
+"p": "numbers/pack-08.txt",
+"n": "057"
+},
+"mille sept cent quatre-vingt-neuf": {
+"p": "numbers/pack-08.txt",
+"n": "058"
+},
+"mille neuf cents": {
+"p": "numbers/pack-08.txt",
+"n": "059"
+},
+"mille neuf cent quatre-vingts": {
+"p": "numbers/pack-08.txt",
+"n": "060"
+},
+"mille neuf cent quatre-vingt-dix-neuf": {
+"p": "numbers/pack-08.txt",
+"n": "061"
+},
+"deux mille vingt-six": {
+"p": "numbers/pack-08.txt",
+"n": "062"
+},
+"zéro six": {
+"p": "numbers/pack-08.txt",
+"n": "063"
+},
+"trente-quatre": {
+"p": "numbers/pack-08.txt",
+"n": "064"
+},
+"cinquante-six": {
+"p": "numbers/pack-09.txt",
+"n": "065"
+},
+"soixante-dix-huit": {
+"p": "numbers/pack-09.txt",
+"n": "066"
+},
+"premier / première": {
+"p": "numbers/pack-09.txt",
+"n": "067"
+},
+"deuxième": {
+"p": "numbers/pack-09.txt",
+"n": "068"
+},
+"troisième": {
+"p": "numbers/pack-09.txt",
+"n": "069"
+},
+"quatrième": {
+"p": "numbers/pack-09.txt",
+"n": "070"
+},
+"cinquième": {
+"p": "numbers/pack-09.txt",
+"n": "071"
+},
+"sixième": {
+"p": "numbers/pack-09.txt",
+"n": "072"
+},
+"septième": {
+"p": "numbers/pack-10.txt",
+"n": "073"
+},
+"huitième": {
+"p": "numbers/pack-10.txt",
+"n": "074"
+},
+"neuvième": {
+"p": "numbers/pack-10.txt",
+"n": "075"
+},
+"dixième": {
+"p": "numbers/pack-10.txt",
+"n": "076"
+},
+"onzième": {
+"p": "numbers/pack-10.txt",
+"n": "077"
+},
+"vingtième": {
+"p": "numbers/pack-10.txt",
+"n": "078"
+},
+"vingt et unième": {
+"p": "numbers/pack-10.txt",
+"n": "079"
+},
+"trentième": {
+"p": "numbers/pack-10.txt",
+"n": "080"
+},
+"centième": {
+"p": "numbers/pack-11.txt",
+"n": "081"
+},
+"millième": {
+"p": "numbers/pack-11.txt",
+"n": "082"
+},
+"Bonjour, comment allez-vous ?": {
+"p": "words/pack-01.txt",
+"n": "001"
+},
+"Salut, ça va ?": {
+"p": "words/pack-01.txt",
+"n": "002"
+},
+"Je m’appelle Ahmed.": {
+"p": "words/pack-01.txt",
+"n": "003"
+},
+"Enchanté de vous rencontrer.": {
+"p": "words/pack-01.txt",
+"n": "004"
+},
+"Comment tu t’appelles ?": {
+"p": "words/pack-01.txt",
+"n": "005"
+},
+"Je suis égyptien.": {
+"p": "words/pack-01.txt",
+"n": "006"
+},
+"D’où venez-vous ?": {
+"p": "words/pack-01.txt",
+"n": "007"
+},
+"Au revoir, à demain.": {
+"p": "words/pack-01.txt",
+"n": "008"
+},
+"Excusez-moi, je ne comprends pas.": {
+"p": "words/pack-02.txt",
+"n": "010"
+},
+"Parlez-vous arabe ?": {
+"p": "words/pack-02.txt",
+"n": "011"
+},
+"Pouvez-vous répéter, s’il vous plaît ?": {
+"p": "words/pack-02.txt",
+"n": "012"
+},
+"Comment dit-on « merci » en français ?": {
+"p": "words/pack-02.txt",
+"n": "013"
+},
+"Je parle un peu français.": {
+"p": "words/pack-02.txt",
+"n": "014"
+},
+"Parlez plus lentement, s’il vous plaît.": {
+"p": "words/pack-02.txt",
+"n": "015"
+},
+"Où sont les toilettes ?": {
+"p": "words/pack-02.txt",
+"n": "016"
+},
+"J’ai besoin d’aide.": {
+"p": "words/pack-03.txt",
+"n": "017"
+},
+"Écrivez-le, s’il vous plaît.": {
+"p": "words/pack-03.txt",
+"n": "018"
+},
+"Une table pour deux, s’il vous plaît.": {
+"p": "words/pack-03.txt",
+"n": "019"
+},
+"La carte, s’il vous plaît.": {
+"p": "words/pack-03.txt",
+"n": "020"
+},
+"Je voudrais un café.": {
+"p": "words/pack-03.txt",
+"n": "021"
+},
+"L’addition, s’il vous plaît.": {
+"p": "words/pack-03.txt",
+"n": "023"
+},
+"C’est délicieux.": {
+"p": "words/pack-03.txt",
+"n": "024"
+},
+"Je suis végétarien.": {
+"p": "words/pack-04.txt",
+"n": "025"
+},
+"Sans sucre, merci.": {
+"p": "words/pack-04.txt",
+"n": "026"
+},
+"Avez-vous de l’eau ?": {
+"p": "words/pack-04.txt",
+"n": "027"
+},
+"Où est la gare ?": {
+"p": "words/pack-04.txt",
+"n": "028"
+},
+"À quelle heure part le train ?": {
+"p": "words/pack-04.txt",
+"n": "030"
+},
+"Je voudrais réserver une chambre.": {
+"p": "words/pack-04.txt",
+"n": "031"
+},
+"Combien coûte le trajet ?": {
+"p": "words/pack-04.txt",
+"n": "032"
+},
+"Le vol est retardé.": {
+"p": "words/pack-05.txt",
+"n": "033"
+},
+"Où puis-je acheter un ticket ?": {
+"p": "words/pack-05.txt",
+"n": "034"
+},
+"Je vais à l’aéroport.": {
+"p": "words/pack-05.txt",
+"n": "035"
+},
+"Combien de temps dure le voyage ?": {
+"p": "words/pack-05.txt",
+"n": "036"
+},
+"Combien ça coûte ?": {
+"p": "words/pack-05.txt",
+"n": "037"
+},
+"C’est trop cher.": {
+"p": "words/pack-05.txt",
+"n": "038"
+},
+"Avez-vous une autre taille ?": {
+"p": "words/pack-05.txt",
+"n": "039"
+},
+"Je regarde seulement, merci.": {
+"p": "words/pack-05.txt",
+"n": "040"
+},
+"Je prends celui-ci.": {
+"p": "words/pack-06.txt",
+"n": "041"
+},
+"Puis-je payer par carte ?": {
+"p": "words/pack-06.txt",
+"n": "042"
+},
+"Où sont les cabines d’essayage ?": {
+"p": "words/pack-06.txt",
+"n": "043"
+},
+"C’est en solde.": {
+"p": "words/pack-06.txt",
+"n": "044"
+},
+"Je voudrais un reçu.": {
+"p": "words/pack-06.txt",
+"n": "045"
+},
+"Je travaille dans une entreprise de logiciels.": {
+"p": "words/pack-06.txt",
+"n": "046"
+},
+"J’ai une réunion à dix heures.": {
+"p": "words/pack-06.txt",
+"n": "047"
+},
+"Pouvez-vous m’envoyer le document ?": {
+"p": "words/pack-06.txt",
+"n": "048"
+},
+"Je prépare une présentation.": {
+"p": "words/pack-07.txt",
+"n": "049"
+},
+"Je suis étudiant en informatique.": {
+"p": "words/pack-07.txt",
+"n": "050"
+},
+"La réunion est reportée à demain.": {
+"p": "words/pack-07.txt",
+"n": "051"
+},
+"Je dois finir ce rapport aujourd’hui.": {
+"p": "words/pack-07.txt",
+"n": "052"
+},
+"Merci de votre réponse rapide.": {
+"p": "words/pack-07.txt",
+"n": "053"
+},
+"Je cherche un stage.": {
+"p": "words/pack-07.txt",
+"n": "054"
+},
+"Je me lève à sept heures.": {
+"p": "words/pack-07.txt",
+"n": "055"
+},
+"Je prends le petit-déjeuner.": {
+"p": "words/pack-07.txt",
+"n": "056"
+},
+"Je vais au travail en métro.": {
+"p": "words/pack-08.txt",
+"n": "057"
+},
+"Je fais les courses le samedi.": {
+"p": "words/pack-08.txt",
+"n": "058"
+},
+"Il fait beau aujourd’hui.": {
+"p": "words/pack-08.txt",
+"n": "059"
+},
+"Je me couche tard.": {
+"p": "words/pack-08.txt",
+"n": "060"
+},
+"Nous dînons à huit heures.": {
+"p": "words/pack-08.txt",
+"n": "061"
+},
+"Je range ma chambre.": {
+"p": "words/pack-08.txt",
+"n": "062"
+},
+"Elle fait du sport chaque matin.": {
+"p": "words/pack-08.txt",
+"n": "063"
+},
+"Je viens de finir le travail.": {
+"p": "words/pack-08.txt",
+"n": "064"
+},
+"Je suis en train de lire un livre.": {
+"p": "words/pack-09.txt",
+"n": "065"
+},
+"Il faut que je parte tôt.": {
+"p": "words/pack-09.txt",
+"n": "066"
+},
+"Je vais le faire demain.": {
+"p": "words/pack-09.txt",
+"n": "067"
+},
+"Ça dépend du temps.": {
+"p": "words/pack-09.txt",
+"n": "068"
+},
+"Je m’occupe de ça.": {
+"p": "words/pack-09.txt",
+"n": "069"
+},
+"Il vaut mieux attendre.": {
+"p": "words/pack-09.txt",
+"n": "070"
+},
+"J’ai oublié mes clés.": {
+"p": "words/pack-09.txt",
+"n": "071"
+},
+"Tu peux me rappeler plus tard ?": {
+"p": "words/pack-09.txt",
+"n": "072"
+},
+"À mon avis, ce n’est pas la bonne solution.": {
+"p": "words/pack-10.txt",
+"n": "073"
+},
+"Je ne suis pas d’accord avec vous.": {
+"p": "words/pack-10.txt",
+"n": "074"
+},
+"D’une part…, d’autre part…": {
+"p": "words/pack-10.txt",
+"n": "075"
+},
+"Il me semble que c’est exagéré.": {
+"p": "words/pack-10.txt",
+"n": "076"
+},
+"Je comprends votre point de vue.": {
+"p": "words/pack-10.txt",
+"n": "077"
+},
+"Cela dépend du contexte.": {
+"p": "words/pack-10.txt",
+"n": "078"
+},
+"En revanche, les chiffres disent autre chose.": {
+"p": "words/pack-10.txt",
+"n": "079"
+},
+"Je reste prudent sur cette question.": {
+"p": "words/pack-10.txt",
+"n": "080"
+},
+"Il faut nuancer.": {
+"p": "words/pack-11.txt",
+"n": "081"
+},
+"Je vous prie de bien vouloir m’excuser.": {
+"p": "words/pack-11.txt",
+"n": "082"
+},
+"Veuillez trouver ci-joint le document demandé.": {
+"p": "words/pack-11.txt",
+"n": "083"
+},
+"Nous vous remercions de votre compréhension.": {
+"p": "words/pack-11.txt",
+"n": "084"
+},
+"Il convient de souligner que…": {
+"p": "words/pack-11.txt",
+"n": "085"
+},
+"Dans l’attente de votre réponse, je vous prie d’agréer mes salutations.": {
+"p": "words/pack-11.txt",
+"n": "086"
+},
+"Cette mesure s’avère nécessaire.": {
+"p": "words/pack-11.txt",
+"n": "087"
+},
+"Nous restons à votre disposition.": {
+"p": "words/pack-11.txt",
+"n": "088"
+},
+"Le rapport fait état de plusieurs difficultés.": {
+"p": "words/pack-12.txt",
+"n": "089"
+},
+"Je me permets d’attirer votre attention sur ce point.": {
+"p": "words/pack-12.txt",
+"n": "090"
+},
+"Il n’en demeure pas moins que la question reste ouverte.": {
+"p": "words/pack-12.txt",
+"n": "091"
+},
+"Force est de constater que les résultats déçoivent.": {
+"p": "words/pack-12.txt",
+"n": "092"
+},
+"Cette hypothèse, pour séduisante qu’elle soit, reste fragile.": {
+"p": "words/pack-12.txt",
+"n": "093"
+},
+"Loin de trancher, l’auteur laisse le lecteur en suspens.": {
+"p": "words/pack-12.txt",
+"n": "094"
+},
+"On ne saurait trop insister sur ce point.": {
+"p": "words/pack-12.txt",
+"n": "095"
+},
+"Tout porte à croire qu’il s’agit d’un malentendu.": {
+"p": "words/pack-12.txt",
+"n": "096"
+},
+"À y regarder de près, la nuance est de taille.": {
+"p": "words/pack-13.txt",
+"n": "097"
+},
+"Il serait hasardeux d’en tirer une conclusion hâtive.": {
+"p": "words/pack-13.txt",
+"n": "098"
+},
+"Le propos se veut mesuré, sans jamais renoncer à la rigueur.": {
+"p": "words/pack-13.txt",
+"n": "099"
+},
+"Ça vaut le coup.": {
+"p": "words/pack-13.txt",
+"n": "100"
+},
+"Ça ne fait rien.": {
+"p": "words/pack-13.txt",
+"n": "101"
+},
+"Je n’y peux rien.": {
+"p": "words/pack-13.txt",
+"n": "102"
+},
+"Ça tombe bien.": {
+"p": "words/pack-13.txt",
+"n": "103"
+},
+"Tu es sûr ?": {
+"p": "words/pack-13.txt",
+"n": "104"
+},
+"Ça me fait plaisir.": {
+"p": "words/pack-14.txt",
+"n": "105"
+},
+"Je m’en occupe.": {
+"p": "words/pack-14.txt",
+"n": "106"
+},
+"Ça marche.": {
+"p": "words/pack-14.txt",
+"n": "107"
+},
+"Pas de souci.": {
+"p": "words/pack-14.txt",
+"n": "108"
 }
 }
