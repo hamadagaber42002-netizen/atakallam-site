@@ -72,7 +72,14 @@
     s.style.cssText = 'font-size:11px;color:#b45309;margin-inline-start:4px;cursor:help';
     if (btn.parentNode) btn.parentNode.insertBefore(s, btn.nextSibling);
   }
-  function fallback(btn, text, why){ markBroken(btn, text, why); speak(text, btn); }
+  var lastFb = { btn: null, t: 0 };
+  function fallback(btn, text, why){
+    var now = Date.now();
+    if (btn && lastFb.btn === btn && now - lastFb.t < 800) return;  /* one fallback per click, no stutter */
+    lastFb = { btn: btn, t: now };
+    markBroken(btn, text, why);
+    speak(text, btn);
+  }
   function audioBase(){ return 'audio/' + pageLang().split('-')[0] + '/'; }
   function loadAudioManifest(){
     if (AUDIO.state) return;
