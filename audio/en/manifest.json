@@ -1,0 +1,1290 @@
+{
+"Hello! My name is Ahmed.": {
+"p": "conversations/pack-01.txt",
+"n": "001"
+},
+"Hi Ahmed, I am Sara. Nice to meet you.": {
+"p": "conversations/pack-01.txt",
+"n": "002"
+},
+"Nice to meet you too. Where are you from?": {
+"p": "conversations/pack-01.txt",
+"n": "003"
+},
+"I am from Cairo. And you?": {
+"p": "conversations/pack-01.txt",
+"n": "004"
+},
+"I am from Luxor. I live in Armant.": {
+"p": "conversations/pack-01.txt",
+"n": "005"
+},
+"Great! How old are you?": {
+"p": "conversations/pack-01.txt",
+"n": "006"
+},
+"I am sixteen years old.": {
+"p": "conversations/pack-01.txt",
+"n": "007"
+},
+"Good morning. How much are the tomatoes?": {
+"p": "conversations/pack-01.txt",
+"n": "008"
+},
+"Good morning. Twenty pounds a kilo.": {
+"p": "conversations/pack-01.txt",
+"n": "009"
+},
+"That is expensive. Can you make it fifteen?": {
+"p": "conversations/pack-01.txt",
+"n": "010"
+},
+"Okay, for you, fifteen pounds.": {
+"p": "conversations/pack-01.txt",
+"n": "011"
+},
+"Thank you. I want two kilos, please.": {
+"p": "conversations/pack-01.txt",
+"n": "012"
+},
+"Here you are. Anything else?": {
+"p": "conversations/pack-01.txt",
+"n": "013"
+},
+"No, thank you. Goodbye.": {
+"p": "conversations/pack-02.txt",
+"n": "014"
+},
+"Welcome! A table for how many?": {
+"p": "conversations/pack-02.txt",
+"n": "015"
+},
+"A table for two, please.": {
+"p": "conversations/pack-02.txt",
+"n": "016"
+},
+"What would you like to eat?": {
+"p": "conversations/pack-02.txt",
+"n": "017"
+},
+"I would like grilled chicken and rice.": {
+"p": "conversations/pack-02.txt",
+"n": "018"
+},
+"And to drink?": {
+"p": "conversations/pack-02.txt",
+"n": "019"
+},
+"A glass of orange juice, please.": {
+"p": "conversations/pack-02.txt",
+"n": "020"
+},
+"Of course. Your food will be ready in fifteen minutes.": {
+"p": "conversations/pack-02.txt",
+"n": "021"
+},
+"Excuse me, where is the train station?": {
+"p": "conversations/pack-02.txt",
+"n": "022"
+},
+"Go straight, then turn left.": {
+"p": "conversations/pack-02.txt",
+"n": "023"
+},
+"Is it far from here?": {
+"p": "conversations/pack-02.txt",
+"n": "024"
+},
+"No, it is about five minutes on foot.": {
+"p": "conversations/pack-02.txt",
+"n": "025"
+},
+"Can I take a bus?": {
+"p": "conversations/pack-02.txt",
+"n": "026"
+},
+"Yes, bus number ten stops in front of the station.": {
+"p": "conversations/pack-02.txt",
+"n": "027"
+},
+"Thank you very much.": {
+"p": "conversations/pack-02.txt",
+"n": "028"
+},
+"You are welcome.": {
+"p": "conversations/pack-02.txt",
+"n": "029"
+},
+"Good morning, class. Open your books, please.": {
+"p": "conversations/pack-03.txt",
+"n": "030"
+},
+"Good morning, teacher. Which page?": {
+"p": "conversations/pack-03.txt",
+"n": "031"
+},
+"Page twenty. Read the first line.": {
+"p": "conversations/pack-03.txt",
+"n": "032"
+},
+"I do not understand this word.": {
+"p": "conversations/pack-03.txt",
+"n": "033"
+},
+"It means happy. Do not worry, I will explain.": {
+"p": "conversations/pack-03.txt",
+"n": "034"
+},
+"Thank you, teacher.": {
+"p": "conversations/pack-03.txt",
+"n": "035"
+},
+"Hello. What is wrong?": {
+"p": "conversations/pack-03.txt",
+"n": "036"
+},
+"I have a headache and a fever.": {
+"p": "conversations/pack-03.txt",
+"n": "037"
+},
+"Since when?": {
+"p": "conversations/pack-03.txt",
+"n": "038"
+},
+"Since yesterday.": {
+"p": "conversations/pack-03.txt",
+"n": "039"
+},
+"Open your mouth, please. You need rest and this medicine.": {
+"p": "conversations/pack-03.txt",
+"n": "040"
+},
+"How many times a day?": {
+"p": "conversations/pack-03.txt",
+"n": "041"
+},
+"Three times a day, after food.": {
+"p": "conversations/pack-03.txt",
+"n": "042"
+},
+"Thank you, doctor.": {
+"p": "conversations/pack-03.txt",
+"n": "043"
+},
+"Hello. Can you take me to the airport?": {
+"p": "conversations/pack-03.txt",
+"n": "044"
+},
+"Of course. Get in, please.": {
+"p": "conversations/pack-04.txt",
+"n": "045"
+},
+"How long does it take?": {
+"p": "conversations/pack-04.txt",
+"n": "046"
+},
+"About thirty minutes.": {
+"p": "conversations/pack-04.txt",
+"n": "047"
+},
+"Please drive slowly.": {
+"p": "conversations/pack-04.txt",
+"n": "048"
+},
+"Here we are. That is one hundred pounds.": {
+"p": "conversations/pack-04.txt",
+"n": "049"
+},
+"Here you are. Thank you.": {
+"p": "conversations/pack-04.txt",
+"n": "050"
+},
+"Welcome. Can I help you?": {
+"p": "conversations/pack-04.txt",
+"n": "051"
+},
+"Yes, I am looking for a shirt.": {
+"p": "conversations/pack-04.txt",
+"n": "052"
+},
+"What size do you wear?": {
+"p": "conversations/pack-04.txt",
+"n": "053"
+},
+"Medium, please. Do you have it in blue?": {
+"p": "conversations/pack-04.txt",
+"n": "054"
+},
+"Yes. You can try it on over there.": {
+"p": "conversations/pack-04.txt",
+"n": "055"
+},
+"It fits well. How much is it?": {
+"p": "conversations/pack-04.txt",
+"n": "056"
+},
+"Three hundred pounds.": {
+"p": "conversations/pack-04.txt",
+"n": "057"
+},
+"I will take it. Thank you.": {
+"p": "conversations/pack-04.txt",
+"n": "058"
+},
+"Hello. I have a reservation.": {
+"p": "conversations/pack-04.txt",
+"n": "059"
+},
+"Welcome. What is your name, please?": {
+"p": "conversations/pack-05.txt",
+"n": "060"
+},
+"Ali Ahmed. A room for two nights.": {
+"p": "conversations/pack-05.txt",
+"n": "061"
+},
+"Here is your key. Room twelve, second floor.": {
+"p": "conversations/pack-05.txt",
+"n": "062"
+},
+"Is breakfast included?": {
+"p": "conversations/pack-05.txt",
+"n": "063"
+},
+"Yes, from seven to ten in the morning.": {
+"p": "conversations/pack-05.txt",
+"n": "064"
+},
+"Great, thank you.": {
+"p": "conversations/pack-05.txt",
+"n": "065"
+},
+"Hello. I need medicine for a headache.": {
+"p": "conversations/pack-05.txt",
+"n": "066"
+},
+"Do you have a fever too?": {
+"p": "conversations/pack-05.txt",
+"n": "067"
+},
+"No, just a headache since this morning.": {
+"p": "conversations/pack-05.txt",
+"n": "068"
+},
+"Take one tablet twice a day.": {
+"p": "conversations/pack-05.txt",
+"n": "069"
+},
+"After food or before?": {
+"p": "conversations/pack-05.txt",
+"n": "070"
+},
+"After food, and drink a lot of water.": {
+"p": "conversations/pack-05.txt",
+"n": "071"
+},
+"How much is it?": {
+"p": "conversations/pack-05.txt",
+"n": "072"
+},
+"Forty pounds. Get well soon.": {
+"p": "conversations/pack-05.txt",
+"n": "073"
+},
+"Hello. I want a haircut, please.": {
+"p": "conversations/pack-06.txt",
+"n": "074"
+},
+"Please sit down. How do you want it?": {
+"p": "conversations/pack-06.txt",
+"n": "075"
+},
+"Short on the sides, and a little long on top.": {
+"p": "conversations/pack-06.txt",
+"n": "076"
+},
+"Do you want a shave too?": {
+"p": "conversations/pack-06.txt",
+"n": "077"
+},
+"Yes, please.": {
+"p": "conversations/pack-06.txt",
+"n": "078"
+},
+"Finished. How do you like it?": {
+"p": "conversations/pack-06.txt",
+"n": "079"
+},
+"It looks great. How much?": {
+"p": "conversations/pack-06.txt",
+"n": "080"
+},
+"Eighty pounds.": {
+"p": "conversations/pack-06.txt",
+"n": "081"
+},
+"Good morning. Did you finish the report?": {
+"p": "conversations/pack-06.txt",
+"n": "082"
+},
+"Good morning. Almost. I need one more hour.": {
+"p": "conversations/pack-06.txt",
+"n": "083"
+},
+"Okay. We have a meeting at twelve.": {
+"p": "conversations/pack-06.txt",
+"n": "084"
+},
+"Should I bring the file?": {
+"p": "conversations/pack-06.txt",
+"n": "085"
+},
+"Yes, and bring two copies, please.": {
+"p": "conversations/pack-06.txt",
+"n": "086"
+},
+"Of course. Anything else?": {
+"p": "conversations/pack-06.txt",
+"n": "087"
+},
+"No, thank you. Good work.": {
+"p": "conversations/pack-06.txt",
+"n": "088"
+},
+"Hello?": {
+"p": "conversations/pack-06.txt",
+"n": "089"
+},
+"Hello Karim, this is Omar. How are you?": {
+"p": "conversations/pack-07.txt",
+"n": "090"
+},
+"I am fine. What is up?": {
+"p": "conversations/pack-07.txt",
+"n": "091"
+},
+"Are you free tomorrow? Let us play football.": {
+"p": "conversations/pack-07.txt",
+"n": "092"
+},
+"Good idea. At what time?": {
+"p": "conversations/pack-07.txt",
+"n": "093"
+},
+"At five, in the park near your house.": {
+"p": "conversations/pack-07.txt",
+"n": "094"
+},
+"Deal. See you tomorrow.": {
+"p": "conversations/pack-07.txt",
+"n": "095"
+},
+"Hello. I want to open an account.": {
+"p": "conversations/pack-07.txt",
+"n": "096"
+},
+"Of course. Do you have your ID card?": {
+"p": "conversations/pack-07.txt",
+"n": "097"
+},
+"Yes, here it is.": {
+"p": "conversations/pack-07.txt",
+"n": "098"
+},
+"Please fill in this form and sign here.": {
+"p": "conversations/pack-07.txt",
+"n": "099"
+},
+"About twenty minutes. Your card will be ready in a week.": {
+"p": "conversations/pack-07.txt",
+"n": "100"
+},
+"Thank you for your help.": {
+"p": "conversations/pack-07.txt",
+"n": "101"
+},
+"Excuse me, when is the next train to Cairo?": {
+"p": "conversations/pack-07.txt",
+"n": "102"
+},
+"At half past two.": {
+"p": "conversations/pack-07.txt",
+"n": "103"
+},
+"One ticket, please. How much is it?": {
+"p": "conversations/pack-08.txt",
+"n": "104"
+},
+"One hundred and fifty pounds. Platform three.": {
+"p": "conversations/pack-08.txt",
+"n": "105"
+},
+"Is the train late today?": {
+"p": "conversations/pack-08.txt",
+"n": "106"
+},
+"No, it is on time.": {
+"p": "conversations/pack-08.txt",
+"n": "107"
+},
+"Thank you.": {
+"p": "conversations/pack-08.txt",
+"n": "108"
+},
+"Good morning. Is the bread fresh?": {
+"p": "conversations/pack-08.txt",
+"n": "109"
+},
+"Good morning. Yes, it just came out of the oven.": {
+"p": "conversations/pack-08.txt",
+"n": "110"
+},
+"I want ten loaves, please.": {
+"p": "conversations/pack-08.txt",
+"n": "111"
+},
+"Here you are. Do you want anything sweet?": {
+"p": "conversations/pack-08.txt",
+"n": "112"
+},
+"Yes, half a kilo of biscuits.": {
+"p": "conversations/pack-08.txt",
+"n": "113"
+},
+"That is thirty pounds in total.": {
+"p": "conversations/pack-08.txt",
+"n": "114"
+},
+"Here you are. Goodbye.": {
+"p": "conversations/pack-08.txt",
+"n": "115"
+},
+"Hello. What would you like to drink?": {
+"p": "conversations/pack-08.txt",
+"n": "116"
+},
+"A tea with mint, please.": {
+"p": "conversations/pack-08.txt",
+"n": "117"
+},
+"With sugar?": {
+"p": "conversations/pack-08.txt",
+"n": "118"
+},
+"Two sugars, please. And a bottle of water.": {
+"p": "conversations/pack-09.txt",
+"n": "119"
+},
+"Do you want something to eat?": {
+"p": "conversations/pack-09.txt",
+"n": "120"
+},
+"No, thank you. Just the tea.": {
+"p": "conversations/pack-09.txt",
+"n": "121"
+},
+"Your tea will be ready in five minutes.": {
+"p": "conversations/pack-09.txt",
+"n": "122"
+},
+"Hello. Do you have books for learning English?": {
+"p": "conversations/pack-09.txt",
+"n": "123"
+},
+"Yes, on the second shelf. This one is very good for beginners.": {
+"p": "conversations/pack-09.txt",
+"n": "124"
+},
+"Ninety pounds. And this dictionary is useful too.": {
+"p": "conversations/pack-09.txt",
+"n": "125"
+},
+"Okay, I will take both.": {
+"p": "conversations/pack-09.txt",
+"n": "126"
+},
+"That is one hundred and sixty pounds.": {
+"p": "conversations/pack-09.txt",
+"n": "127"
+},
+"Look, son. This is a lion.": {
+"p": "conversations/pack-09.txt",
+"n": "128"
+},
+"It is very big! What does it eat?": {
+"p": "conversations/pack-09.txt",
+"n": "129"
+},
+"It eats meat. And over there is an elephant.": {
+"p": "conversations/pack-09.txt",
+"n": "130"
+},
+"Can I take a photo with the monkey?": {
+"p": "conversations/pack-10.txt",
+"n": "131"
+},
+"Yes, but do not give it food.": {
+"p": "conversations/pack-10.txt",
+"n": "132"
+},
+"This is the best day ever!": {
+"p": "conversations/pack-10.txt",
+"n": "133"
+},
+"Hello. Where is the check-in desk?": {
+"p": "conversations/pack-10.txt",
+"n": "134"
+},
+"Over there, desk number five. Your passport and ticket, please.": {
+"p": "conversations/pack-10.txt",
+"n": "135"
+},
+"Here they are. Is my bag too heavy?": {
+"p": "conversations/pack-10.txt",
+"n": "136"
+},
+"No, it is fine. Your gate is number nine.": {
+"p": "conversations/pack-10.txt",
+"n": "137"
+},
+"When does boarding start?": {
+"p": "conversations/pack-10.txt",
+"n": "138"
+},
+"In one hour. Have a safe trip.": {
+"p": "conversations/pack-10.txt",
+"n": "139"
+},
+"Excuse me, where is the bread?": {
+"p": "conversations/pack-10.txt",
+"n": "140"
+},
+"The bread is at the back, next to the milk.": {
+"p": "conversations/pack-10.txt",
+"n": "141"
+},
+"Thanks. How much is the cheese?": {
+"p": "conversations/pack-10.txt",
+"n": "142"
+},
+"The cheese is three dollars fifty.": {
+"p": "conversations/pack-10.txt",
+"n": "143"
+},
+"I'll take the cheese and the bread, please.": {
+"p": "conversations/pack-11.txt",
+"n": "144"
+},
+"Cash or card?": {
+"p": "conversations/pack-11.txt",
+"n": "145"
+},
+"Which line goes to the main station?": {
+"p": "conversations/pack-11.txt",
+"n": "146"
+},
+"Line three, towards the north.": {
+"p": "conversations/pack-11.txt",
+"n": "147"
+},
+"How many stops is that?": {
+"p": "conversations/pack-11.txt",
+"n": "148"
+},
+"Four stops. It's about ten minutes.": {
+"p": "conversations/pack-11.txt",
+"n": "149"
+},
+"Do I need to change trains?": {
+"p": "conversations/pack-11.txt",
+"n": "150"
+},
+"No, it goes direct.": {
+"p": "conversations/pack-11.txt",
+"n": "151"
+},
+"Excuse me, what time is it?": {
+"p": "conversations/pack-11.txt",
+"n": "152"
+},
+"It's a quarter past three.": {
+"p": "conversations/pack-11.txt",
+"n": "153"
+},
+"Thanks. When does the class start?": {
+"p": "conversations/pack-11.txt",
+"n": "154"
+},
+"At half past four, I think.": {
+"p": "conversations/pack-11.txt",
+"n": "155"
+},
+"And what day is it today?": {
+"p": "conversations/pack-11.txt",
+"n": "156"
+},
+"It's Tuesday, the fifth of May.": {
+"p": "conversations/pack-11.txt",
+"n": "157"
+},
+"What's the weather like today?": {
+"p": "conversations/pack-11.txt",
+"n": "158"
+},
+"It's cold and it's raining.": {
+"p": "conversations/pack-11.txt",
+"n": "159"
+},
+"Oh no. I don't have an umbrella.": {
+"p": "conversations/pack-12.txt",
+"n": "160"
+},
+"Take my jacket.": {
+"p": "conversations/pack-12.txt",
+"n": "161"
+},
+"Thanks, you're kind.": {
+"p": "conversations/pack-12.txt",
+"n": "162"
+},
+"A coffee with milk, please.": {
+"p": "conversations/pack-12.txt",
+"n": "163"
+},
+"Large or small?": {
+"p": "conversations/pack-12.txt",
+"n": "164"
+},
+"Small, please. And a water.": {
+"p": "conversations/pack-12.txt",
+"n": "165"
+},
+"To take away?": {
+"p": "conversations/pack-12.txt",
+"n": "166"
+},
+"Yes, to take away. How much is that?": {
+"p": "conversations/pack-12.txt",
+"n": "167"
+},
+"Four dollars twenty.": {
+"p": "conversations/pack-12.txt",
+"n": "168"
+},
+"Hi, I'm new here. I'm Mrs. Weber.": {
+"p": "conversations/pack-12.txt",
+"n": "169"
+},
+"Welcome! I'm Khaled, from the third floor.": {
+"p": "conversations/pack-12.txt",
+"n": "170"
+},
+"Thanks. Where do I put the rubbish?": {
+"p": "conversations/pack-12.txt",
+"n": "171"
+},
+"In the yard, left of the door.": {
+"p": "conversations/pack-12.txt",
+"n": "172"
+},
+"Got it, thanks.": {
+"p": "conversations/pack-12.txt",
+"n": "173"
+},
+"I have to go now. It was nice.": {
+"p": "conversations/pack-12.txt",
+"n": "174"
+},
+"Thanks for today. See you soon!": {
+"p": "conversations/pack-12.txt",
+"n": "175"
+},
+"See you next week. Call me.": {
+"p": "conversations/pack-13.txt",
+"n": "176"
+},
+"Take care!": {
+"p": "conversations/pack-13.txt",
+"n": "177"
+},
+"Can we have a picnic here?": {
+"p": "conversations/pack-13.txt",
+"n": "178"
+},
+"Yes, but not on the grass.": {
+"p": "conversations/pack-13.txt",
+"n": "179"
+},
+"Where can we get water?": {
+"p": "conversations/pack-13.txt",
+"n": "180"
+},
+"Over there by the fountain, near the playground.": {
+"p": "conversations/pack-13.txt",
+"n": "181"
+},
+"Where is the lift?": {
+"p": "conversations/pack-13.txt",
+"n": "182"
+},
+"Straight ahead, then left.": {
+"p": "conversations/pack-13.txt",
+"n": "183"
+},
+"Which floor are the shoes on?": {
+"p": "conversations/pack-13.txt",
+"n": "184"
+},
+"The second floor, next to the sports shops.": {
+"p": "conversations/pack-13.txt",
+"n": "185"
+},
+"Thanks a lot.": {
+"p": "conversations/pack-13.txt",
+"n": "186"
+},
+"Is this your family in the photo?": {
+"p": "conversations/pack-13.txt",
+"n": "187"
+},
+"Yes. That's my parents and my sister.": {
+"p": "conversations/pack-13.txt",
+"n": "188"
+},
+"What's your sister's name?": {
+"p": "conversations/pack-13.txt",
+"n": "189"
+},
+"Her name is Layla. She's ten.": {
+"p": "conversations/pack-13.txt",
+"n": "190"
+},
+"And where do you live?": {
+"p": "conversations/pack-13.txt",
+"n": "191"
+},
+"We live in Cairo, but my parents live in Aswan.": {
+"p": "conversations/pack-14.txt",
+"n": "192"
+},
+"I'd like to send this parcel to Egypt.": {
+"p": "conversations/pack-14.txt",
+"n": "193"
+},
+"By air or by sea?": {
+"p": "conversations/pack-14.txt",
+"n": "194"
+},
+"By air. How long does it take?": {
+"p": "conversations/pack-14.txt",
+"n": "195"
+},
+"About a week. That's eighteen dollars.": {
+"p": "conversations/pack-14.txt",
+"n": "196"
+},
+"Fine. Here's my address.": {
+"p": "conversations/pack-14.txt",
+"n": "197"
+},
+"Sun Restaurant, good evening.": {
+"p": "conversations/pack-14.txt",
+"n": "198"
+},
+"Good evening. I'd like to book a table for four.": {
+"p": "conversations/pack-14.txt",
+"n": "199"
+},
+"For when?": {
+"p": "conversations/pack-14.txt",
+"n": "200"
+},
+"Saturday at eight.": {
+"p": "conversations/pack-14.txt",
+"n": "201"
+},
+"Saturday is full. Friday?": {
+"p": "conversations/pack-14.txt",
+"n": "202"
+},
+"Yes, Friday works.": {
+"p": "conversations/pack-14.txt",
+"n": "203"
+},
+"I'm looking for a laptop for work.": {
+"p": "conversations/pack-14.txt",
+"n": "204"
+},
+"How much do you want to spend?": {
+"p": "conversations/pack-14.txt",
+"n": "205"
+},
+"Six hundred at most.": {
+"p": "conversations/pack-14.txt",
+"n": "206"
+},
+"This model is light and fast.": {
+"p": "conversations/pack-15.txt",
+"n": "207"
+},
+"Does it have a warranty?": {
+"p": "conversations/pack-15.txt",
+"n": "208"
+},
+"Two years.": {
+"p": "conversations/pack-15.txt",
+"n": "209"
+},
+"How much is a ticket?": {
+"p": "conversations/pack-15.txt",
+"n": "210"
+},
+"Twelve dollars, six for students.": {
+"p": "conversations/pack-15.txt",
+"n": "211"
+},
+"Is there a tour in English?": {
+"p": "conversations/pack-15.txt",
+"n": "212"
+},
+"At two, but you must book.": {
+"p": "conversations/pack-15.txt",
+"n": "213"
+},
+"Then I'll book two places.": {
+"p": "conversations/pack-15.txt",
+"n": "214"
+},
+"I'd like to join. How much is the membership?": {
+"p": "conversations/pack-15.txt",
+"n": "215"
+},
+"Thirty-five a month, no contract.": {
+"p": "conversations/pack-15.txt",
+"n": "216"
+},
+"Can I try a week first?": {
+"p": "conversations/pack-15.txt",
+"n": "217"
+},
+"Sure, the trial week is free.": {
+"p": "conversations/pack-15.txt",
+"n": "218"
+},
+"Great. When is it quiet here?": {
+"p": "conversations/pack-15.txt",
+"n": "219"
+},
+"Mornings, between eight and ten.": {
+"p": "conversations/pack-15.txt",
+"n": "220"
+},
+"Are you coming to dinner on Friday?": {
+"p": "conversations/pack-15.txt",
+"n": "221"
+},
+"I'd love to. Shall I bring something?": {
+"p": "conversations/pack-16.txt",
+"n": "222"
+},
+"Bring a salad, please.": {
+"p": "conversations/pack-16.txt",
+"n": "223"
+},
+"How many people are coming?": {
+"p": "conversations/pack-16.txt",
+"n": "224"
+},
+"Six. My sister is cooking.": {
+"p": "conversations/pack-16.txt",
+"n": "225"
+},
+"Then I'll bring a cake too.": {
+"p": "conversations/pack-16.txt",
+"n": "226"
+},
+"I'd like to register for the German course.": {
+"p": "conversations/pack-16.txt",
+"n": "227"
+},
+"Do you have your admission letter?": {
+"p": "conversations/pack-16.txt",
+"n": "228"
+},
+"Yes, here. Do I have to pay?": {
+"p": "conversations/pack-16.txt",
+"n": "229"
+},
+"Only the term fee, two hundred dollars.": {
+"p": "conversations/pack-16.txt",
+"n": "230"
+},
+"When does the course start?": {
+"p": "conversations/pack-16.txt",
+"n": "231"
+},
+"On the fifteenth of October.": {
+"p": "conversations/pack-16.txt",
+"n": "232"
+},
+"I'd like to rent a car for three days.": {
+"p": "conversations/pack-16.txt",
+"n": "233"
+},
+"Your licence and credit card, please.": {
+"p": "conversations/pack-16.txt",
+"n": "234"
+},
+"Here you go. Is insurance included?": {
+"p": "conversations/pack-16.txt",
+"n": "235"
+},
+"Yes, with a three hundred dollar excess.": {
+"p": "conversations/pack-16.txt",
+"n": "236"
+},
+"Where is the nearest petrol station?": {
+"p": "conversations/pack-17.txt",
+"n": "237"
+},
+"Just around the corner, on the left.": {
+"p": "conversations/pack-17.txt",
+"n": "238"
+},
+"Excuse me, my food is cold.": {
+"p": "conversations/pack-17.txt",
+"n": "239"
+},
+"I'm sorry. I'll take it back at once.": {
+"p": "conversations/pack-17.txt",
+"n": "240"
+},
+"And I've been waiting twenty minutes.": {
+"p": "conversations/pack-17.txt",
+"n": "241"
+},
+"Would you like something else?": {
+"p": "conversations/pack-17.txt",
+"n": "242"
+},
+"No thanks, just the juice.": {
+"p": "conversations/pack-17.txt",
+"n": "243"
+},
+"What can I get you?": {
+"p": "conversations/pack-17.txt",
+"n": "244"
+},
+"Chicken with rice and salad, please.": {
+"p": "conversations/pack-17.txt",
+"n": "245"
+},
+"To take away or eat here?": {
+"p": "conversations/pack-17.txt",
+"n": "246"
+},
+"To take away. No onions, please.": {
+"p": "conversations/pack-17.txt",
+"n": "247"
+},
+"It'll be ready in twenty minutes.": {
+"p": "conversations/pack-17.txt",
+"n": "248"
+},
+"Perfect, thanks.": {
+"p": "conversations/pack-17.txt",
+"n": "249"
+},
+"Look, this bag is handmade.": {
+"p": "conversations/pack-17.txt",
+"n": "250"
+},
+"It's nice, but sixty is too much.": {
+"p": "conversations/pack-17.txt",
+"n": "251"
+},
+"It's real leather. Fifty, last price.": {
+"p": "conversations/pack-18.txt",
+"n": "252"
+},
+"Forty-five and I take it now.": {
+"p": "conversations/pack-18.txt",
+"n": "253"
+},
+"Deal. Do you want a bag for it?": {
+"p": "conversations/pack-18.txt",
+"n": "254"
+},
+"I'd like to exchange this jacket.": {
+"p": "conversations/pack-18.txt",
+"n": "255"
+},
+"What's the problem with it?": {
+"p": "conversations/pack-18.txt",
+"n": "256"
+},
+"The zip is broken.": {
+"p": "conversations/pack-18.txt",
+"n": "257"
+},
+"Do you have the receipt?": {
+"p": "conversations/pack-18.txt",
+"n": "258"
+},
+"Yes. Can I take another model?": {
+"p": "conversations/pack-18.txt",
+"n": "259"
+},
+"Of course, have a look over there.": {
+"p": "conversations/pack-18.txt",
+"n": "260"
+},
+"The room is very noisy, I can't sleep.": {
+"p": "conversations/pack-18.txt",
+"n": "261"
+},
+"I'm sorry. There's a wedding in the hotel tonight.": {
+"p": "conversations/pack-18.txt",
+"n": "262"
+},
+"Could you give me another room?": {
+"p": "conversations/pack-18.txt",
+"n": "263"
+},
+"Yes, the fifth floor is quieter.": {
+"p": "conversations/pack-18.txt",
+"n": "264"
+},
+"Good. And I'd like a discount for tonight.": {
+"p": "conversations/pack-18.txt",
+"n": "265"
+},
+"I've had no internet for three days.": {
+"p": "conversations/pack-19.txt",
+"n": "266"
+},
+"Have you restarted the router?": {
+"p": "conversations/pack-19.txt",
+"n": "267"
+},
+"Yes, three times. The problem is still there.": {
+"p": "conversations/pack-19.txt",
+"n": "268"
+},
+"We'll send an engineer on Thursday.": {
+"p": "conversations/pack-19.txt",
+"n": "269"
+},
+"Thursday is too late. I work from home.": {
+"p": "conversations/pack-19.txt",
+"n": "270"
+},
+"I'd like to apply for a visa to Germany.": {
+"p": "conversations/pack-19.txt",
+"n": "271"
+},
+"What is the purpose of your visit?": {
+"p": "conversations/pack-19.txt",
+"n": "272"
+},
+"I'm taking a language course for three months.": {
+"p": "conversations/pack-19.txt",
+"n": "273"
+},
+"Do you have health insurance?": {
+"p": "conversations/pack-19.txt",
+"n": "274"
+},
+"Yes, and the school's confirmation letter.": {
+"p": "conversations/pack-19.txt",
+"n": "275"
+},
+"Sorry, can we talk for a moment?": {
+"p": "conversations/pack-19.txt",
+"n": "276"
+},
+"Sure, what's up?": {
+"p": "conversations/pack-19.txt",
+"n": "277"
+},
+"The music is very loud after midnight.": {
+"p": "conversations/pack-19.txt",
+"n": "278"
+},
+"I didn't know. I'm sorry.": {
+"p": "conversations/pack-20.txt",
+"n": "279"
+},
+"No problem. Can we agree on eleven?": {
+"p": "conversations/pack-20.txt",
+"n": "280"
+},
+"Eleven is fine. Thanks for telling me.": {
+"p": "conversations/pack-20.txt",
+"n": "281"
+},
+"The client has moved the deadline. We need to adjust the plan.": {
+"p": "conversations/pack-20.txt",
+"n": "282"
+},
+"That means two weeks less for testing.": {
+"p": "conversations/pack-20.txt",
+"n": "283"
+},
+"Exactly. What do you suggest?": {
+"p": "conversations/pack-20.txt",
+"n": "284"
+},
+"We could deliver half the features later.": {
+"p": "conversations/pack-20.txt",
+"n": "285"
+},
+"Agreed. I'll tell the client today.": {
+"p": "conversations/pack-20.txt",
+"n": "286"
+},
+"Finally, I'll show the results for last quarter.": {
+"p": "conversations/pack-20.txt",
+"n": "287"
+},
+"How do you explain the drop in March?": {
+"p": "conversations/pack-20.txt",
+"n": "288"
+},
+"In March we had supply problems, which are solved now.": {
+"p": "conversations/pack-20.txt",
+"n": "289"
+},
+"When do you expect a recovery?": {
+"p": "conversations/pack-20.txt",
+"n": "290"
+},
+"From the second quarter, when the new supply chain works.": {
+"p": "conversations/pack-21.txt",
+"n": "291"
+},
+"Why should we choose you for this leadership role?": {
+"p": "conversations/pack-21.txt",
+"n": "292"
+},
+"I've built teams in three countries, so I know where things go wrong.": {
+"p": "conversations/pack-21.txt",
+"n": "293"
+},
+"And how do you handle resistance?": {
+"p": "conversations/pack-21.txt",
+"n": "294"
+},
+"I listen first and only change what really needs changing.": {
+"p": "conversations/pack-21.txt",
+"n": "295"
+},
+"That sounds convincing.": {
+"p": "conversations/pack-21.txt",
+"n": "296"
+},
+"Almost nothing gets separated here. It really annoys me.": {
+"p": "conversations/pack-21.txt",
+"n": "297"
+},
+"Some people just don't understand the rules.": {
+"p": "conversations/pack-21.txt",
+"n": "298"
+},
+"Then we need more information, not more fines.": {
+"p": "conversations/pack-21.txt",
+"n": "299"
+},
+"Or smaller bins, so it's easier.": {
+"p": "conversations/pack-21.txt",
+"n": "300"
+},
+"That could really help.": {
+"p": "conversations/pack-21.txt",
+"n": "301"
+},
+"I'd like to take two days off next week.": {
+"p": "conversations/pack-22.txt",
+"n": "302"
+},
+"Why next week in particular?": {
+"p": "conversations/pack-22.txt",
+"n": "303"
+},
+"Because my sister is getting married and I have to travel.": {
+"p": "conversations/pack-22.txt",
+"n": "304"
+},
+"Will you finish the work before you go?": {
+"p": "conversations/pack-22.txt",
+"n": "305"
+},
+"Yes, I'll have everything done by Friday.": {
+"p": "conversations/pack-22.txt",
+"n": "306"
+},
+"I'd like to talk about the rent, it has gone up twice.": {
+"p": "conversations/pack-22.txt",
+"n": "307"
+},
+"The service charges have risen, so I had to react.": {
+"p": "conversations/pack-22.txt",
+"n": "308"
+},
+"I understand, but a twenty per cent increase is too much.": {
+"p": "conversations/pack-22.txt",
+"n": "309"
+},
+"I could offer ten per cent if the contract is extended.": {
+"p": "conversations/pack-22.txt",
+"n": "310"
+},
+"Agreed, but in writing and for two years.": {
+"p": "conversations/pack-22.txt",
+"n": "311"
+},
+"My claim is that language contact accelerates change.": {
+"p": "conversations/pack-23.txt",
+"n": "312"
+},
+"What is that assumption based on?": {
+"p": "conversations/pack-23.txt",
+"n": "313"
+},
+"On an analysis of texts spanning three centuries.": {
+"p": "conversations/pack-23.txt",
+"n": "314"
+},
+"Was the influence of other factors ruled out?": {
+"p": "conversations/pack-23.txt",
+"n": "315"
+},
+"Not entirely, that would be hard to justify methodologically.": {
+"p": "conversations/pack-23.txt",
+"n": "316"
+},
+"Do you support the phase-out, even though security of supply is in doubt?": {
+"p": "conversations/pack-23.txt",
+"n": "317"
+},
+"Reducing the question to supply alone would be irresponsible.": {
+"p": "conversations/pack-23.txt",
+"n": "318"
+},
+"And who bears the cost of the transition?": {
+"p": "conversations/pack-23.txt",
+"n": "319"
+},
+"Once the knock-on costs are counted, the picture looks different.": {
+"p": "conversations/pack-23.txt",
+"n": "320"
+},
+"That sounds like an evasive answer.": {
+"p": "conversations/pack-24.txt",
+"n": "321"
+},
+"It is an attempt to answer a simplified question honestly.": {
+"p": "conversations/pack-24.txt",
+"n": "322"
+}
+}
