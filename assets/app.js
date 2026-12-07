@@ -59,7 +59,20 @@
     synth.speak(u);
   }
   /* ---- recorded audio: real files first, device voice as fallback ---- */
-  var AUDIO = { state: 0, map: {} }, player = null;
+  var AUDIO = { state: 0, map: {}, broken: false }, player = null;
+  /* ---- visible marker when a recorded file fails, instead of silent fallback ---- */
+  function markBroken(btn, text, why){
+    try { console.warn('[audio] recorded audio failed (' + why + '), using device voice:', text); } catch(e){}
+    if (!btn || btn.getAttribute('data-audio-warn')) return;
+    btn.setAttribute('data-audio-warn', '1');
+    var s = document.createElement('span');
+    s.className = 'audio-warn';
+    s.textContent = '⚠';
+    s.title = 'الملف الصوتي مش محمّل — بيتشغل بصوت المتصفح مؤقتًا';
+    s.style.cssText = 'font-size:11px;color:#b45309;margin-inline-start:4px;cursor:help';
+    if (btn.parentNode) btn.parentNode.insertBefore(s, btn.nextSibling);
+  }
+  function fallback(btn, text, why){ markBroken(btn, text, why); speak(text, btn); }
   function audioBase(){ return 'audio/' + pageLang().split('-')[0] + '/'; }
   function loadAudioManifest(){
     if (AUDIO.state) return;
@@ -71,11 +84,11 @@
         if (xhr.status >= 200 && xhr.status < 300){
           try { AUDIO.map = JSON.parse(xhr.responseText) || {}; AUDIO.state = 2; }
           catch(e){ AUDIO.map = {}; AUDIO.state = 0; }
-        } else { AUDIO.state = 0; }
+        } else { AUDIO.state = 0; AUDIO.broken = true; }
       };
-      xhr.onerror = function(){ AUDIO.state = 0; };
+      xhr.onerror = function(){ AUDIO.state = 0; AUDIO.broken = true; };
       xhr.send();
-    } catch(e){ AUDIO.state = 0; }
+    } catch(e){ AUDIO.state = 0; AUDIO.broken = true; }
   }
   function playRecorded(src, btn, text){
     var a;
@@ -87,10 +100,10 @@
       player = null;
     };
     a.onended = done;
-    a.onerror = function(){ done(); speak(text, btn); };
+    a.onerror = function(){ done(); fallback(btn, text, 'file-error'); };
     if (btn){ if (current) current.classList.remove('playing'); current = btn; btn.classList.add('playing'); }
     var p = a.play();
-    if (p && p.catch) p.catch(function(){ done(); speak(text, btn); });
+    if (p && p.catch) p.catch(function(){ done(); fallback(btn, text, 'file-blocked'); });
     return true;
   }
   var PACKS = {};
@@ -103,14 +116,14 @@
       for (i = 0; i < lines.length; i++){
         if (lines[i].slice(0, lines[i].indexOf(' ')) === num){ line = lines[i]; break; }
       }
-      if (!line){ speak(text, btn); return; }
+      if (!line){ fallback(btn, text, 'item-not-in-pack'); return; }
       try {
         var bin = atob(line.slice(line.indexOf(' ') + 1));
         var buf = new Uint8Array(bin.length), j;
         for (j = 0; j < bin.length; j++) buf[j] = bin.charCodeAt(j);
         var url = URL.createObjectURL(new Blob([buf], {type: 'audio/ogg'}));
-        if (!playRecorded(url, btn, text)) speak(text, btn);
-      } catch (e){ speak(text, btn); }
+        if (!playRecorded(url, btn, text)) fallback(btn, text, 'blob-play');
+      } catch (e){ fallback(btn, text, 'decode'); }
     };
     if (PACKS[key]) { use(PACKS[key]); return true; }
     try {
@@ -118,9 +131,9 @@
       xhr.open('GET', audioBase() + key, true);
       xhr.onload = function(){
         if (xhr.status >= 200 && xhr.status < 300){ PACKS[key] = xhr.responseText; use(xhr.responseText); }
-        else { speak(text, btn); }
+        else { fallback(btn, text, 'pack-http-' + xhr.status); }
       };
-      xhr.onerror = function(){ speak(text, btn); };
+      xhr.onerror = function(){ fallback(btn, text, 'pack-network'); };
       xhr.send();
     } catch (e){ return false; }
     return true;
@@ -131,7 +144,11 @@
     e.preventDefault();
     var text = (b.getAttribute('data-say') || '').replace(/\s+/g, ' ').trim();
     var entry = AUDIO.map[text];
-    if (entry && playEntry(entry, b, text)) return;
+    if (entry){
+      if (!playEntry(entry, b, text)) fallback(b, text, 'bad-manifest-entry');
+      return;
+    }
+    if (AUDIO.broken) { fallback(b, text, 'manifest-unavailable'); return; }
     speak(text, b);
   });
 
