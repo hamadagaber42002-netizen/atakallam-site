@@ -1221,16 +1221,16 @@
 "n": "004"
 },
 "école": {
-"p": "alphabet/pack-01.txt",
-"n": "005"
+"p": "test/pack-03.txt",
+"n": "028"
 },
 "femme": {
 "p": "alphabet/pack-01.txt",
 "n": "006"
 },
 "gare": {
-"p": "alphabet/pack-01.txt",
-"n": "007"
+"p": "test/pack-03.txt",
+"n": "033"
 },
 "hôtel": {
 "p": "alphabet/pack-01.txt",
@@ -1249,12 +1249,12 @@
 "n": "011"
 },
 "livre": {
-"p": "alphabet/pack-02.txt",
-"n": "012"
+"p": "test/pack-03.txt",
+"n": "027"
 },
 "maison": {
-"p": "alphabet/pack-02.txt",
-"n": "013"
+"p": "test/pack-03.txt",
+"n": "026"
 },
 "neige": {
 "p": "alphabet/pack-02.txt",
@@ -1265,8 +1265,8 @@
 "n": "015"
 },
 "pain": {
-"p": "alphabet/pack-02.txt",
-"n": "016"
+"p": "test/pack-02.txt",
+"n": "021"
 },
 "quatre": {
 "p": "numbers/pack-01.txt",
@@ -1289,8 +1289,8 @@
 "n": "021"
 },
 "voiture": {
-"p": "alphabet/pack-03.txt",
-"n": "022"
+"p": "test/pack-03.txt",
+"n": "029"
 },
 "wagon": {
 "p": "alphabet/pack-03.txt",
@@ -1361,16 +1361,16 @@
 "n": "002"
 },
 "deux": {
-"p": "numbers/pack-01.txt",
-"n": "003"
+"p": "test/pack-01.txt",
+"n": "011"
 },
 "trois": {
 "p": "numbers/pack-01.txt",
 "n": "004"
 },
 "cinq": {
-"p": "numbers/pack-01.txt",
-"n": "006"
+"p": "test/pack-01.txt",
+"n": "012"
 },
 "six": {
 "p": "numbers/pack-01.txt",
@@ -1389,8 +1389,8 @@
 "n": "010"
 },
 "dix": {
-"p": "numbers/pack-02.txt",
-"n": "011"
+"p": "test/pack-02.txt",
+"n": "013"
 },
 "onze": {
 "p": "numbers/pack-02.txt",
@@ -1453,8 +1453,8 @@
 "n": "026"
 },
 "quatre-vingts": {
-"p": "numbers/pack-04.txt",
-"n": "027"
+"p": "test/pack-02.txt",
+"n": "014"
 },
 "quatre-vingt-dix": {
 "p": "numbers/pack-04.txt",
@@ -1517,12 +1517,12 @@
 "n": "042"
 },
 "quatre-vingt-dix-neuf": {
-"p": "numbers/pack-06.txt",
-"n": "043"
+"p": "test/pack-02.txt",
+"n": "015"
 },
 "cent": {
-"p": "numbers/pack-06.txt",
-"n": "044"
+"p": "test/pack-02.txt",
+"n": "016"
 },
 "cent un": {
 "p": "numbers/pack-06.txt",
@@ -1545,8 +1545,8 @@
 "n": "049"
 },
 "mille": {
-"p": "numbers/pack-07.txt",
-"n": "050"
+"p": "test/pack-02.txt",
+"n": "017"
 },
 "mille un": {
 "p": "numbers/pack-07.txt",
@@ -1781,8 +1781,8 @@
 "n": "028"
 },
 "À quelle heure part le train ?": {
-"p": "words/pack-04.txt",
-"n": "030"
+"p": "test/pack-03.txt",
+"n": "035"
 },
 "Je voudrais réserver une chambre.": {
 "p": "words/pack-04.txt",
@@ -2313,8 +2313,8 @@
 "n": "054"
 },
 "Je m’appelle Sara.": {
-"p": "grammar/pack-05.txt",
-"n": "055"
+"p": "test/pack-01.txt",
+"n": "005"
 },
 "Ils s’appellent Ali et Nour.": {
 "p": "grammar/pack-05.txt",
@@ -3203,5 +3203,189 @@
 "Nous venons d’arriver.": {
 "p": "grammar/pack-24.txt",
 "n": "281"
+},
+"Bonjour": {
+"p": "test/pack-01.txt",
+"n": "001"
+},
+"Merci": {
+"p": "test/pack-01.txt",
+"n": "002"
+},
+"Au revoir": {
+"p": "test/pack-01.txt",
+"n": "003"
+},
+"Comment allez-vous ?": {
+"p": "test/pack-01.txt",
+"n": "004"
+},
+"Enchanté": {
+"p": "test/pack-01.txt",
+"n": "006"
+},
+"S’il vous plaît": {
+"p": "test/pack-01.txt",
+"n": "007"
+},
+"Bonne nuit": {
+"p": "test/pack-01.txt",
+"n": "008"
+},
+"Excusez-moi": {
+"p": "test/pack-01.txt",
+"n": "009"
+},
+"Ça va ?": {
+"p": "test/pack-01.txt",
+"n": "010"
+},
+"premier": {
+"p": "test/pack-02.txt",
+"n": "018"
+},
+"l’addition": {
+"p": "test/pack-02.txt",
+"n": "019"
+},
+"eau": {
+"p": "test/pack-02.txt",
+"n": "020"
+},
+"délicieux": {
+"p": "test/pack-02.txt",
+"n": "022"
+},
+"sans sucre": {
+"p": "test/pack-02.txt",
+"n": "023"
+},
+"végétarien": {
+"p": "test/pack-02.txt",
+"n": "024"
+},
+"serveur": {
+"p": "test/pack-03.txt",
+"n": "025"
+},
+"jour": {
+"p": "test/pack-03.txt",
+"n": "030"
+},
+"grand": {
+"p": "test/pack-03.txt",
+"n": "031"
+},
+"beau": {
+"p": "test/pack-03.txt",
+"n": "032"
+},
+"billet": {
+"p": "test/pack-03.txt",
+"n": "034"
+},
+"retardé": {
+"p": "test/pack-03.txt",
+"n": "036"
+},
+"aéroport": {
+"p": "test/pack-04.txt",
+"n": "037"
+},
+"voyage": {
+"p": "test/pack-04.txt",
+"n": "038"
+},
+"Combien de temps": {
+"p": "test/pack-04.txt",
+"n": "039"
+},
+"en métro": {
+"p": "test/pack-04.txt",
+"n": "040"
+},
+"cher": {
+"p": "test/pack-04.txt",
+"n": "041"
+},
+"taille": {
+"p": "test/pack-04.txt",
+"n": "042"
+},
+"C’est en solde": {
+"p": "test/pack-04.txt",
+"n": "043"
+},
+"reçu": {
+"p": "test/pack-04.txt",
+"n": "044"
+},
+"Je regarde seulement": {
+"p": "test/pack-04.txt",
+"n": "045"
+},
+"prix": {
+"p": "test/pack-04.txt",
+"n": "046"
+},
+"il faut": {
+"p": "test/pack-04.txt",
+"n": "047"
+},
+"je viens de finir": {
+"p": "test/pack-04.txt",
+"n": "048"
+},
+"elle est venue": {
+"p": "test/pack-05.txt",
+"n": "049"
+},
+"j’étais": {
+"p": "test/pack-05.txt",
+"n": "050"
+},
+"hier": {
+"p": "test/pack-05.txt",
+"n": "051"
+},
+"À mon avis": {
+"p": "test/pack-05.txt",
+"n": "052"
+},
+"Je ne suis pas d’accord": {
+"p": "test/pack-05.txt",
+"n": "053"
+},
+"en revanche": {
+"p": "test/pack-05.txt",
+"n": "054"
+},
+"il me semble que": {
+"p": "test/pack-05.txt",
+"n": "055"
+},
+"cela dépend": {
+"p": "test/pack-05.txt",
+"n": "056"
+},
+"il faut nuancer": {
+"p": "test/pack-05.txt",
+"n": "057"
+},
+"exagéré": {
+"p": "test/pack-05.txt",
+"n": "058"
+},
+"point de vue": {
+"p": "test/pack-05.txt",
+"n": "059"
+},
+"prudent": {
+"p": "test/pack-05.txt",
+"n": "060"
+},
+"Veuillez trouver ci-joint": {
+"p": "test/pack-06.txt",
+"n": "061"
 }
 }
