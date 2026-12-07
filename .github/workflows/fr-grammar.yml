@@ -1,0 +1,294 @@
+name: fr-grammar
+on:
+  push:
+    paths:
+      - '.github/workflows/fr-grammar.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Build the French grammar page and patch the site
+        run: |
+          python3 - <<'PY'
+          import io, re, glob, os
+
+          SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 8.6a4.5 4.5 0 0 1 0 6.8l-1-1.2a3.2 3.2 0 0 0 0-4.4l1-1.2z"/><path d="M18.8 6a8 8 0 0 1 0 12l-1-1.2a6.6 6.6 0 0 0 0-9.6l1-1.2z"/></svg>'
+          NAMES = {'A1': 'مبتدئ', 'A2': 'ما قبل المتوسط', 'B1': 'متوسط', 'B2': 'فوق المتوسط', 'C1': 'متقدم', 'C2': 'إتقان'}
+          ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+          ISO = 'dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"'
+          CHIPS = ('<a class="chip" href="grammar.html">الإنجليزية</a>'
+                   '<a class="chip" href="grammar-de.html">الألمانية</a>'
+                   '<a class="chip" href="grammar-ru.html">الروسية</a>'
+                   '<a class="chip on" href="grammar-fr.html">الفرنسية</a>')
+          CEFR = ('<p class="lede" style="margin:0 0 18px">المستويات هنا موزّعة على الإطار الأوروبي المرجعي '
+                  '<span %s>CEFR</span>: <span %s>DELF</span> يغطي <span %s>A1</span> إلى <span %s>B2</span>، '
+                  'و<span %s>DALF</span> يغطي <span %s>C1</span> و<span %s>C2</span>.</p>'
+                  % (ISO, ISO, ISO, ISO, ISO, ISO, ISO))
+
+          NEW = [
+          ('A1', 'أدوات التعريف <span class="ltr">le / la / les</span>', 'أداة التعريف تطابق جنس الاسم وعدده: <span class="ltr">le</span> للمذكر و<span class="ltr">la</span> للمؤنث و<span class="ltr">les</span> للجمع، وتصير <span class="ltr">l’</span> قبل حرف علة أو <span class="ltr">h</span> صامتة.', [('le livre', 'لُو ليڤر', 'الكتاب'), ('la maison', 'لا ميزون', 'البيت'), ('l’école', 'ليكول', 'المدرسة')]),
+           ('A1', 'أدوات النكرة <span class="ltr">un / une / des</span>', '<span class="ltr">un</span> للمذكر و<span class="ltr">une</span> للمؤنث و<span class="ltr">des</span> للجمع، وتقابل «واحد/بعض» في العربية.', [('un livre', 'أَن ليڤر', 'كتاب'), ('une table', 'أُن تابْل', 'طاولة'), ('des amis', 'ديز أمي', 'أصدقاء')]),
+           ('A1', 'جنس الاسم', 'لا قاعدة قاطعة، لكن النهايات تساعد: <span class="ltr">-tion</span> و<span class="ltr">-té</span> مؤنثة غالباً، و<span class="ltr">-ment</span> و<span class="ltr">-eau</span> مذكرة غالباً.', [('la nation', 'لا ناسيون', 'الأمة'), ('la liberté', 'لا ليبرتيه', 'الحرية'), ('le mouvement', 'لُو موڤمان', 'الحركة')]),
+           ('A1', 'جمع الأسماء', 'الجمع يُصنع بإضافة <span class="ltr">-s</span>، والأسماء المنتهية بـ <span class="ltr">-eau</span> و<span class="ltr">-eu</span> تأخذ <span class="ltr">-x</span>، والمنتهية بـ <span class="ltr">-al</span> تصير <span class="ltr">-aux</span> في الغالب.', [('les livres', 'لي ليڤر', 'الكتب'), ('les bateaux', 'لي باتو', 'القوارب'), ('les chevaux', 'لي شُڤو', 'الأحصنة')]),
+           ('A1', 'الفعل <span class="ltr">être</span> في الحاضر', '<span class="ltr">être</span> «يكون» فعل شاذ وأكثر الأفعال استعمالاً، ويأتي خبراً بلا فعل في العربية: <span class="ltr">je suis étudiant</span> «أنا طالب».', [('je suis', 'جُو سْوي', 'أنا أكون'), ('tu es', 'تُو إيه', 'أنت تكون'), ('ils sont', 'إيل سون', 'هم يكونون')]),
+           ('A1', 'الفعل <span class="ltr">avoir</span> في الحاضر', '<span class="ltr">avoir</span> «يملك»، ويُستعمل في التعبيرات اليومية مثل <span class="ltr">avoir faim</span> «يشعر بالجوع».', [('j’ai', 'جيه', 'عندي'), ('tu as', 'تُو آ', 'عندك'), ('nous avons', 'نوزاڤون', 'عندنا')]),
+           ('A1', 'أفعال المجموعة الأولى <span class="ltr">-er</span>', 'معظم الأفعال تنتهي في المصدر بـ <span class="ltr">-er</span>، ونهاياتها في الحاضر: <span class="ltr">-e, -es, -e, -ons, -ez, -ent</span>. والنهايات <span class="ltr">-e</span> و<span class="ltr">-es</span> و<span class="ltr">-ent</span> لا تُلفظ.', [('je parle', 'جُو بارل', 'أتحدث'), ('nous parlons', 'نو بارلون', 'نتحدث'), ('ils parlent', 'إيل بارل', 'يتحدثون')]),
+           ('A1', 'النفي <span class="ltr">ne … pas</span>', 'النفي يُطوّق الفعل: <span class="ltr">ne</span> قبله و<span class="ltr">pas</span> بعده، وتصير <span class="ltr">ne</span> <span class="ltr">n’</span> قبل حرف علة. وبعد النفي تُستعمل <span class="ltr">de</span> بدل أداة النكرة.', [('Je ne parle pas.', 'جُو نُو بارل پا', 'أنا لا أتحدث'), ('Il n’est pas là.', 'إيل نيه پا لا', 'هو ليس هنا'), ('Nous n’avons pas de voiture.', 'نو ناڤون پا دُو ڤواتور', 'ليس عندنا سيارة')]),
+           ('A1', 'السؤال', 'ثلاث طرق: بالنغمة وحدها، وبـ <span class="ltr">est-ce que</span>، وبقلب الفاعل والضمير، والأخيرة أكثر رسمية.', [('Tu parles français ?', 'تُو بارل فرونسيه', 'هل تتحدث الفرنسية؟'), ('Est-ce que tu viens ?', 'إيسكُو تُو ڤيان', 'هل تأتي؟'), ('Parlez-vous anglais ?', 'بارليه ڤو أنغليه', 'هل تتحدث الإنجليزية؟')]),
+           ('A1', 'الصفة: المطابقة والموقع', 'الصفة تطابق الاسم في الجنس والعدد، وتأتي بعده عادة، لكن صفات قصيرة شائعة (كبير، صغير، جميل، جديد، طيب) تسبقه.', [('une voiture rouge', 'أُن ڤواتور روج', 'سيارة حمراء'), ('une grande maison', 'أُن غروند ميزون', 'بيت كبير'), ('des livres intéressants', 'دي ليڤر إنتيريسان', 'كتب ممتعة')]),
+           ('A1', 'الضمائر الشخصية الفاعلة', 'الضمائر الفاعلة ستة: <span class="ltr">je, tu, il/elle, nous, vous, ils/elles</span>. و<span class="ltr">vous</span> للمخاطب المفرد الرسمي أيضاً.', [('je / tu / il', 'جُو / تُو / إيل', 'أنا / أنت / هو'), ('nous / vous / ils', 'نو / ڤو / إيل', 'نحن / أنتم / هم'), ('elle / elles', 'إيل / إيل', 'هي / هنّ')]),
+           ('A1', '<span class="ltr">Il y a</span>', '<span class="ltr">il y a</span> «هناك/يوجد»، ولا يتغير مع الجمع. وفي النفي <span class="ltr">il n’y a pas de</span>.', [('Il y a un chat.', 'إل يا أَن شا', 'هناك قط'), ('Il n’y a pas de place.', 'إل نيا پا دُو بلاس', 'لا يوجد مكان'), ('Il y a des fleurs.', 'إل يا دي فلور', 'هناك زهور')]),
+           ('A1', '<span class="ltr">C’est</span> و<span class="ltr">il est</span>', '<span class="ltr">c’est</span> + اسم أو ضمير للتعريف، و<span class="ltr">il est</span> + صفة أو مهنة بلا أداة.', [('C’est mon frère.', 'سيه مون فغير', 'هذا أخي'), ('Il est médecin.', 'إيل إيه ميدسان', 'هو طبيب'), ('C’est difficile.', 'سيه ديفيسيل', 'هذا صعب')]),
+           ('A1', 'حروف الجر المكانية', 'أشهرها <span class="ltr">dans</span> «في» و<span class="ltr">sur</span> «على» و<span class="ltr">sous</span> «تحت» و<span class="ltr">devant</span> «أمام» و<span class="ltr">à côté de</span> «بجانب».', [('dans la boîte', 'دون لا بوات', 'في العلبة'), ('sur la table', 'سور لا تابْل', 'على الطاولة'), ('à côté de la porte', 'آ كوتيه دُو لا پورت', 'بجانب الباب')]),
+           ('A1', 'الأدوات المدمجة <span class="ltr">au / du / aux / des</span>', '<span class="ltr">à + le = au</span>، و<span class="ltr">à + les = aux</span>، و<span class="ltr">de + le = du</span>، و<span class="ltr">de + les = des</span>.', [('au marché', 'أو مارشيه', 'إلى السوق'), ('du pain', 'دُو پان', 'بعض الخبز'), ('aux enfants', 'أوز أونفون', 'للأطفال')]),
+           ('A1', 'صفات الملكية', '<span class="ltr">mon, ma, mes</span> و<span class="ltr">ton, ta, tes</span> و<span class="ltr">son, sa, ses</span>: تطابق الشيء المملوك لا المالك.', [('mon livre', 'مون ليڤر', 'كتابي'), ('ma sœur', 'ما سُور', 'أختي'), ('ses amis', 'سيه زامي', 'أصدقاؤه')]),
+           ('A1', 'صفات الإشارة <span class="ltr">ce / cette / ces</span>', '<span class="ltr">ce</span> للمذكر و<span class="ltr">cette</span> للمؤنث و<span class="ltr">ces</span> للجمع، وتصير <span class="ltr">cet</span> قبل المذكر الذي يبدأ بحرف علة.', [('ce livre', 'سُو ليڤر', 'هذا الكتاب'), ('cette maison', 'سيت ميزون', 'هذا البيت'), ('ces gens', 'سيه جون', 'هؤلاء الناس')]),
+           ('A1', 'المستقبل القريب <span class="ltr">aller + infinitif</span>', 'المستقبل القريب يُبنى من <span class="ltr">aller</span> في الحاضر + المصدر: <span class="ltr">je vais partir</span> «سأرحل الآن».', [('Je vais partir.', 'جُو ڤيه بارتير', 'سأرحل'), ('Nous allons manger.', 'نوز الون مانجيه', 'سنأكل'), ('Il va pleuvoir.', 'إيل ڤا بلُوڤوار', 'ستمطر')]),
+           ('A1', 'الأفعال الانعكاسية <span class="ltr">s’appeler</span>', 'في الأفعال الانعكاسية يعود الفعل على الفاعل، ويأتي معه ضمير منعكس: <span class="ltr">me, te, se, nous, vous, se</span>.', [('Je m’appelle Sara.', 'جُو مابيل سارا', 'اسمي سارة'), ('Comment tu t’appelles ?', 'كومان تُو تابيل', 'ما اسمك؟'), ('Ils s’appellent Ali et Nour.', 'إيل سابيل علي ونور', 'اسمهما علي ونور')]),
+          ('A2', 'الماضي المركب مع <span class="ltr">avoir</span>', 'يُبنى من <span class="ltr">avoir</span> في الحاضر + اسم المفعول: <span class="ltr">parler → parlé</span>. ولا يتطابق اسم المفعول مع الفاعل في هذه الحالة.', [('J’ai parlé.', 'جيه بارليه', 'تحدثت'), ('Nous avons fini.', 'نوزاڤون فيني', 'انتهينا'), ('Ils ont vendu la voiture.', 'إيلزون ڤوندو لا ڤواتور', 'باعوا السيارة')]),
+           ('A2', 'الماضي المركب مع <span class="ltr">être</span>', 'أفعال الحركة والتغير (aller, venir, partir, arriver, naître, mourir…) تأخذ <span class="ltr">être</span>، ويتطابق اسم المفعول مع الفاعل: <span class="ltr">elle est allée</span>.', [('Je suis allé au marché.', 'جُو سْويز أليه أو مارشيه', 'ذهبت إلى السوق'), ('Elle est partie tôt.', 'إيل إيه بارتي تو', 'رحلت مبكراً'), ('Ils sont venus hier.', 'إيل سون ڤُنو إيير', 'جاؤوا أمس')]),
+           ('A2', 'الماضي الناقص <span class="ltr">imparfait</span>', 'يصف حالة أو عادة في الماضي: نأخذ جذع <span class="ltr">nous</span> في الحاضر ونضيف <span class="ltr">-ais, -ais, -ait, -ions, -iez, -aient</span>.', [('Quand j’étais petit…', 'كون جيتيه پوتي', 'حين كنت صغيراً…'), ('Nous habitions à Paris.', 'نوزابيتيون آ باري', 'كنا نسكن في باريس'), ('Il pleuvait souvent.', 'إل بلُوڤيه سوڤان', 'كانت تمطر كثيراً')]),
+           ('A2', 'المستقبل البسيط', 'نضيف إلى المصدر النهايات <span class="ltr">-ai, -as, -a, -ons, -ez, -ont</span>، وبعض الأفعال لها جذع شاذ مثل <span class="ltr">être → ser-</span> و<span class="ltr">avoir → aur-</span>.', [('Je parlerai demain.', 'جُو بارلُوريه دُومان', 'سأتحدث غداً'), ('Nous serons là.', 'نو سُرون لا', 'سنكون هناك'), ('Tu auras le temps.', 'تُو أورا لُو تون', 'سيكون عندك وقت')]),
+           ('A2', 'المفعول به المباشر: الضمائر', 'نستبدل الاسم المباشر بـ <span class="ltr">le, la, les</span>، ويأتي الضمير قبل الفعل: <span class="ltr">je le vois</span>.', [('Je le vois.', 'جُو لُو ڤوا', 'أراه'), ('Elle les achète.', 'إيل ليز أشيت', 'تشتريها'), ('Tu la connais ?', 'تُو لا كونيه', 'هل تعرفها؟')]),
+           ('A2', 'المفعول به غير المباشر: <span class="ltr">lui / leur</span>', 'للمذكر والمؤنث المفرد <span class="ltr">lui</span>، وللجمع <span class="ltr">leur</span>، وتأتي قبل الفعل أيضاً.', [('Je lui parle.', 'جُو لْوي بارل', 'أتحدث إليه'), ('Il leur écrit.', 'إيل لُور إيكريه', 'يكتب إليهم'), ('Tu lui as téléphoné ?', 'تُو لْوي آ تيليفونيه', 'هل هاتفته؟')]),
+           ('A2', 'الضميران <span class="ltr">y</span> و<span class="ltr">en</span>', '<span class="ltr">y</span> يعوّض عن مكان أو عن شيء مسبوق بـ <span class="ltr">à</span>، و<span class="ltr">en</span> يعوّض عن كمية أو عن شيء مسبوق بـ <span class="ltr">de</span>.', [('J’y vais.', 'جيه ڤيه', 'أنا ذاهب إلى هناك'), ('Il en veut.', 'إيل أون ڤُو', 'يريد بعضاً منه'), ('Nous y pensons.', 'نوزي پونسون', 'نفكر في الأمر')]),
+           ('A2', 'المقارنة', '<span class="ltr">plus … que</span> «أكثر من» و<span class="ltr">moins … que</span> «أقل من» و<span class="ltr">aussi … que</span> «مثل». وشواذ: <span class="ltr">bon → meilleur</span>، <span class="ltr">bien → mieux</span>.', [('Il est plus grand que moi.', 'إيل إيه بلوس غرون كُو موا', 'هو أطول مني'), ('Elle chante mieux que lui.', 'إيل شانت مْيو كُو لْوي', 'تغني أفضل منه'), ('C’est aussi cher qu’avant.', 'سيه أوسي شير كاڤون', 'السعر مثل السابق')]),
+           ('A2', 'التفضيل', 'التفضيل: <span class="ltr">le/la/les plus</span> أو <span class="ltr">le/la/les moins</span> + الصفة، والأداة تطابق الاسم.', [('C’est le plus beau jour.', 'سيه لُو بلوس بو جور', 'إنه أجمل يوم'), ('C’est la moins chère.', 'سيه لا موان شير', 'إنها الأرخص'), ('les meilleurs restaurants', 'لي ميّور ريستوران', 'أفضل المطاعم')]),
+           ('A2', 'الضمائر الموصولة <span class="ltr">qui / que</span>', '<span class="ltr">qui</span> فاعل الجملة الموصولة، و<span class="ltr">que</span> مفعولها المباشر، ويصير <span class="ltr">qu’</span> قبل حرف علة.', [('L’homme qui parle est mon oncle.', 'لوم كي بارل إيه مون أونكل', 'الرجل الذي يتحدث عمّي'), ('Le livre que je lis est bon.', 'لُو ليڤر كُو جُو لي إيه بون', 'الكتاب الذي أقرأه جيد'), ('La ville qu’il aime.', 'لا ڤيل كيل إيم', 'المدينة التي يحبها')]),
+           ('A2', '<span class="ltr">depuis / pendant / il y a</span>', '<span class="ltr">depuis</span> «منذ» مع فعل في الحاضر، و<span class="ltr">pendant</span> «طوال» لمدة منتهية، و<span class="ltr">il y a</span> «قبل» مع الماضي.', [('J’habite ici depuis deux ans.', 'جابيت إيسي دُوبوي دون أون', 'أسكن هنا منذ سنتين'), ('J’ai travaillé pendant trois heures.', 'جيه ترافايه پوندان تروا زُور', 'عملت ثلاث ساعات'), ('Il est parti il y a une heure.', 'إيل إيه بارتي إيل يا أُن أُور', 'رحل قبل ساعة')]),
+           ('A2', 'صيغة الأمر', 'في الأمر نحذف الضمير الفاعل: <span class="ltr">parle, parlons, parlez</span>. وأفعال <span class="ltr">-er</span> تفقد <span class="ltr">-s</span> في المفرد المخاطب.', [('Parle plus lentement.', 'بارل بلوس لونتمون', 'تحدث أبطأ'), ('Finissons le travail.', 'فينيسون لُو ترافاي', 'لننهِ العمل'), ('Écoutez-moi.', 'إيكوتيه موا', 'اسمعوني')]),
+           ('A2', 'أفعال شاذة أساسية', 'أفعال تتكرر كثيراً ولها تصريف شاذ: <span class="ltr">aller, faire, venir, prendre, pouvoir, vouloir, devoir</span>.', [('Je vais au travail.', 'جُو ڤيه أو ترافاي', 'أذهب إلى العمل'), ('Nous faisons du sport.', 'نو فُوزون دو سپور', 'نمارس الرياضة'), ('Je peux venir.', 'جُو پُو ڤُنير', 'أستطيع المجيء')]),
+           ('A2', 'الظروف المنتهية بـ <span class="ltr">-ment</span>', 'أكثر الظروف تُبنى من صيغة المؤنث للصفة + <span class="ltr">-ment</span>: <span class="ltr">lent → lente → lentement</span>.', [('Il parle lentement.', 'إيل بارل لونتمون', 'يتحدث ببطء'), ('Elle travaille sérieusement.', 'إيل ترافاي سيريُوزمون', 'تعمل بجد'), ('Répondez rapidement.', 'ريپونديه رابيدمون', 'أجيبوا بسرعة')]),
+           ('A2', 'أدوات التجزئة <span class="ltr">du / de la / des</span>', 'للتعبير عن كمية غير محددة من شيء غير معدود: <span class="ltr">du pain</span>، <span class="ltr">de la viande</span>، <span class="ltr">des légumes</span>. وفي النفي تصير <span class="ltr">de</span>.', [('Je mange du pain.', 'جُو مانج دُو پان', 'آكل خبزاً'), ('Il boit de l’eau.', 'إيل بوا دُو لو', 'يشرب ماءً'), ('Je ne bois pas de café.', 'جُو نُو بوا پا دُو كافيه', 'لا أشرب قهوة')]),
+           ('A2', 'الكم: <span class="ltr">trop / assez / beaucoup</span>', '<span class="ltr">trop</span> «أكثر من اللازم»، و<span class="ltr">assez</span> «كفاية»، و<span class="ltr">beaucoup</span> «كثيراً»، ويأتي بعدها <span class="ltr">de</span> عند وجود اسم.', [('C’est trop cher.', 'سيه ترو شير', 'هذا غالٍ جداً'), ('J’ai assez de temps.', 'جيه أسيه دُو تون', 'عندي وقت كافٍ'), ('Il travaille beaucoup.', 'إيل ترافاي بوكو', 'يعمل كثيراً')]),
+           ('A2', 'أدوات الاستفهام <span class="ltr">quel / lequel</span>', '<span class="ltr">quel</span> «أي» يطابق الاسم: <span class="ltr">quel, quelle, quels, quelles</span>، و<span class="ltr">lequel</span> يأتي وحده بدل الاسم.', [('Quel livre veux-tu ?', 'كيل ليڤر ڤُو تُو', 'أي كتاب تريد؟'), ('Quelle heure est-il ?', 'كيل أُور إيتيل', 'كم الساعة؟'), ('Lequel préfères-tu ?', 'لُوكيل پريفر تُو', 'أيّهما تفضل؟')]),
+           ('A2', 'الضمير <span class="ltr">on</span>', '<span class="ltr">on</span> يعني «المرء/الناس» ويأخذ تصريف المفرد الغائب، ويُستعمل في الكلام اليومي بدل <span class="ltr">nous</span>.', [('On va au cinéma.', 'أون ڤا أو سينما', 'سنذهب إلى السينما'), ('On mange ici.', 'أون مانج إيسي', 'يأكل الناس هنا'), ('On ne sait jamais.', 'أون نُو سيه جاميه', 'لا أحد يعلم')]),
+          ('B1', 'الماضي السابق <span class="ltr">plus-que-parfait</span>', 'حدث سابق لحدث ماضٍ آخر: <span class="ltr">avoir/être</span> في الماضي الناقص + اسم المفعول.', [('J’avais déjà mangé.', 'جافيه ديجا مانجيه', 'كنت قد أكلت بالفعل'), ('Elle était partie avant midi.', 'إيل إيتيه بارتي أڤون ميدي', 'كانت قد رحلت قبل الظهر'), ('Nous avions fini le travail.', 'نوزاڤيون فيني لُو ترافاي', 'كنا قد أنهينا العمل')]),
+           ('B1', 'صيغة الشرط <span class="ltr">conditionnel présent</span>', 'تُبنى من جذع المستقبل + نهايات الماضي الناقص: <span class="ltr">-ais, -ais, -ait, -ions, -iez, -aient</span>. وتُستعمل للطلب المؤدب والافتراض.', [('Je voudrais un café.', 'جُو ڤودريه أَن كافيه', 'أودّ قهوة'), ('Il pourrait venir.', 'إيل پُوريه ڤُنير', 'قد يستطيع المجيء'), ('Nous serions contents.', 'نو سيريون كونتان', 'سنكون سعداء')]),
+           ('B1', 'الشرط بـ <span class="ltr">si</span>', '<span class="ltr">si</span> + حاضر ← نتيجة في الحاضر أو المستقبل (شرط واقعي)، و<span class="ltr">si</span> + ماضٍ ناقص ← شرط حاضر (شرط غير واقعي). ولا يأتي <span class="ltr">si</span> مع المستقبل ولا مع الشرط.', [('Si j’avais de l’argent, j’achèterais une voiture.', 'سي جافيه دُو لارجون، جاشيتُوريه أُن ڤواتور', 'لو كان عندي مال لاشتريت سيارة'), ('S’il pleut, je reste.', 'سيل بلُو، جُو ريست', 'إن أمطرت أبقى'), ('Si tu venais, on sortirait.', 'سي تُو ڤُنيه، أون سورتيريه', 'لو أتيت لخرجنا')]),
+           ('B1', 'الأمر مع ضمائر المفعول', 'في الأمر المثبت يأتي الضمير بعد الفعل موصولاً بشرطة، وفي الأمر المنفي يسبق الفعل: <span class="ltr">donne-le-moi</span> مقابل <span class="ltr">ne le lui dis pas</span>.', [('Donne-le-moi.', 'دون لُو موا', 'أعطني إياه'), ('Ne le lui dis pas.', 'نُو لُو لوي دي پا', 'لا تقله له'), ('Lève-toi.', 'ليڤ توا', 'انهض')]),
+           ('B1', 'الضميران الموصولان <span class="ltr">dont / où</span>', '<span class="ltr">dont</span> يعوّض عن <span class="ltr">de + اسم</span>، و<span class="ltr">où</span> يعوّض عن مكان أو زمان.', [('Le film dont je parle.', 'لُو فيلم دون جُو بارل', 'الفيلم الذي أتحدث عنه'), ('La ville où je suis né.', 'لا ڤيل أو جُو سْويز نيه', 'المدينة التي وُلدت فيها'), ('Le jour où il est parti.', 'لُو جور أو إيل إيه بارتي', 'اليوم الذي رحل فيه')]),
+           ('B1', 'ضمائر الإشارة <span class="ltr">celui / celle</span>', '<span class="ltr">celui, celle, ceux, celles</span> تحل محل الاسم المذكور سابقاً، وتُتبع بـ <span class="ltr">de</span> أو <span class="ltr">qui/que</span> أو <span class="ltr">-ci/-là</span>.', [('Celui de droite est plus grand.', 'سيلْوي دُو دروات إيه بلوس غرون', 'الذي على اليمين أكبر'), ('Ceux qui travaillent réussissent.', 'سُو كي ترافاي ريوسيس', 'الذين يعملون ينجحون'), ('Celle-ci me plaît.', 'سيل سي مُو پليه', 'هذه تعجبني')]),
+           ('B1', 'ضمائر الملكية <span class="ltr">le mien / le tien</span>', 'تُبنى من أداة التعريف + صيغة الملكية: <span class="ltr">le mien, le tien, le sien, le nôtre, le vôtre, le leur</span>، وتطابق الاسم.', [('C’est le mien.', 'سيه لُو مْيان', 'هذا لي'), ('La tienne est neuve.', 'لا تيين إيه نُوڤ', 'الخاصة بك جديدة'), ('Les nôtres sont prêts.', 'لي نوتغ سون پريه', 'الخاصة بنا جاهزة')]),
+           ('B1', 'صيغة الشرط بعد <span class="ltr">il faut que</span>', 'بعد التعبيرات التي تدل على الضرورة أو الرغبة أو الشك يأتي الفعل في صيغة <span class="ltr">subjonctif</span>: <span class="ltr">que je fasse, que tu ailles</span>.', [('Il faut que tu viennes.', 'إيل فو كُو تُو ڤيان', 'يجب أن تأتي'), ('Je veux que tu sois là.', 'جُو ڤُو كُو تُو سوا لا', 'أريدك أن تكون هنا'), ('Bien qu’il soit tard…', 'بيان كيل سوا تار', 'رغم أن الوقت متأخر…')]),
+           ('B1', 'المبني للمجهول', 'يُبنى من <span class="ltr">être</span> + اسم المفعول، ويتطابق مع الفاعل، والفاعل الحقيقي يُسبق بـ <span class="ltr">par</span>.', [('Le livre a été écrit par un professeur.', 'لُو ليڤر آ إيتيه إيكري پار أَن پروفيسُور', 'الكتاب كُتب على يد أستاذ'), ('Les portes sont fermées.', 'لي پورت سون فيرميه', 'الأبواب مغلقة'), ('La décision a été prise hier.', 'لا ديسيزيون آ إيتيه پريز إيير', 'اتُّخذ القرار أمس')]),
+           ('B1', 'الكلام غير المباشر', 'عند نقل الكلام يتغير الزمن والضمائر والظروف: <span class="ltr">présent → imparfait</span>، و<span class="ltr">passé composé → plus-que-parfait</span>، و<span class="ltr">demain → le lendemain</span>.', [('Il a dit qu’il viendrait.', 'إيل آ دي كيل فياندره', 'قال إنه سيأتي'), ('Elle a expliqué qu’elle était malade.', 'إيل آ إكسبليكه كيل إيتيه مالاد', 'أوضحت أنها كانت مريضة'), ('Il m’a demandé si j’avais fini.', 'إيل ما دُومانده سي جافيه فيني', 'سألني إن كنت قد انتهيت')]),
+           ('B1', 'مطابقة اسم المفعول مع المفعول المقدم', 'مع <span class="ltr">avoir</span> يتطابق اسم المفعول مع المفعول المباشر إذا سبقه: <span class="ltr">les lettres que j’ai écrites</span>.', [('Les lettres que j’ai écrites.', 'لي ليتر كُو جيه إيكريت', 'الرسائل التي كتبتها'), ('La décision qu’il a prise.', 'لا ديسيزيون كيل آ پريز', 'القرار الذي اتخذه'), ('Je les ai vus.', 'جُو ليز إيه ڤو', 'رأيتهم')]),
+           ('B1', 'الأفعال الانعكاسية ومعانيها', 'بعض الأفعال يتغير معناها مع <span class="ltr">se</span>: <span class="ltr">appeler</span> «ينادي» و<span class="ltr">s’appeler</span> «يُسمّى»، و<span class="ltr">lever</span> «يرفع» و<span class="ltr">se lever</span> «ينهض».', [('Je me lève à sept heures.', 'جُو مُو لِيڤ آ سيت أُور', 'أنهض في السابعة'), ('Ils se sont rencontrés hier.', 'إيل سُو سون رونكونتره إيير', 'التقيا أمس'), ('Elle s’est couchée tard.', 'إيل سيه كوشيه تار', 'نامت متأخرة')]),
+           ('B1', 'المستقبل السابق <span class="ltr">futur antérieur</span>', 'حدث يسبق حدثاً مستقبلاً: <span class="ltr">avoir/être</span> في المستقبل + اسم المفعول.', [('Quand j’aurai fini, je sortirai.', 'كون جُوريه فيني، جُو سورتيريه', 'حين أنتهي سأخرج'), ('Il sera déjà parti.', 'إيل سُورا ديجا بارتي', 'سيكون قد رحل بالفعل'), ('Nous aurons tout préparé.', 'نوز أورون تو پريپاريه', 'سنكون قد حضّرنا كل شيء')]),
+           ('B1', 'الروابط المنطقية', '<span class="ltr">donc</span> «إذن»، و<span class="ltr">pourtant</span> «مع ذلك»، و<span class="ltr">en effet</span> «في الواقع»، و<span class="ltr">par conséquent</span> «وبالتالي».', [('Il pleut, donc je reste.', 'إيل بلُو، دونك جُو ريست', 'تمطر، إذن أبقى'), ('Il est jeune, pourtant il est sage.', 'إيل إيه جُون، پورتون إيل إيه ساج', 'هو شاب، مع ذلك حكيم'), ('Il a étudié, par conséquent il a réussi.', 'إيل آ إتوديه، پار كونسيكون إيل آ ريوسي', 'درس، وبالتالي نجح')]),
+           ('B1', 'الضمير <span class="ltr">en</span> مع الكميات', '<span class="ltr">en</span> يعوّض عن اسم مسبوق بكمية: <span class="ltr">J’en ai deux</span> «عندي اثنان منها».', [('J’en ai trois.', 'جان إيه تروا', 'عندي ثلاثة منها'), ('Il en reste un peu.', 'إيل أون ريست أَن پُو', 'بقي القليل منه'), ('Combien en veux-tu ?', 'كونبيان أون ڤُو تُو', 'كم تريد منها؟')]),
+           ('B1', 'موضع الظروف في الماضي المركب', 'في الماضي المركب توضع ظروف مثل <span class="ltr">déjà, souvent, jamais</span> بين الفعل المساعد واسم المفعول.', [('J’ai déjà vu ce film.', 'جيه ديجا ڤو سُو فيلم', 'رأيت هذا الفيلم بالفعل'), ('Il n’a jamais voyagé.', 'إيل نا جاميه ڤواياجيه', 'لم يسافر قط'), ('Nous avons souvent parlé.', 'نوزاڤون سوڤان بارليه', 'تحدثنا كثيراً')]),
+           ('B1', 'المقارنة بين الأسماء والأفعال', 'تُقارن الأسماء بـ <span class="ltr">plus de / moins de / autant de</span> + اسم، والأفعال بـ <span class="ltr">plus / moins / autant</span> + فعل.', [('Il a plus de temps que moi.', 'إيل آ بلوس دُو تون كُو موا', 'عنده وقت أكثر مني'), ('Elle travaille autant que lui.', 'إيل ترافاي أوتان كُو لْوي', 'تعمل بقدر ما يعمل'), ('J’ai moins d’argent.', 'جيه موان دارجون', 'عندي مال أقل')]),
+           ('B1', 'الشرط مع <span class="ltr">au cas où</span>', '<span class="ltr">au cas où</span> «في حال» يأتي بعده الشرط، لا المستقبل: <span class="ltr">au cas où il viendrait</span>.', [('Au cas où il pleuvrait, prends un parapluie.', 'أو كا أو إيل بلُوڤريه، پرون أَن پاراپلوي', 'في حال أمطرت، خذ مظلة'), ('Au cas où tu changerais d’avis, appelle-moi.', 'أو كا أو تُو شونجرُويه داڤي، أپيل موا', 'في حال غيّرت رأيك اتصل بي'), ('Prends de l’argent au cas où.', 'پرون دُو لارجون أو كا أو', 'خذ مالاً احتياطاً')]),
+          ('B2', 'صيغة <span class="ltr">subjonctif présent</span>', 'تُبنى من جذع <span class="ltr">ils</span> في الحاضر + <span class="ltr">-e, -es, -e, -ions, -iez, -ent</span>. وتأتي بعد تعبيرات الرغبة والضرورة والشك والانفعال.', [('Il faut que je parte.', 'إيل فو كُو جُو پارت', 'يجب أن أرحل'), ('Je doute qu’il vienne.', 'جُو دوت كيل فيان', 'أشك في أنه سيأتي'), ('Je suis content que tu sois là.', 'جُو سْوي كونتان كُو تُو سوا لا', 'سعيد بوجودك')]),
+           ('B2', 'صيغة <span class="ltr">subjonctif passé</span>', '<span class="ltr">avoir/être</span> في صيغة الشرط + اسم المفعول، للتعبير عن فعل مكتمل داخل إطار الشك أو الرغبة.', [('Je regrette qu’il soit parti.', 'جُو رُوغريت كيل سوا بارتي', 'آسف لأنه رحل'), ('Il faut que tu aies fini avant midi.', 'إيل فو كُو تُو إيه فيني أڤون ميدي', 'يجب أن تنتهي قبل الظهر'), ('Bien qu’elle ait refusé…', 'بيان كيل إيه رُوفيزيه', 'رغم أنها رفضت…')]),
+           ('B2', 'الشرط الماضي <span class="ltr">conditionnel passé</span>', '<span class="ltr">avoir/être</span> في صيغة الشرط + اسم المفعول، للندم أو الفرض في الماضي.', [('J’aurais préféré rester.', 'جُوريه پريفيريه ريستيه', 'كنت أفضّل البقاء'), ('Il serait venu si tu l’avais invité.', 'إيل سُوريه ڤُنو سي تُو لاڤيه إنڤيتيه', 'كان سيجيء لو دعوته'), ('Nous aurions dû partir plus tôt.', 'نوز أوريون دو بارتير بلوس تو', 'كان يجب أن نرحل أبكر')]),
+           ('B2', 'الشرط غير الواقعي في الماضي', '<span class="ltr">si</span> + ماضٍ سابق ← شرط ماضٍ: <span class="ltr">Si j’avais su, je serais venu</span>. ولا يُستعمل الشرط بعد <span class="ltr">si</span> مباشرة.', [('Si j’avais su, je serais venu.', 'سي جافيه سو، جُو سُوريه ڤُنو', 'لو كنت علمت لجئت'), ('Si nous étions partis plus tôt, nous aurions évité la pluie.', 'سي نوزيتيون بارتي بلوس تو، نوز أوريون إيڤيتيه لا بلوي', 'لو رحلنا أبكر لتجنبنا المطر'), ('S’il avait étudié, il aurait réussi.', 'سيل آڤيه إتوديه، إيل أوريه ريوسي', 'لو كان درس لنجح')]),
+           ('B2', 'مطابقة اسم المفعول في الأفعال الانعكاسية', 'في الأفعال الانعكاسية يتطابق اسم المفعول مع المفعول المباشر إذا سبقه: <span class="ltr">elle s’est lavée</span> مقابل <span class="ltr">elle s’est lavé les mains</span>.', [('Elle s’est lavée.', 'إيل سيه لاڤيه', 'اغتسلت'), ('Elle s’est lavé les mains.', 'إيل سيه لاڤيه لي مان', 'غسلت يديها'), ('Ils se sont écrit des lettres.', 'إيل سُو سون إيكري دي ليتر', 'كتبوا رسائل لبعضهم')]),
+           ('B2', 'الضمائر الموصولة المركبة', '<span class="ltr">lequel, laquelle, lesquels, lesquelles</span> مع حروف الجر: <span class="ltr">auquel, duquel, pour lequel</span>.', [('Le projet auquel je pense.', 'لُو بروجيه أوكيل جُو پونس', 'المشروع الذي أفكر فيه'), ('La raison pour laquelle il est parti.', 'لا ريزون پُور لاكيل إيل إيه بارتي', 'السبب الذي رحل من أجله'), ('Les amis avec lesquels je travaille.', 'ليزامي أڤيك ليكيل جُو ترافاي', 'الأصدقاء الذين أعمل معهم')]),
+           ('B2', 'اسم الحال والصفة الفعلية', 'صيغة <span class="ltr">-ant</span> تكون حالاً (لا تتغير) أو صفة فعلية (تتغير مع الاسم): <span class="ltr">des résultats surprenants</span>.', [('J’ai vu les enfants courant dans la cour.', 'جيه ڤو لي زونفون كورون دون لا كور', 'رأيت الأطفال يجرون في الساحة'), ('Des résultats surprenants.', 'دي ريزولتا سورپرونان', 'نتائج مفاجئة'), ('Une histoire intéressante.', 'أُن إيستوار إنتيريسانت', 'قصة ممتعة')]),
+           ('B2', 'التحويل الاسمي <span class="ltr">nominalisation</span>', 'في الأسلوب الرسمي يُستبدل الفعل بمصدر: <span class="ltr">il est arrivé → son arrivée</span>، <span class="ltr">nous avons décidé → notre décision</span>.', [('Son arrivée a surpris tout le monde.', 'سون أريڤيه آ سورپري تو لُو موند', 'وصوله فاجأ الجميع'), ('La décision du conseil.', 'لا ديسيزيون دو كونساي', 'قرار المجلس'), ('La construction du pont a duré deux ans.', 'لا كونستروكسيون دو پون آ دوريه دون أون', 'استغرق بناء الجسر عامين')]),
+           ('B2', 'الفعل الانعكاسي بمعنى المبني للمجهول', '<span class="ltr">se vendre, se construire, s’écrire</span> تدل على المبني للمجهول مع فاعل غير عاقل: <span class="ltr">ça se vend bien</span>.', [('Ce livre se vend bien.', 'سُو ليڤر سُو ڤون بيان', 'هذا الكتاب يُباع جيداً'), ('Ça se dit souvent.', 'سا سُو دي سوڤان', 'يُقال هذا كثيراً'), ('La porte s’est ouverte.', 'لا پورت سيه توفيرت', 'انفتح الباب')]),
+           ('B2', 'روابط متقدمة', '<span class="ltr">néanmoins</span> «ومع ذلك»، و<span class="ltr">toutefois</span> «غير أن»، و<span class="ltr">en revanche</span> «في المقابل»، و<span class="ltr">d’autant plus que</span> «خاصة أن».', [('Il est cher ; néanmoins, il est fiable.', 'إيل إيه شير ؛ نيانوين، إيل إيه فيابل', 'غالٍ، ومع ذلك موثوق'), ('En revanche, le service est lent.', 'أون رُوڤونش، لُو سيرڤيس إيه لون', 'في المقابل الخدمة بطيئة'), ('C’est utile, d’autant plus que c’est gratuit.', 'سيه أُوتيل، دوتان بلوس كُو سيه غراتوي', 'هذا مفيد، خاصة أنه مجاني')]),
+           ('B2', 'الإبراز <span class="ltr">c’est … qui / que</span>', 'لإبراز عنصر في الجملة نضعه بين <span class="ltr">c’est</span> و<span class="ltr">qui/que</span>.', [('C’est Ali qui a appelé.', 'سيه علي كي آ أپليه', 'علي هو من اتصل'), ('C’est ce livre que je veux.', 'سيه سُو ليڤر كُو جُو ڤُو', 'هذا الكتاب هو ما أريد'), ('C’est demain que nous partons.', 'سيه دُومان كُو نو بارتون', 'غداً هو يوم رحيلنا')]),
+           ('B2', 'قلب الفاعل بعد الظروف', 'بعد <span class="ltr">peut-être, aussi, ainsi, sans doute</span> في بداية الجملة يُقلب الفاعل: <span class="ltr">peut-être viendra-t-il</span>.', [('Peut-être viendra-t-il.', 'پُوتيت ڤياندْرا تيل', 'ربما سيأتي'), ('Aussi faut-il attendre.', 'أوسي فو تيل أتوندر', 'لذا يجب الانتظار'), ('Ainsi va la vie.', 'أنسي ڤا لا ڤي', 'هكذا تسير الحياة')]),
+           ('B2', 'أزمنة السرد: <span class="ltr">passé simple</span>', 'زمن أدبي للسرد المكتوب، يقوم مقام الماضي المركب في الحكايات والتقارير التاريخية.', [('Il prit la lettre et sortit.', 'إيل پري لا ليتر إيه سورتيت', 'أخذ الرسالة وخرج'), ('Elle naquit en 1980.', 'إيل ناكيت أون ميل نُوف سان كاتغان', 'وُلدت سنة 1980'), ('Ils vécurent longtemps heureux.', 'إيل ڤيكور لونتان أُورُو', 'عاشوا سعداء طويلاً')]),
+           ('B2', 'أفعال الإدراك + مصدر', 'مع <span class="ltr">voir, entendre, sentir, écouter</span> يأتي المصدر مباشرة والفاعل الثاني مفعولاً.', [('Je le vois arriver.', 'جُو لُو ڤوا أريڤيه', 'أراه يصل'), ('Je l’entends chanter.', 'جُو لونتون شانتيه', 'أسمعه يغني'), ('Elle les regarde jouer.', 'إيل لي رُوغارد جوويه', 'تشاهدهم يلعبون')]),
+           ('B2', 'الشرط في الماضي داخل الكلام غير المباشر', 'المستقبل يتحول إلى شرط، والشرط يتحول إلى شرط ماضٍ، عند النقل بفعل ماضٍ.', [('Il a promis qu’il viendrait.', 'إيل آ پرومي كيل فياندره', 'وعد بأنه سيأتي'), ('Elle a dit qu’elle aurait fini avant huit heures.', 'إيل آ دي كيل أوريه فيني أڤون تويز أُور', 'قالت إنها ستكون قد انتهت قبل الثامنة'), ('Je pensais que tu serais là.', 'جُو پونسيه كُو تُو سُوريه لا', 'ظننت أنك ستكون هنا')]),
+           ('B2', 'النفي المركب', '<span class="ltr">ne … plus</span> «لم يعد»، و<span class="ltr">ne … jamais</span> «أبداً»، و<span class="ltr">ne … rien</span> «لا شيء»، و<span class="ltr">ne … personne</span> «لا أحد».', [('Il ne fume plus.', 'إيل نُو فوم بلوس', 'لم يعد يدخن'), ('Je ne vois personne.', 'جُو نُو ڤوا پيرسون', 'لا أرى أحداً'), ('Elle n’a rien dit.', 'إيل نا ريان دي', 'لم تقل شيئاً')]),
+          ('C1', 'اسم الفاعل الحالي <span class="ltr">gérondif</span>', '<span class="ltr">en</span> + صيغة <span class="ltr">-ant</span>، ويفيد التزامن أو الوسيلة أو الشرط. وفاعله يجب أن يكون نفسه فاعل الجملة الرئيسية.', [('En arrivant, il a vu le train partir.', 'أون أريڤان، إيل آ ڤو لُو تران بارتير', 'عند وصوله رأى القطار يرحل'), ('Il apprend en écoutant la radio.', 'إيل أپرون أون إيكوتان لا راديو', 'يتعلم بالاستماع إلى الراديو'), ('En travaillant, tu réussiras.', 'أون ترڤايان، تُو ريوسيرا', 'بالعمل ستنجح')]),
+           ('C1', 'صيغة الشرط الناقص <span class="ltr">subjonctif imparfait</span>', 'صيغة أدبية تُبنى من صيغة الماضي البسيط للجمع الثالث + <span class="ltr">-sse, -sses, -^t, -ssions, -ssiez, -ssent</span>: <span class="ltr">qu’il fût</span>، <span class="ltr">qu’il vînt</span>.', [('Il fallait qu’il fût là.', 'إيل فاليه كيل فو لا', 'كان يجب أن يكون هناك'), ('Je voulais qu’il vînt.', 'جُو ڤوليه كيل ڤان', 'أردت أن يجيء'), ('Bien qu’il fût tard, il continua.', 'بيان كيل فو تار، إيل كونتينيا', 'رغم أنه كان متأخراً، تابع')]),
+           ('C1', 'صيغة الشرط الأسبق <span class="ltr">subjonctif plus-que-parfait</span>', 'صيغة أدبية: <span class="ltr">avoir/être</span> في الشرط الناقص + اسم المفعول، لفعل مكتمل داخل إطار أدبي.', [('Bien qu’il eût fini, il restait.', 'بيان كيل أو فيني، إيل ريستيه', 'رغم أنه كان قد انتهى، بقي'), ('Quoiqu’elle fût partie tôt…', 'كواكيل فو بارتي تو', 'رغم أنها كانت قد رحلت مبكراً…'), ('Il regrettait qu’ils fussent venus.', 'إيل رُوغريتيه كيل فوس ڤُنو', 'كان يأسف لأنهم جاؤوا')]),
+           ('C1', 'الماضي الأسبق الفوري <span class="ltr">passé antérieur</span>', '<span class="ltr">avoir/être</span> في الماضي البسيط + اسم المفعول، لفعل يسبق فعلاً ماضياً بسيطاً في السرد المكتوب.', [('Dès qu’il eut fini, il sortit.', 'دي كيل أو فيني، إيل سورتيت', 'حالما انتهى خرج'), ('Après qu’elle fut partie, il pleura.', 'أپرِيه كيل فو بارتي، إيل بلورا', 'بعد أن رحلت بكى'), ('Quand ils eurent mangé, ils repartirent.', 'كان إيلز أور مانجيه، إيل رُوپارتير', 'حين فرغوا من الأكل رحلوا')]),
+           ('C1', 'تطابق الأزمنة في صيغة الشرط', 'فعل رئيسي في الحاضر ← شرط حاضر؛ فعل رئيسي في الماضي ← شرط ماضٍ أو ناقص.', [('Je veux qu’il vienne.', 'جُو ڤُو كيل فيان', 'أريد أن يأتي'), ('Je voulais qu’il vînt.', 'جُو ڤوليه كيل ڤان', 'أردت أن يجيء'), ('Il est possible qu’elle soit déjà partie.', 'إيل إيه پوسيبل كيل سوا ديجا بارتي', 'من الممكن أنها رحلت بالفعل')]),
+           ('C1', 'الفرضية المختلطة', 'إذا اختلف زمن الشرط عن زمن النتيجة: <span class="ltr">si</span> + ماضٍ سابق ← شرط حاضر، أو <span class="ltr">si</span> + ماضٍ ناقص ← شرط ماضٍ.', [('Si j’avais étudié, je serais médecin.', 'سي جافيه إتوديه، جُو سُوريه ميدسون', 'لو كنت درست لكنت طبيباً الآن'), ('Si elle avait été libre, elle serait venue hier.', 'سي إيل آڤيه إتيه ليبر، إيل سُوريه ڤُنو يري', 'لو كانت متفرغة لجاءت أمس'), ('Si tu avais écouté, tu comprendrais.', 'سي تُو آڤيه إيكوتيه، تُو كونپروندره', 'لو كنت سمعت لفهمت الآن')]),
+           ('C1', 'القصر بـ <span class="ltr">ne … que</span>', '<span class="ltr">ne … que</span> تفيد «فقط»، ولا تُفيد النفي؛ موضع <span class="ltr">que</span> يحدد العنصر المقصور.', [('Je n’ai que dix minutes.', 'جُو نيه كُو ديس مينوت', 'ليس لديّ سوى عشر دقائق'), ('Il ne pense qu’à son travail.', 'إيل نُو پونس كا سون ترڤاي', 'لا يفكر إلا في عمله'), ('Elle n’est arrivée qu’hier.', 'إيل نيه تاريڤيه كيير', 'لم تصل إلا أمس')]),
+           ('C1', 'التنازل <span class="ltr">concession</span>', '<span class="ltr">quoique, encore que, bien que</span> + شرط؛ <span class="ltr">même si</span> + صيغة خبرية؛ <span class="ltr">avoir beau</span> + مصدر.', [('Quoiqu’il soit jeune, il est compétent.', 'كواكيل سوا جُون، إيل إيه كونپيتان', 'رغم أنه صغير فهو كفء'), ('Même s’il pleut, nous sortirons.', 'ميم سيل بلو، نو سورتيرون', 'حتى لو أمطرت سنخرج'), ('Il a beau insister, elle refuse.', 'إيل آ بو إنسيستيه، إيل رُوفوز', 'مهما ألحّ فهي ترفض')]),
+           ('C1', 'التعليل المتقدم', '<span class="ltr">puisque</span> «بما أن» (سبب معروف)، و<span class="ltr">comme</span> في أول الجملة، و<span class="ltr">étant donné que</span> «نظراً لأن».', [('Puisque tu es là, reste dîner.', 'پويسكُو تُو إيه لا، ريست دينيه', 'بما أنك هنا ابقَ للعشاء'), ('Comme il pleuvait, nous sommes restés.', 'كوم إيل پلُوڤيه، نو سوم ريستيه', 'لأن المطر كان ينزل بقينا'), ('Étant donné que le magasin est fermé, nous reviendrons.', 'إيتان دونيه كُو لُو ماغازان إيه فيرميه، نو رُوڤياندْرون', 'نظراً لأن المتجر مغلق سنعود')]),
+           ('C1', 'النتيجة <span class="ltr">conséquence</span>', '<span class="ltr">si bien que</span> «حتى إن»، و<span class="ltr">de sorte que</span> «بحيث»، و<span class="ltr">à tel point que</span> «إلى حد أن».', [('Il a plu, si bien que le match a été annulé.', 'إيل آ بلو، سي بيان كُو لُو ماتش آ إيتيه أنوليه', 'أمطرت حتى إن المباراة أُلغيت'), ('Parle plus fort, de sorte que tout le monde entende.', 'پارل بلوس فور، دُو سورت كُو تو لُو موند أونتوند', 'تحدث بصوت أعلى بحيث يسمع الجميع'), ('Il était fatigué à tel point qu’il s’est endormi.', 'إيل إتيه فاتيغيه آ تيل پوان كيل سيه تاندورمي', 'كان متعباً إلى حد أنه نام')]),
+           ('C1', 'الماضي المركب المزدوج <span class="ltr">passé surcomposé</span>', '<span class="ltr">avoir</span> في الماضي المركب + اسم المفعول: <span class="ltr">quand il a eu fini</span>، للتأكيد على اكتمال الفعل قبل فعل آخر في الكلام المنطوق.', [('Quand il a eu fini, il est parti.', 'كان إيل آ أو فيني، إيل إيه بارتي', 'حين انتهى تماماً رحل'), ('Dès qu’elle a eu mangé, elle est sortie.', 'دي كيل آ أو مانجيه، إيل إيه سورتي', 'حالما فرغت من الأكل خرجت'), ('Après qu’ils ont eu signé…', 'أپرِيه كيلز أون أو سينييه', 'بعد أن وقعوا…')]),
+           ('C1', 'الإبراز بـ <span class="ltr">ce qui/ce que … c’est</span>', 'لإبراز فكرة كاملة: <span class="ltr">ce qui me plaît, c’est …</span> و<span class="ltr">ce que je veux, c’est …</span>.', [('Ce qui me plaît, c’est la musique.', 'سُو كي مُو پليه، سيه لا ميوزيك', 'ما يعجبني هو الموسيقى'), ('Ce que je veux, c’est du calme.', 'سُو كُو جُو ڤُو، سيه دو كالم', 'ما أريده هو الهدوء'), ('Ce dont il a besoin, c’est de temps.', 'سُو دون إيل آ بُوزوان، سيه دو تان', 'ما يحتاجه هو الوقت')]),
+          ('C2', '<span class="ltr">ne</span> الزائدة <span class="ltr">ne explétif</span>', 'تأتي <span class="ltr">ne</span> بلا معنى نفي بعد أفعال الخوف والمنع وبعد <span class="ltr">avant que, à moins que</span> وبعد المقارنة.', [('Je crains qu’il ne vienne.', 'جُو كرون كيل نُو فيان', 'أخشى أن يجيء'), ('Partons avant qu’il ne pleuve.', 'پارتون أڤان كيل نُو پلُوڤ', 'لنرحل قبل أن تمطر'), ('Il est plus tard que je ne pensais.', 'إيل إيه بلوس تار كُو جُو نُو پونسيه', 'الوقت متأخر أكثر مما ظننت')]),
+           ('C2', 'الشرط الناقص في تراكيب مجمدة', '<span class="ltr">fût-ce</span> «ولو كان»، و<span class="ltr">dût-il</span> «ولو كان عليه»، و<span class="ltr">qu’il en soit ainsi</span>.', [('Fût-ce un instant, il a hésité.', 'فو سُو أون إستان، إيل آ إيزيتيه', 'ولو للحظة، تردد'), ('Dût-il y perdre la vie, il irait.', 'دو تيل إي پيردر لا ڤي، إيل إيريه', 'ولو خسر حياته في ذلك، سيذهب'), ('Qu’il en soit ainsi.', 'كيل أون سوا إينسي', 'فليكن كذلك')]),
+           ('C2', 'الكلام غير المباشر الحر <span class="ltr">style indirect libre</span>', 'يمزج السرد بضمير الغائب بصوت الشخصية دون فعل نقل ولا علامات تنصيص.', [('Il sortit. Que faire maintenant ? Rien ne l’attendait.', 'إيل سورتيت. كُو فير منتون ؟ ريان نُو لاتونديه', 'خرج. ماذا يفعل الآن؟ لا شيء ينتظره'), ('Elle regarda la lettre. Encore une facture, évidemment.', 'إيل رُوغاردا لا ليتر. أنكور أُن فاكتور، إيڤيدامان', 'نظرت إلى الرسالة. فاتورة أخرى، بالطبع'), ('Il pleuvait. Bien sûr, il pleuvait.', 'إيل پلُوڤيه. بيان سور، إيل پلُوڤيه', 'كانت تمطر. بالطبع، كانت تمطر')]),
+           ('C2', 'قلب الفاعل الأدبي', 'قلب الفاعل بعد ظرف في بداية الجملة أو بعد القول: <span class="ltr">Ainsi parlait-il</span>، <span class="ltr">dit-il</span>، <span class="ltr">à peine fut-il entré</span>.', [('Ainsi parlait-il à ses élèves.', 'إنسي پارليه تيل آ سيز إليڤ', 'هكذا كان يخاطب تلاميذه'), ('« Viens », dit-il.', '« ڤيان »، دي تيل', '«تعال»، قال'), ('À peine fut-il entré qu’on l’appela.', 'آ پين فو تيل أونتر كو تون لاپيلا', 'لم يكَد يدخل حتى نادوه')]),
+           ('C2', 'الأفعال الناقصة التصريف <span class="ltr">verbes défectifs</span>', 'أفعال لا تُصرَّف في كل الصيغ: <span class="ltr">clore</span> (بلا ماضٍ بسيط ولا شرط ناقص)، و<span class="ltr">gésir</span> (حاضر وناقص فقط)، و<span class="ltr">frire</span> (تُستعمل صيغ الجمع عبر <span class="ltr">faire frire</span>).', [('Je clos la séance.', 'جُو كلو لا سيانس', 'أغلق الجلسة'), ('Ci-gît un poète.', 'سي جي أون پويت', 'هنا يرقد شاعر'), ('Il faut faire frire les beignets.', 'إيل فو فير فريغ دي بينيه', 'يجب قلي الفطائر')]),
+           ('C2', 'المطابقة مع <span class="ltr">la plupart</span> و<span class="ltr">plus d’un</span>', '<span class="ltr">la plupart de</span> + جمع ← جمع؛ <span class="ltr">plus d’un</span> ← مفرد؛ <span class="ltr">beaucoup de</span> + مفرد ← مفرد.', [('La plupart des étudiants travaillent.', 'لا بلوسپار ديزيتوديان ترڤاي', 'معظم الطلاب يعملون'), ('Plus d’un candidat a échoué.', 'بلوس دون كونديدا آ إيشويه', 'أكثر من مرشح واحد رسب'), ('Beaucoup de monde est venu.', 'بوكو دو موند إيه ڤُنو', 'جاء كثير من الناس')]),
+           ('C2', 'الحذف و<span class="ltr">asyndète</span>', 'حذف أداة الربط بين جمل متتابعة، أو حذف عنصر من الجملة، لأثر بلاغي.', [('Il est venu, il a vu, il a vaincu.', 'إيل إيه ڤُنو، إيل آ ڤو، إيل آ ڤانكو', 'جاء، رأى، انتصر'), ('Rien à faire. Rien à dire.', 'ريان آ فير. ريان آ دير', 'لا شيء يُفعل. لا شيء يُقال'), ('Ni dieu, ni maître.', 'ني ديو، ني ميتر', 'لا إله ولا سيد')]),
+           ('C2', 'الشرط بعد أفعل التفضيل', 'بعد <span class="ltr">le plus/le moins/le seul/le premier … que</span> يُستعمل الشرط في الأسلوب الفصيح.', [('C’est le meilleur livre que j’aie lu.', 'سيه لُو ميور ليڤر كُو جيه لو', 'هذا أفضل كتاب قرأته'), ('C’est le seul qui soit venu.', 'سيه لُو سول كي سوا ڤُنو', 'هو الوحيد الذي جاء'), ('C’est le seul endroit où je me sente bien.', 'سيه لُو سول أوندروا أو جُو مُو سونت بيان', 'هذا المكان الوحيد الذي أرتاح فيه')]),
+           ('C2', 'تراكيب فصيحة جاهزة', '<span class="ltr">force est de</span> «لا مناص من»، <span class="ltr">de prime abord</span> «من الوهلة الأولى»، <span class="ltr">en l’occurrence</span> «في هذه الحالة»، <span class="ltr">à maintes reprises</span> «مراراً».', [('Force est de constater l’échec.', 'فورس إيه دو كونستاتيه ليشيك', 'لا مناص من الإقرار بالفشل'), ('De prime abord, cela semble simple.', 'دو پريم أُبور، سُولا سونبل سامبل', 'من الوهلة الأولى يبدو هذا بسيطاً'), ('Il a insisté à maintes reprises.', 'إيل آ إنسيستيه آ منت رُوپريز', 'ألحّ مراراً')]),
+           ('C2', 'التركيب المطلق <span class="ltr">construction absolue</span>', 'اسم + اسم مفعول بلا حرف ربط لبيان ظرف سابق: <span class="ltr">la réunion terminée</span>، <span class="ltr">une fois le contrat signé</span>.', [('La réunion terminée, tout le monde est parti.', 'لا رييونيون ترمينيه، تو لُو موند إيه بارتي', 'بعد انتهاء الاجتماع رحل الجميع'), ('Une fois le contrat signé, nous commençons.', 'أون فوا لُو كونترا سينييه، نو كومونسون', 'بعد توقيع العقد نبدأ'), ('Le repas fini, ils sortirent.', 'لُو رُوپا فيني، إيل سورتير', 'بعد انتهاء الطعام خرجوا')]),
+           ('C2', 'الماضي القريب والاستمرار', '<span class="ltr">venir de</span> + مصدر للماضي القريب، و<span class="ltr">être en train de</span> + مصدر للاستمرار في لحظة الكلام.', [('Il vient de partir.', 'إيل فيان دو بارتير', 'رحل للتو'), ('Elle est en train d’écrire.', 'إيل إيه تان ديكرير', 'تكتب الآن'), ('Nous venons d’arriver.', 'نو ڤنون داريڤيه', 'وصلنا للتو')]),
+          ]
+
+          def plain(t):
+              return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', t)).strip()
+
+          def rows_html(rows):
+              out = []
+              for en, pron, ar in rows:
+                  say = re.sub(r'<[^>]+>', '', en).replace('"', '&quot;')
+                  out.append('<div class="row"><div class="en">%s</div><div class="pron">%s</div><div class="ar">%s</div>'
+                             '<button type="button" class="spk" data-say="%s" aria-label="اسمع" title="اسمع">%s</button></div>'
+                             % (en, pron, ar, say, SVG))
+              return ''.join(out)
+
+          def build_main(total):
+              by_level = {}
+              for lvl, title, lede, rows in NEW:
+                  by_level.setdefault(lvl, []).append((title, lede, rows))
+              lv = ''.join('<a class="chip" href="#%s">%s · %d</a>' % (c.lower(), c, len(by_level[c]))
+                           for c in ORDER if by_level.get(c))
+              parts = ['<main id="main">\n<div class="wrap page-head">\n'
+                       '  <div class="crumbs"><a href="index.html">الرئيسية</a> / <a href="lessons.html">الدروس</a> / القواعد</div>\n'
+                       '  <h1>القواعد — الفرنسية</h1>\n'
+                       '  <p class="lede">كل قواعد الفرنسية في صفحة واحدة، %d قاعدة موزّعة على مستويات من '
+                       '<span class="ltr">A1</span> إلى <span class="ltr">C2</span>، بشرح بالعربية وأمثلة مسموعة.</p>\n'
+                       '  <div class="chips" style="margin:0 0 12px">%s</div>\n'
+                       '  <div class="chips" style="margin:0 0 18px">%s</div>\n'
+                       '  %s'
+                       '</div>\n' % (total, CHIPS, lv, CEFR)]
+              for c in ORDER:
+                  if not by_level.get(c):
+                      continue
+                  parts.append('<section id="%s"><div class="wrap">\n  <h2>المستوى <span class="ltr">%s</span> — %s '
+                               '<span style="font-size:.62em;font-weight:600;color:var(--ink-soft)">· %d قاعدة</span></h2>\n'
+                               % (c.lower(), c, NAMES[c], len(by_level[c])))
+                  for title, lede, rows in by_level[c]:
+                      parts.append('  <h3 style="margin-top:26px">%s</h3>\n  <p class="lede">%s</p>\n'
+                                   '  <div class="table" style="margin-bottom:30px">%s</div>\n'
+                                   % (title, lede, rows_html(rows)))
+                  parts.append('</div></section>\n')
+              parts.append('<section><div class="wrap"><div class="tip">كل مستوى مبني على الذي قبله. جرّب نفس القواعد في '
+                           '<a href="test.html">الاختبار</a>، وصفحة الكلمات والجمل للفرنسية قيد الإعداد.</div></div></section>\n</main>')
+              return ''.join(parts), by_level
+
+          def rep1(s, a, b, what):
+              n = s.count(a)
+              if n != 1:
+                  raise SystemExit('PATCH FAIL (%s): found %d occurrences' % (what, n))
+              return s.replace(a, b)
+
+          def main():
+              total = len(NEW)
+              # 1. footer language list on every page
+              foot_a = 'تعلّم الإنجليزية والألمانية والروسية'
+              foot_b = 'تعلّم الإنجليزية والألمانية والروسية والفرنسية'
+              nfoot = 0
+              for p in sorted(glob.glob('*.html')):
+                  s = io.open(p, encoding='utf-8').read()
+                  if foot_a in s:
+                      nfoot += s.count(foot_a)
+                      io.open(p, 'w', encoding='utf-8').write(s.replace(foot_a, foot_b))
+              print('footer lines updated:', nfoot)
+
+              # 2. language chip row on the three existing grammar pages
+              for p in ['grammar.html', 'grammar-de.html', 'grammar-ru.html']:
+                  s = io.open(p, encoding='utf-8').read()
+                  m = re.search(r'<div class="chips" style="margin:0 0 12px">(.*?)</div>', s)
+                  if not m:
+                      raise SystemExit('PATCH FAIL (chips): no chip row in ' + p)
+                  if 'grammar-fr.html' in m.group(1):
+                      raise SystemExit('PATCH FAIL (chips): already has French in ' + p)
+                  new_row = '<div class="chips" style="margin:0 0 12px">%s<a class="chip" href="grammar-fr.html">الفرنسية</a></div>' % m.group(1)
+                  s = s[:m.start()] + new_row + s[m.end():]
+                  io.open(p, 'w', encoding='utf-8').write(s)
+                  print('chip row updated:', p)
+
+              # 3. languages.html: French card + lede + description
+              s = io.open('languages.html', encoding='utf-8').read()
+              old_card = ('<a class="card lg-card soon" href="lang.html?l=fr"><div class="lg-top"><span class="lg-nat" dir="auto">Français</span>'
+                          '<span class="lg-badge soon">قريباً</span></div><h3>الفرنسية</h3><div class="lg-stats">'
+                          '<span class="lg-stat">المحتوى لم يُجهَّز بعد</span></div></a>')
+              new_card = ('<a class="card lg-card" href="grammar-fr.html"><div class="lg-top"><span class="lg-nat" dir="auto">Français</span>'
+                          '<span class="lg-badge ok">قواعد جاهزة</span></div><h3>الفرنسية</h3><div class="lg-stats">'
+                          '<span class="lg-stat">%d قاعدة من A1 إلى C2</span>'
+                          '<span class="lg-stat">الكلمات والجمل قريباً</span></div></a>' % total)
+              s = rep1(s, old_card, new_card, 'languages.html French card')
+              old_lede = ('20 لغة على الموقع. اللغات الثلاث الأولى جاهزة بقاموس كبير وكلمات وجمل ومحادثات، '
+                          'والباقي صفحاته جاهزة ومكتوب عليها «قريباً» حتى تُراجع محتوياتها وتُضاف.')
+              new_lede = ('20 لغة على الموقع. الإنجليزية والألمانية والروسية جاهزة بقاموس كبير وكلمات وجمل ومحادثات، '
+                          'والفرنسية صفحة قواعدها جاهزة والباقي منها قيد الإعداد. أما بقية اللغات فصفحاتها جاهزة '
+                          'ومكتوب عليها «قريباً» حتى تُراجع محتوياتها وتُضاف.')
+              s = rep1(s, old_lede, new_lede, 'languages.html lede')
+              old_desc = '20 لغة على أتكلم: الإنجليزية والألمانية والروسية جاهزة بقاموس وكلمات وجمل ومحادثات، والباقي قريباً.'
+              new_desc = '20 لغة على أتكلم: الإنجليزية والألمانية والروسية جاهزة بقاموس وكلمات وجمل ومحادثات، والفرنسية قواعدها جاهزة، والباقي قريباً.'
+              if s.count(old_desc) != 2:
+                  raise SystemExit('PATCH FAIL (desc): found %d' % s.count(old_desc))
+              s = s.replace(old_desc, new_desc)
+              io.open('languages.html', 'w', encoding='utf-8').write(s)
+              print('languages.html updated')
+
+              # 4. _redirects comment
+              s = io.open('_redirects', encoding='utf-8').read()
+              old_c = ('# The GitHub Pages site is the canonical host for this project.\n'
+                       '# Netlify reads this file; GitHub Pages only serves it as a plain file.')
+              new_c = ('# The GitHub Pages site is the canonical host for this project.\n'
+                       '# Netlify reads this file for redirects. GitHub Pages does not process it.')
+              s = rep1(s, old_c, new_c, '_redirects comment')
+              io.open('_redirects', 'w', encoding='utf-8').write(s)
+              print('_redirects comment fixed')
+
+              # 5. build grammar-fr.html from grammar-ru.html chrome
+              base = io.open('grammar-ru.html', encoding='utf-8').read()
+              i = base.index('<main id="main">')
+              j = base.index('</main>') + len('</main>')
+              new_main, by_level = build_main(total)
+              out = base[:i] + new_main + base[j:]
+              out = rep1(out, '<title>القواعد — الروسية — أتكلم</title>', '<title>القواعد — الفرنسية — أتكلم</title>', 'title')
+              out = rep1(out, 'https://hamadagaber42002-netizen.github.io/atakallam-site/grammar-ru.html',
+                         'https://hamadagaber42002-netizen.github.io/atakallam-site/grammar-fr.html', 'canonical')
+              out = re.sub(r'<meta name="description" content="[^"]*">',
+                           '<meta name="description" content="كل قواعد الفرنسية، %d قاعدة مرتبة بالمستوى من A1 إلى C2، بشرح بالعربية وأمثلة بصوت.">' % total,
+                           out, count=1)
+              out = rep1(out, '<meta property="og:title" content="القواعد الروسي — أتكلم">',
+                         '<meta property="og:title" content="القواعد الفرنسية — أتكلم">', 'og:title')
+              out = re.sub(r'<meta property="og:description" content="[^"]*">',
+                           '<meta property="og:description" content="قواعد الفرنسية بالعربية: الأدوات والأزمنة والصيغ والضمائر ومستويات DELF وDALF، بأمثلة بصوت.">',
+                           out, count=1)
+              io.open('grammar-fr.html', 'w', encoding='utf-8').write(out)
+              print('grammar-fr.html written', len(out.encode('utf-8')), 'bytes', {c: len(by_level[c]) for c in ORDER if c in by_level})
+
+              # 6. self-checks
+              chk = io.open('grammar-fr.html', encoding='utf-8').read()
+              assert '\ufffd' not in chk, 'replacement char in output'
+              ru = chk.count('الروسية')
+              assert ru == 2, 'unexpected Russian mentions in the French page: %d' % ru
+              assert 'grammar-ru.html">الروسية' in chk, 'French page lost the language chip row'
+              titles = [plain(t) for lvl, t, l, r in NEW]
+              dup = set(x for x in titles if titles.count(x) > 1)
+              assert not dup, 'duplicate rule titles: %s' % dup
+              print('h3 count:', chk.count('<h3'))
+              print('rows:', chk.count('class="row"'))
+              print('OK')
+
+          if __name__ == '__main__':
+              main()
+          PY
+          git --no-pager diff --stat
+      - name: Bump the service worker and commit
+        run: |
+          python3 - <<'PY'
+          import io, re
+          s = io.open('sw.js', encoding='utf-8').read()
+          v = int(re.search(r"'atakallam-v(\d+)'", s).group(1))
+          io.open('sw.js', 'w', encoding='utf-8').write(s.replace("'atakallam-v%d'" % v, "'atakallam-v%d'" % (v + 1)))
+          print('sw v%d -> v%d' % (v, v + 1))
+          PY
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Add the French grammar page: 94 rules from A1 to C2, French chip on the grammar pages, French card on the languages page"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/fr-grammar.yml
+          git commit -m "Remove the fr-grammar workflow"
+          git push origin HEAD:main
