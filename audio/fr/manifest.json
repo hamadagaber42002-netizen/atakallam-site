@@ -1203,5 +1203,157 @@
 "Hostile faute d’information, pas faute d’arguments.": {
 "p": "conversations/pack-38.txt",
 "n": "302"
+},
+"avion": {
+"p": "alphabet/pack-01.txt",
+"n": "001"
+},
+"bonjour": {
+"p": "alphabet/pack-01.txt",
+"n": "002"
+},
+"café": {
+"p": "alphabet/pack-01.txt",
+"n": "003"
+},
+"dimanche": {
+"p": "alphabet/pack-01.txt",
+"n": "004"
+},
+"école": {
+"p": "alphabet/pack-01.txt",
+"n": "005"
+},
+"femme": {
+"p": "alphabet/pack-01.txt",
+"n": "006"
+},
+"gare": {
+"p": "alphabet/pack-01.txt",
+"n": "007"
+},
+"hôtel": {
+"p": "alphabet/pack-01.txt",
+"n": "008"
+},
+"ici": {
+"p": "alphabet/pack-02.txt",
+"n": "009"
+},
+"jardin": {
+"p": "alphabet/pack-02.txt",
+"n": "010"
+},
+"kilo": {
+"p": "alphabet/pack-02.txt",
+"n": "011"
+},
+"livre": {
+"p": "alphabet/pack-02.txt",
+"n": "012"
+},
+"maison": {
+"p": "alphabet/pack-02.txt",
+"n": "013"
+},
+"neige": {
+"p": "alphabet/pack-02.txt",
+"n": "014"
+},
+"orange": {
+"p": "alphabet/pack-02.txt",
+"n": "015"
+},
+"pain": {
+"p": "alphabet/pack-02.txt",
+"n": "016"
+},
+"quatre": {
+"p": "alphabet/pack-03.txt",
+"n": "017"
+},
+"route": {
+"p": "alphabet/pack-03.txt",
+"n": "018"
+},
+"soleil": {
+"p": "alphabet/pack-03.txt",
+"n": "019"
+},
+"train": {
+"p": "alphabet/pack-03.txt",
+"n": "020"
+},
+"université": {
+"p": "alphabet/pack-03.txt",
+"n": "021"
+},
+"voiture": {
+"p": "alphabet/pack-03.txt",
+"n": "022"
+},
+"wagon": {
+"p": "alphabet/pack-03.txt",
+"n": "023"
+},
+"xylophone": {
+"p": "alphabet/pack-03.txt",
+"n": "024"
+},
+"yeux": {
+"p": "alphabet/pack-04.txt",
+"n": "025"
+},
+"zéro": {
+"p": "alphabet/pack-04.txt",
+"n": "026"
+},
+"père": {
+"p": "alphabet/pack-04.txt",
+"n": "027"
+},
+"fête": {
+"p": "alphabet/pack-04.txt",
+"n": "028"
+},
+"Noël": {
+"p": "alphabet/pack-04.txt",
+"n": "029"
+},
+"là": {
+"p": "alphabet/pack-04.txt",
+"n": "030"
+},
+"âge": {
+"p": "alphabet/pack-04.txt",
+"n": "031"
+},
+"où": {
+"p": "alphabet/pack-04.txt",
+"n": "032"
+},
+"sûr": {
+"p": "alphabet/pack-05.txt",
+"n": "033"
+},
+"île": {
+"p": "alphabet/pack-05.txt",
+"n": "034"
+},
+"maïs": {
+"p": "alphabet/pack-05.txt",
+"n": "035"
+},
+"garçon": {
+"p": "alphabet/pack-05.txt",
+"n": "036"
+},
+"cœur": {
+"p": "alphabet/pack-05.txt",
+"n": "037"
+},
+"ex æquo": {
+"p": "alphabet/pack-05.txt",
+"n": "038"
 }
 }
