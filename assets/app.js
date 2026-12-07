@@ -37,8 +37,11 @@
   var PAGE_LANG = {
     'alphabet-fr.html': 'fr-FR', 'grammar-fr.html': 'fr-FR', 'fr-conversations.html': 'fr-FR',
     'fr-numbers.html': 'fr-FR', 'fr-words.html': 'fr-FR', 'fr-test.html': 'fr-FR',
-    'grammar-de.html': 'de-DE', 'lang-de.html': 'de-DE',
-    'grammar-ru.html': 'ru-RU', 'lang-ru.html': 'ru-RU'
+    'grammar-de.html': 'de-DE', 'lang-de.html': 'de-DE', 'alphabet-de.html': 'de-DE',
+    'de-conversations.html': 'de-DE', 'de-numbers.html': 'de-DE', 'de-phrases.html': 'de-DE', 'de-test.html': 'de-DE',
+    'grammar-ru.html': 'ru-RU', 'lang-ru.html': 'ru-RU', 'alphabet-ru.html': 'ru-RU',
+    'ru-conversations.html': 'ru-RU', 'ru-numbers.html': 'ru-RU', 'ru-phrases.html': 'ru-RU', 'ru-test.html': 'ru-RU',
+    'lang-en.html': 'en-US'
   };
   function pageLang(){
     var f = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
