@@ -1,4 +1,648 @@
 {
+"Hello, how are you?": {
+"p": "phrases/pack-01.txt",
+"n": "001"
+},
+"I am fine, thank you.": {
+"p": "phrases/pack-01.txt",
+"n": "002"
+},
+"What is your name?": {
+"p": "phrases/pack-01.txt",
+"n": "003"
+},
+"Where are you from?": {
+"p": "phrases/pack-01.txt",
+"n": "004"
+},
+"Nice to meet you.": {
+"p": "phrases/pack-01.txt",
+"n": "005"
+},
+"How old are you?": {
+"p": "phrases/pack-01.txt",
+"n": "006"
+},
+"I do not understand.": {
+"p": "phrases/pack-01.txt",
+"n": "007"
+},
+"Can you help me, please?": {
+"p": "phrases/pack-01.txt",
+"n": "008"
+},
+"How much is this?": {
+"p": "phrases/pack-01.txt",
+"n": "009"
+},
+"Where is the bathroom?": {
+"p": "phrases/pack-01.txt",
+"n": "010"
+},
+"I am hungry.": {
+"p": "phrases/pack-01.txt",
+"n": "011"
+},
+"I am tired.": {
+"p": "phrases/pack-01.txt",
+"n": "012"
+},
+"See you later.": {
+"p": "phrases/pack-01.txt",
+"n": "013"
+},
+"Have a nice day!": {
+"p": "phrases/pack-01.txt",
+"n": "014"
+},
+"How is it going?": {
+"p": "phrases/pack-01.txt",
+"n": "015"
+},
+"Long time no see!": {
+"p": "phrases/pack-01.txt",
+"n": "016"
+},
+"What do you do?": {
+"p": "phrases/pack-01.txt",
+"n": "017"
+},
+"I work in a shop.": {
+"p": "phrases/pack-01.txt",
+"n": "018"
+},
+"Where do you live?": {
+"p": "phrases/pack-01.txt",
+"n": "019"
+},
+"Do you speak English?": {
+"p": "phrases/pack-01.txt",
+"n": "020"
+},
+"I speak a little English.": {
+"p": "phrases/pack-01.txt",
+"n": "021"
+},
+"What does this mean?": {
+"p": "phrases/pack-01.txt",
+"n": "022"
+},
+"How do you say this in English?": {
+"p": "phrases/pack-01.txt",
+"n": "023"
+},
+"Thank you very much.": {
+"p": "conversations/pack-02.txt",
+"n": "028"
+},
+"Thanks a lot.": {
+"p": "conversations/pack-13.txt",
+"n": "186"
+},
+"You are welcome.": {
+"p": "conversations/pack-02.txt",
+"n": "029"
+},
+"No problem.": {
+"p": "phrases/pack-02.txt",
+"n": "027"
+},
+"I am sorry.": {
+"p": "phrases/pack-02.txt",
+"n": "028"
+},
+"Sorry, I am late.": {
+"p": "phrases/pack-02.txt",
+"n": "029"
+},
+"It is okay.": {
+"p": "phrases/pack-02.txt",
+"n": "030"
+},
+"Excuse me, can I pass?": {
+"p": "phrases/pack-02.txt",
+"n": "031"
+},
+"Get well soon!": {
+"p": "phrases/pack-02.txt",
+"n": "032"
+},
+"Welcome home!": {
+"p": "phrases/pack-02.txt",
+"n": "033"
+},
+"Please come in.": {
+"p": "phrases/pack-02.txt",
+"n": "034"
+},
+"Please sit down.": {
+"p": "phrases/pack-02.txt",
+"n": "035"
+},
+"Make yourself at home.": {
+"p": "phrases/pack-02.txt",
+"n": "036"
+},
+"Would you like some tea?": {
+"p": "phrases/pack-02.txt",
+"n": "037"
+},
+"Yes, please.": {
+"p": "conversations/pack-06.txt",
+"n": "078"
+},
+"No, thank you.": {
+"p": "phrases/pack-02.txt",
+"n": "039"
+},
+"I am full, thank you.": {
+"p": "phrases/pack-02.txt",
+"n": "040"
+},
+"Can I have some water?": {
+"p": "phrases/pack-02.txt",
+"n": "041"
+},
+"I need to go now.": {
+"p": "phrases/pack-02.txt",
+"n": "042"
+},
+"It is time to sleep.": {
+"p": "phrases/pack-02.txt",
+"n": "043"
+},
+"Wake up, it is morning.": {
+"p": "phrases/pack-02.txt",
+"n": "044"
+},
+"I am going to work.": {
+"p": "phrases/pack-02.txt",
+"n": "045"
+},
+"I am back home.": {
+"p": "phrases/pack-03.txt",
+"n": "046"
+},
+"Where are you going?": {
+"p": "phrases/pack-03.txt",
+"n": "047"
+},
+"I am going to the market.": {
+"p": "phrases/pack-03.txt",
+"n": "048"
+},
+"Let us go together.": {
+"p": "phrases/pack-03.txt",
+"n": "049"
+},
+"Wait for me, please.": {
+"p": "phrases/pack-03.txt",
+"n": "050"
+},
+"Hurry up, we are late.": {
+"p": "phrases/pack-03.txt",
+"n": "051"
+},
+"Look out!": {
+"p": "phrases/pack-03.txt",
+"n": "052"
+},
+"Turn left.": {
+"p": "phrases/pack-03.txt",
+"n": "053"
+},
+"Turn right.": {
+"p": "phrases/pack-03.txt",
+"n": "054"
+},
+"Go straight ahead.": {
+"p": "phrases/pack-03.txt",
+"n": "055"
+},
+"It is near here.": {
+"p": "phrases/pack-03.txt",
+"n": "056"
+},
+"It is far from here.": {
+"p": "phrases/pack-03.txt",
+"n": "057"
+},
+"Can I try this on?": {
+"p": "phrases/pack-03.txt",
+"n": "058"
+},
+"I will take it.": {
+"p": "phrases/pack-03.txt",
+"n": "059"
+},
+"Just looking, thank you.": {
+"p": "phrases/pack-03.txt",
+"n": "060"
+},
+"Where can I pay?": {
+"p": "phrases/pack-03.txt",
+"n": "061"
+},
+"Can I pay by card?": {
+"p": "phrases/pack-03.txt",
+"n": "062"
+},
+"Keep the change.": {
+"p": "phrases/pack-03.txt",
+"n": "063"
+},
+"A table for one, please.": {
+"p": "phrases/pack-03.txt",
+"n": "064"
+},
+"I would like a coffee.": {
+"p": "phrases/pack-03.txt",
+"n": "065"
+},
+"The bill, please.": {
+"p": "phrases/pack-03.txt",
+"n": "066"
+},
+"Hello, who is speaking?": {
+"p": "phrases/pack-03.txt",
+"n": "067"
+},
+"Please hold on.": {
+"p": "phrases/pack-04.txt",
+"n": "068"
+},
+"I will call you back.": {
+"p": "phrases/pack-04.txt",
+"n": "069"
+},
+"Can you send me a message?": {
+"p": "phrases/pack-04.txt",
+"n": "070"
+},
+"I feel sick today.": {
+"p": "phrases/pack-04.txt",
+"n": "071"
+},
+"I need a doctor.": {
+"p": "phrases/pack-04.txt",
+"n": "072"
+},
+"Help me, please!": {
+"p": "phrases/pack-04.txt",
+"n": "073"
+},
+"There is an emergency.": {
+"p": "phrases/pack-04.txt",
+"n": "074"
+},
+"I lost my way.": {
+"p": "phrases/pack-04.txt",
+"n": "075"
+},
+"Can you show me on the map?": {
+"p": "phrases/pack-04.txt",
+"n": "076"
+},
+"How long does it take?": {
+"p": "conversations/pack-04.txt",
+"n": "046"
+},
+"What time is it?": {
+"p": "phrases/pack-04.txt",
+"n": "078"
+},
+"See you tomorrow.": {
+"p": "phrases/pack-04.txt",
+"n": "079"
+},
+"I am busy today.": {
+"p": "phrases/pack-04.txt",
+"n": "080"
+},
+"I am free now.": {
+"p": "phrases/pack-04.txt",
+"n": "081"
+},
+"Let us meet at five.": {
+"p": "phrases/pack-04.txt",
+"n": "082"
+},
+"The weather is hot today.": {
+"p": "phrases/pack-04.txt",
+"n": "083"
+},
+"It is a beautiful day.": {
+"p": "phrases/pack-04.txt",
+"n": "084"
+},
+"I feel happy today.": {
+"p": "phrases/pack-04.txt",
+"n": "085"
+},
+"Do not worry.": {
+"p": "phrases/pack-04.txt",
+"n": "086"
+},
+"Everything will be fine.": {
+"p": "phrases/pack-04.txt",
+"n": "087"
+},
+"I am proud of you.": {
+"p": "phrases/pack-04.txt",
+"n": "088"
+},
+"Well done!": {
+"p": "phrases/pack-05.txt",
+"n": "089"
+},
+"Try again.": {
+"p": "phrases/pack-05.txt",
+"n": "090"
+},
+"Never give up.": {
+"p": "phrases/pack-05.txt",
+"n": "091"
+},
+"I believe in you.": {
+"p": "phrases/pack-05.txt",
+"n": "092"
+},
+"That is a good idea.": {
+"p": "phrases/pack-05.txt",
+"n": "093"
+},
+"I agree with you.": {
+"p": "phrases/pack-05.txt",
+"n": "094"
+},
+"I do not agree.": {
+"p": "phrases/pack-05.txt",
+"n": "095"
+},
+"Of course.": {
+"p": "phrases/pack-05.txt",
+"n": "096"
+},
+"Maybe later.": {
+"p": "phrases/pack-05.txt",
+"n": "097"
+},
+"Let me think.": {
+"p": "phrases/pack-05.txt",
+"n": "098"
+},
+"I am not sure.": {
+"p": "phrases/pack-05.txt",
+"n": "099"
+},
+"It does not matter.": {
+"p": "phrases/pack-05.txt",
+"n": "100"
+},
+"What happened?": {
+"p": "phrases/pack-05.txt",
+"n": "101"
+},
+"Tell me the truth.": {
+"p": "phrases/pack-05.txt",
+"n": "102"
+},
+"Have fun!": {
+"p": "phrases/pack-05.txt",
+"n": "103"
+},
+"Take care of yourself.": {
+"p": "phrases/pack-05.txt",
+"n": "104"
+},
+"I love you, Mum.": {
+"p": "phrases/pack-05.txt",
+"n": "105"
+},
+"My name is Ali.": {
+"p": "phrases/pack-05.txt",
+"n": "106"
+},
+"I am from Egypt.": {
+"p": "phrases/pack-05.txt",
+"n": "107"
+},
+"Good afternoon.": {
+"p": "phrases/pack-05.txt",
+"n": "108"
+},
+"I am a student.": {
+"p": "phrases/pack-05.txt",
+"n": "109"
+},
+"I live in Luxor.": {
+"p": "phrases/pack-05.txt",
+"n": "110"
+},
+"Please speak slowly.": {
+"p": "phrases/pack-05.txt",
+"n": "111"
+},
+"Please repeat that.": {
+"p": "phrases/pack-06.txt",
+"n": "112"
+},
+"I am learning English.": {
+"p": "phrases/pack-06.txt",
+"n": "113"
+},
+"Congratulations!": {
+"p": "phrases/pack-06.txt",
+"n": "114"
+},
+"Good luck!": {
+"p": "phrases/pack-06.txt",
+"n": "115"
+},
+"Bless you!": {
+"p": "phrases/pack-06.txt",
+"n": "116"
+},
+"The food is delicious.": {
+"p": "phrases/pack-06.txt",
+"n": "117"
+},
+"Pass me the salt, please.": {
+"p": "phrases/pack-06.txt",
+"n": "118"
+},
+"Be careful!": {
+"p": "phrases/pack-06.txt",
+"n": "119"
+},
+"Do you have a bigger size?": {
+"p": "phrases/pack-06.txt",
+"n": "120"
+},
+"Do you have another colour?": {
+"p": "phrases/pack-06.txt",
+"n": "121"
+},
+"That is too expensive.": {
+"p": "phrases/pack-06.txt",
+"n": "122"
+},
+"Can you give me a discount?": {
+"p": "phrases/pack-06.txt",
+"n": "123"
+},
+"Can I see the menu?": {
+"p": "phrases/pack-06.txt",
+"n": "124"
+},
+"It was very tasty.": {
+"p": "phrases/pack-06.txt",
+"n": "125"
+},
+"Can I speak to Ahmed?": {
+"p": "phrases/pack-06.txt",
+"n": "126"
+},
+"My phone battery is dead.": {
+"p": "phrases/pack-06.txt",
+"n": "127"
+},
+"I have a toothache.": {
+"p": "phrases/pack-06.txt",
+"n": "128"
+},
+"Call an ambulance!": {
+"p": "phrases/pack-06.txt",
+"n": "129"
+},
+"I lost my wallet.": {
+"p": "phrases/pack-06.txt",
+"n": "130"
+},
+"It is three o clock.": {
+"p": "phrases/pack-06.txt",
+"n": "131"
+},
+"See you on Friday.": {
+"p": "phrases/pack-06.txt",
+"n": "132"
+},
+"I have an appointment.": {
+"p": "phrases/pack-07.txt",
+"n": "133"
+},
+"It is raining.": {
+"p": "phrases/pack-07.txt",
+"n": "134"
+},
+"I am just joking.": {
+"p": "phrases/pack-07.txt",
+"n": "135"
+},
+"Sweet dreams.": {
+"p": "phrases/pack-07.txt",
+"n": "136"
+},
+"May God bless you.": {
+"p": "phrases/pack-07.txt",
+"n": "137"
+},
+"I've already booked the tickets for Friday.": {
+"p": "phrases/pack-07.txt",
+"n": "138"
+},
+"Although it was raining, we went for a walk.": {
+"p": "phrases/pack-07.txt",
+"n": "139"
+},
+"She told me that she would be late.": {
+"p": "phrases/pack-07.txt",
+"n": "140"
+},
+"If I have time, I'll call you tonight.": {
+"p": "phrases/pack-07.txt",
+"n": "141"
+},
+"The man who lives next door is a teacher.": {
+"p": "phrases/pack-07.txt",
+"n": "142"
+},
+"We had to wait because the train was delayed.": {
+"p": "phrases/pack-07.txt",
+"n": "143"
+},
+"If I had more time, I would take a course.": {
+"p": "phrases/pack-07.txt",
+"n": "144"
+},
+"The flat was renovated last year.": {
+"p": "phrases/pack-07.txt",
+"n": "145"
+},
+"It would be better if we started earlier.": {
+"p": "phrases/pack-07.txt",
+"n": "146"
+},
+"Despite the bad weather, everyone came.": {
+"p": "phrases/pack-07.txt",
+"n": "147"
+},
+"The contract we signed is valid for three years.": {
+"p": "phrases/pack-08.txt",
+"n": "148"
+},
+"I wouldn't have done it if I had known.": {
+"p": "phrases/pack-08.txt",
+"n": "149"
+},
+"It should be noted that the deadline will not be extended.": {
+"p": "phrases/pack-08.txt",
+"n": "150"
+},
+"Had we reacted sooner, the damage would have been smaller.": {
+"p": "phrases/pack-08.txt",
+"n": "151"
+},
+"The findings can only be generalised with caution.": {
+"p": "phrases/pack-08.txt",
+"n": "152"
+},
+"Given the current situation, a quick solution seems unlikely.": {
+"p": "phrases/pack-08.txt",
+"n": "153"
+},
+"The report to which you refer has been revised.": {
+"p": "phrases/pack-08.txt",
+"n": "154"
+},
+"The costs could have been avoided had we been informed earlier.": {
+"p": "phrases/pack-08.txt",
+"n": "155"
+},
+"Should the situation worsen, we would have to rethink the plans entirely.": {
+"p": "phrases/pack-08.txt",
+"n": "156"
+},
+"According to the report, the measure proved ineffective.": {
+"p": "phrases/pack-09.txt",
+"n": "157"
+},
+"While the criticism is fair, it does not go far enough.": {
+"p": "phrases/pack-09.txt",
+"n": "158"
+},
+"Were the matter not so convoluted, no explanation would be needed.": {
+"p": "phrases/pack-09.txt",
+"n": "159"
+},
+"Depending on how the negotiations unfold, the investment may be postponed.": {
+"p": "phrases/pack-09.txt",
+"n": "160"
+},
+"Contradictions of this kind are rarely resolved to everyone's satisfaction.": {
+"p": "phrases/pack-09.txt",
+"n": "161"
+},
 "Hello! My name is Ahmed.": {
 "p": "conversations/pack-01.txt",
 "n": "001"
@@ -107,14 +751,6 @@
 "p": "conversations/pack-02.txt",
 "n": "027"
 },
-"Thank you very much.": {
-"p": "conversations/pack-02.txt",
-"n": "028"
-},
-"You are welcome.": {
-"p": "conversations/pack-02.txt",
-"n": "029"
-},
 "Good morning, class. Open your books, please.": {
 "p": "conversations/pack-03.txt",
 "n": "030"
@@ -178,10 +814,6 @@
 "Of course. Get in, please.": {
 "p": "conversations/pack-04.txt",
 "n": "045"
-},
-"How long does it take?": {
-"p": "conversations/pack-04.txt",
-"n": "046"
 },
 "About thirty minutes.": {
 "p": "conversations/pack-04.txt",
@@ -306,10 +938,6 @@
 "Do you want a shave too?": {
 "p": "conversations/pack-06.txt",
 "n": "077"
-},
-"Yes, please.": {
-"p": "conversations/pack-06.txt",
-"n": "078"
 },
 "Finished. How do you like it?": {
 "p": "conversations/pack-06.txt",
@@ -738,10 +1366,6 @@
 "The second floor, next to the sports shops.": {
 "p": "conversations/pack-13.txt",
 "n": "185"
-},
-"Thanks a lot.": {
-"p": "conversations/pack-13.txt",
-"n": "186"
 },
 "Is this your family in the photo?": {
 "p": "conversations/pack-13.txt",
