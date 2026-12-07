@@ -1,0 +1,193 @@
+name: fr-alphabet
+on:
+  push:
+    paths:
+      - '.github/workflows/fr-alphabet.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Build the French alphabet page
+        run: |
+          python3 - <<'PY'
+          # -*- coding: utf-8 -*-
+          import io, re, sys
+
+          SPK = ('<button type="button" class="spk" data-say="{w}" aria-label="اسمع" title="اسمع">'
+                 '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
+                 '<path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 8.6a4.5 4.5 0 0 1 0 6.8l-1-1.2a3.2 3.2 0 0 0 0-4.4l1-1.2z"/>'
+                 '<path d="M19 5.5a8.5 8.5 0 0 1 0 13l-1-1.2a7 7 0 0 0 0-10.6l1-1.2z"/></svg></button>')
+
+          LETTERS = [
+           ('A','آ','avion','طائرة'),
+           ('B','بيه','bonjour','صباح الخير'),
+           ('C','سيه','café','قهوة'),
+           ('D','ديه','dimanche','الأحد'),
+           ('E','أُوه (خفيفة)','école','مدرسة'),
+           ('F','إف','femme','امرأة'),
+           ('G','جيه','gare','محطة القطار'),
+           ('H','آش','hôtel','فندق'),
+           ('I','إي','ici','هنا'),
+           ('J','جي','jardin','حديقة'),
+           ('K','كا','kilo','كيلو'),
+           ('L','إل','livre','كتاب'),
+           ('M','إم','maison','بيت'),
+           ('N','إن','neige','ثلج'),
+           ('O','أو','orange','برتقالة'),
+           ('P','پيه','pain','خبز'),
+           ('Q','كُو','quatre','أربعة'),
+           ('R','إغ','route','طريق'),
+           ('S','إس','soleil','شمس'),
+           ('T','تيه','train','قطار'),
+           ('U','أُو (بشفاه مدورة)','université','جامعة'),
+           ('V','ڤيه','voiture','سيارة'),
+           ('W','دوبل ڤيه','wagon','عربة قطار'),
+           ('X','إيكس','xylophone','زيلوفون'),
+           ('Y','إيگغيك','yeux','عيون'),
+           ('Z','زِد','zéro','صفر'),
+          ]
+
+          VARIANTS = [
+           ('é','إيه مغلقة','café','قهوة'),
+           ('è','إيه مفتوحة','père','أب'),
+           ('ê','إيه مفتوحة، أطول قليلاً','fête','عيد'),
+           ('ë','تُنطق منفصلة عن الحرف قبلها','Noël','عيد الميلاد'),
+           ('à','لا تغيّر الصوت، تفرّق بين كلمتين','là','هناك'),
+           ('â','آ مفخّمة (يقلّ التفريق بينها وبين a في الفرنسية الحديثة)','âge','عُمر'),
+           ('ù','تظهر في كلمة واحدة تقريباً','où','أين'),
+           ('û','أُو طويلة','sûr','متأكد'),
+           ('î','إي طويلة، غالباً بدل حرف s محذوف','île','جزيرة'),
+           ('ï','تُنطق منفصلة، لا تُدمج مع الحرف قبلها','maïs','ذرة'),
+           ('ô','أو مغلقة','hôtel','فندق'),
+           ('ç','س قبل a و o و u','garçon','ولد'),
+           ('œ','أُو مدورة (مثل eu)','cœur','قلب'),
+           ('æ','إيه (نادرة، في كلمات لاتينية)','ex æquo','بالتساوي'),
+          ]
+
+          GROUPS = [
+           ('تراكيب ساكنة', 'أكثر من حرف يُنطق صوتاً واحداً.', [
+             ('ch','ش','chat','قطة'),
+             ('gn','نْي مدغمة (مثل ñ الإسبانية)','montagne','جبل'),
+             ('qu','ك','quatre','أربعة'),
+             ('ph','ف','téléphone','هاتف'),
+             ('th','ت','thé','شاي'),
+             ('ill','يْ','famille','عائلة'),
+             ('c قبل e و i و y','س','ciel','سماء'),
+             ('c في غير ذلك','ك','sac','حقيبة'),
+             ('s بين حركتين','ز','maison','بيت'),
+             ('ss','س','poisson','سمك'),
+             ('h','صامتة دائماً','heure','ساعة'),
+           ]),
+           ('تراكيب حروف العلة', 'حروف العلة تتحد فتصنع صوتاً واحداً، وبعضها أنفي يخرج من الأنف.', [
+             ('ou','أو','jour','يوم'),
+             ('au / eau','أو','eau','ماء'),
+             ('ai / ei','إيه مفتوحة','lait','لبن'),
+             ('oi','وا','voiture','سيارة'),
+             ('eu / œu','أُو مدورة','deux','اثنان'),
+             ('an / am / en / em','آن أنفية','enfant','طفل'),
+             ('in / ain / ein','آن أنفية أخف','pain','خبز'),
+             ('on / om','أون أنفية','bonjour','صباح الخير'),
+             ('un / um','أُن أنفية','brun','أسمر'),
+             ('ui','أُوي','nuit','ليل'),
+             ('ien','يآن','bien','جيد'),
+           ]),
+           ('حروف تُكتب ولا تُنطق', 'الفرنسية تكتب حروفاً كثيرة لا تُنطق، وأشهرها في نهاية الكلمة.', [
+             ('e في النهاية','صامتة غالباً','petite','صغيرة'),
+             ('الحروف الساكنة في النهاية','صامتة غالباً (petit، grand، vous)','petit','صغير'),
+             ('s في النهاية عند الوصل','تُنطق ز قبل حرف علة','les amis','الأصدقاء'),
+           ]),
+          ]
+
+          def letter_card(big, name, ex, exar):
+              return ('<div class="letter"><div class="big">%s</div><div class="nm">%s</div>'
+                      '<div class="ex">%s</div><div class="exar">%s</div>%s</div>'
+                      % (big, name, ex, exar, SPK.format(w=ex)))
+
+          def build(base='grammar-fr.html', out='alphabet-fr.html'):
+              s = io.open(base, encoding='utf-8').read()
+              head, rest = s.split('<main id="main">', 1)
+              tail = '</main>' + rest.split('</main>', 1)[1]
+
+              head = head.replace('<title>القواعد — الفرنسية — أتكلم</title>', '<title>الحروف الفرنسية — أتكلم</title>')
+              head = head.replace('<link rel="canonical" href="https://hamadagaber42002-netizen.github.io/atakallam-site/grammar-fr.html">',
+                                  '<link rel="canonical" href="https://hamadagaber42002-netizen.github.io/atakallam-site/alphabet-fr.html">')
+              desc = 'حروف الفرنسية كلها بالنطق العربي: اسم كل حرف وصوته، والحروف المشكولة œ ç é è، وتراكيب الحروف.'
+              head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % desc, head, count=1)
+              head = head.replace('<meta property="og:title" content="القواعد الفرنسية — أتكلم">', '<meta property="og:title" content="الحروف الفرنسية — أتكلم">')
+              head = head.replace('<meta property="og:description" content="قواعد الفرنسية بالعربية: الأدوات والأزمنة والصيغ والضمائر ومستويات DELF وDALF، بأمثلة بصوت.">',
+                                  '<meta property="og:description" content="%s">' % desc)
+
+              body = []
+              body.append('<div class="wrap page-head">\n'
+                          '  <div class="crumbs"><a href="index.html">الرئيسية</a> / <a href="lessons.html">الدروس</a> / '
+                          '<a href="languages.html">اللغات</a> / الفرنسية / الحروف</div>\n'
+                          '  <h1>الحروف الفرنسية</h1>\n'
+                          '  <p class="lede">ستة وعشرون حرفاً في الفرنسية، ولكل حرف اسم نقوله عند التهجئة وصوت يُنطق داخل الكلمة. '
+                          'ثم الحروف المشكولة (é è ê ç …) والتراكيب التي تصنع صوتاً واحداً من حرفين أو ثلاثة. '
+                          'اضغط زر الصوت لتسمع كلمة المثال.</p>\n'
+                          '</div>')
+              body.append('<section><div class="wrap">\n'
+                          '  <div class="tip" style="margin-bottom:18px"><strong>اسم الحرف ليس صوته.</strong> '
+                          'حرف <span class="ltr">E</span> اسمه «أُوه» لكنه داخل الكلمة صوت خفيف، '
+                          'وحرف <span class="ltr">U</span> اسمه «أُو» بشفاه مدورة. تعلّم الاثنين معاً.</div>\n'
+                          '  <div class="letters">' + ''.join(letter_card(*l) for l in LETTERS) + '</div>\n'
+                          '</div></section>')
+
+              body.append('<section><div class="wrap">\n'
+                          '  <h2 style="margin:26px 0 10px">الحروف المشكولة والعلامات</h2>\n'
+                          '  <p style="color:var(--ink-soft);margin:0 0 16px">العلامات فوق الحرف تغيّر صوته أو تفرّق بين كلمتين متشابهتين، '
+                          'ولا تُغيّر ترتيب الحرف في القاموس. <span class="ltr">ç</span> و<span class="ltr">œ</span> و<span class="ltr">æ</span> ليست علامات بل حروف مركّبة.</p>\n'
+                          '  <div class="letters">' + ''.join(letter_card(*v) for v in VARIANTS) + '</div>\n'
+                          '</div></section>')
+
+              dg = []
+              for title, sound, items in GROUPS:
+                  its = ''.join('<span class="it"><b>%s</b> · %s · %s <span class="en">%s</span></span>' % i[:4] for i in items)
+                  dg.append('<div class="dg"><h3>%s</h3><div class="sound">%s</div><div class="items">%s</div></div>' % (title, sound, its))
+              body.append('<section><div class="wrap">\n  <h2 style="margin:26px 0 10px">التراكيب الفرنسية</h2>\n'
+                          + ''.join(dg) +
+                          '\n  <div class="note"><strong>الوصل (liaison):</strong> كلمة تنتهي بحرف ساكن صامت قد تُنطق آخرها متصلة بأول الكلمة التالية إذا بدأت بحرف علة، '
+                          'مثل <span class="en">les amis</span> (ليزامي). القاعدة فيها استثناءات كثيرة، والأفضل سماعها في الجمل كما في '
+                          '<a href="fr-conversations.html">محادثات الفرنسية</a>.</div>\n'
+                          '  <div class="note" style="margin-top:12px"><strong>ملاحظة:</strong> كل الصوت هنا مكتوب بالحروف العربية كتقريب، '
+                          'والفرنسية فيها أصوات لا يقابلها حرف عربي واحد، مثل <span class="ltr">u</span> و<span class="ltr">r</span>. '
+                          'اسمعه من زر الصوت وقلّده.</div>\n</div></section>')
+
+              page = head + '<main id="main">' + '\n'.join(body) + '\n' + tail
+              io.open(out, 'w', encoding='utf-8').write(page)
+              n = page.count('class="letter"')
+              print('wrote %s: %d bytes, %d letter cards' % (out, len(page.encode('utf-8')), n))
+              return page
+
+          if __name__ == '__main__':
+              p = build()
+              assert '\ufffd' not in p
+              assert 'de-' not in p and 'grammar-de' not in p
+              print('checks OK')
+          PY
+          git --no-pager diff --stat
+      - name: Bump the service worker and commit
+        run: |
+          python3 - <<'PY'
+          import io, re
+          s = io.open('sw.js', encoding='utf-8').read()
+          v = int(re.search(r"'atakallam-v(\d+)'", s).group(1))
+          io.open('sw.js', 'w', encoding='utf-8').write(s.replace("'atakallam-v%d'" % v, "'atakallam-v%d'" % (v + 1)))
+          print('sw v%d -> v%d' % (v, v + 1))
+          PY
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Add the French alphabet page: 26 letters, accents, and letter combinations"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/fr-alphabet.yml
+          git commit -m "Remove the fr-alphabet workflow"
+          git push origin HEAD:main
