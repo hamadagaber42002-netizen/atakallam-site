@@ -33,11 +33,22 @@
     for (i=0;i<voices.length;i++){ v=voices[i]; if (v.lang && v.lang.indexOf(base) === 0) return v; }
     return null;
   }
+  /* ---- which language to speak in ---- */
+  var PAGE_LANG = {
+    'alphabet-fr.html': 'fr-FR', 'grammar-fr.html': 'fr-FR', 'fr-conversations.html': 'fr-FR',
+    'fr-numbers.html': 'fr-FR', 'fr-words.html': 'fr-FR', 'fr-test.html': 'fr-FR',
+    'grammar-de.html': 'de-DE', 'lang-de.html': 'de-DE',
+    'grammar-ru.html': 'ru-RU', 'lang-ru.html': 'ru-RU'
+  };
+  function pageLang(){
+    var f = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    return PAGE_LANG[f] || 'en-US';
+  }
   function speak(text, btn){
     if (!synth){ if (btn) btn.title = 'الصوت مش متاح على المتصفح دا'; return; }
     try { synth.cancel(); } catch(e){}
     var u = new SpeechSynthesisUtterance(text);
-    var lg = (btn && btn.getAttribute('data-lang')) || 'en-US';
+    var lg = (btn && btn.getAttribute('data-lang')) || pageLang();
     u.lang = lg; u.rate = 0.9;
     var v = pick(lg) || (lg === 'en-US' ? pick('en-GB') : null); if (v) u.voice = v;
     if (btn){
