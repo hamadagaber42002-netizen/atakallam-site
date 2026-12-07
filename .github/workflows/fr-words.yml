@@ -1,0 +1,107 @@
+name: fr-words
+on:
+  push:
+    paths:
+      - '.github/workflows/fr-words.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Build the French sentences page
+        run: |
+          python3 - <<'PY'
+          # -*- coding: utf-8 -*-
+          import io, re, sys
+          sys.path.insert(0, '/tmp')
+          from fr_words_data import SECTIONS
+
+          SPK = ('<button type="button" class="spk" data-say="{w}" aria-label="اسمع" title="اسمع">'
+                 '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
+                 '<path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 8.6a4.5 4.5 0 0 1 0 6.8l-1-1.2a3.2 3.2 0 0 0 0-4.4l1-1.2z"/>'
+                 '<path d="M19 5.5a8.5 8.5 0 0 1 0 13l-1-1.2a7 7 0 0 0 0-10.6l1-1.2z"/></svg></button>')
+
+          def phrase(fr, pron, ar):
+              say = fr.replace('"', '&quot;')
+              return ('<div class="phrase"><div class="en">%s</div><div class="pron">%s</div>'
+                      '<div class="ar">%s</div>%s</div>' % (fr, pron, ar, SPK.format(w=say)))
+
+          def build(base='grammar-fr.html', out='fr-words.html'):
+              s = io.open(base, encoding='utf-8').read()
+              head, rest = s.split('<main id="main">', 1)
+              tail = '</main>' + rest.split('</main>', 1)[1]
+              head = head.replace('<title>القواعد — الفرنسية — أتكلم</title>', '<title>جمل فرنسية يومية — أتكلم</title>')
+              head = re.sub(r'<link rel="canonical" href="[^"]*">',
+                            '<link rel="canonical" href="https://hamadagaber42002-netizen.github.io/atakallam-site/fr-words.html">', head, count=1)
+              desc = '108 جمل فرنسية يومية بالنطق العربي والمعنى، من التعارف والمطعم والسفر والشغل إلى الرأي واللغة الرسمية.'
+              head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % desc, head, count=1)
+              head = head.replace('<meta property="og:title" content="القواعد الفرنسية — أتكلم">', '<meta property="og:title" content="جمل فرنسية يومية — أتكلم">')
+              head = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % desc, head, count=1)
+
+              total = sum(len(x[2]) for x in SECTIONS)
+              body = ['<div class="wrap page-head">\n'
+                      '  <div class="crumbs"><a href="index.html">الرئيسية</a> / <a href="lessons.html">الدروس</a> / '
+                      '<a href="languages.html">اللغات</a> / الفرنسية / جمل يومية</div>\n'
+                      '  <h1>جمل فرنسية يومية</h1>\n'
+                      '  <p class="lede">%d جملة فرنسية من الحياة اليومية، موزّعة على المواقف: تعارف، ومساعدة، ومطعم، وسفر، وتسوّق، '
+                      'وشغل، ورأي، ولغة رسمية. كل جملة مكتوب نطقها بالعربي ومعناها، وبجانبها زر لسماعها.</p>\n'
+                      '  <p style="margin-top:14px"><a class="btn btn-ghost" href="alphabet-fr.html">حروف الفرنسية</a> '
+                      '<a class="btn btn-ghost" href="fr-numbers.html">الأرقام الفرنسية</a> '
+                      '<a class="btn btn-ghost" href="fr-conversations.html">محادثات الفرنسية</a></p>\n'
+                      '</div>' % total]
+
+              body.append('<section><div class="wrap">\n'
+                          '  <div class="tip" style="margin-bottom:20px">إذا كانت الجملة طويلة فاقسمها إلى نصفين. النطق العربي '
+                          'يساعدك على البداية، لكن الصوت هو الذي يضبط النغمة، فاضغط الزر واسمع قبل أن تقلّد.</div>\n'
+                          '</div></section>')
+
+              for title, level, rows in SECTIONS:
+                  body.append('<section><div class="wrap">\n'
+                              '  <h2>%s <small style="color:var(--ink-soft);font-size:.72em;font-weight:400">%s</small></h2>\n'
+                              '  <div class="phrases">%s</div>\n</div></section>'
+                              % (title, level, ''.join(phrase(*r) for r in rows)))
+
+              body.append('<section><div class="wrap">\n'
+                          '  <div class="note"><strong>لماذا بالعربية الفصحى؟</strong> المعنى مكتوب بالفصحى لأنها تُفهم في كل مكان '
+                          'وتصلح للترجمة، أما الاستعمال اليومي في مصر فله مفرداته، والجمل نفسها هي التي تسمعها في فرنسا.</div>\n'
+                          '  <div class="note" style="margin-top:12px"><strong>ملاحظة:</strong> النطق العربي تقريب لا بديل عن السمع. '
+                          'أصوات مثل <span class="en">u</span> و<span class="en">r</span> الفرنسية لا يقابلها حرف عربي واحد.</div>\n'
+                          '</div></section>')
+
+              page = head + '<main id="main">' + '\n'.join(body) + '\n' + tail
+              io.open(out, 'w', encoding='utf-8').write(page)
+              print('wrote %s: %d bytes, %d sentences, %d sections'
+                    % (out, len(page.encode('utf-8')), page.count('class="phrase"'), len(SECTIONS)))
+              return page
+
+          if __name__ == '__main__':
+              p = build()
+              assert '\ufffd' not in p
+              assert 'zwei' not in p and 'de-numbers' not in p
+              print('checks OK')
+          PY
+          git --no-pager diff --stat
+      - name: Bump the service worker and commit
+        run: |
+          python3 - <<'PY'
+          import io, re
+          s = io.open('sw.js', encoding='utf-8').read()
+          v = int(re.search(r"'atakallam-v(\d+)'", s).group(1))
+          io.open('sw.js', 'w', encoding='utf-8').write(s.replace("'atakallam-v%d'" % v, "'atakallam-v%d'" % (v + 1)))
+          print('sw v%d -> v%d' % (v, v + 1))
+          PY
+          git config user.name "atakallam-site-bot"
+          git config user.email "atakallam-site-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Add the French daily sentences page: 108 sentences from A1 to C2"
+          git push origin HEAD:main
+      - name: Remove this one-off workflow
+        run: |
+          git pull --rebase origin main
+          git rm .github/workflows/fr-words.yml
+          git commit -m "Remove the fr-words workflow"
+          git push origin HEAD:main
