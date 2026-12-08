@@ -28,7 +28,7 @@
   var LVCODES=['A1','A2','B1','B2','C1','C2','N'];
   var CARDCODES=['A1','A2','B1','B2','C1','C2'];
   var LVNAME={A1:'مبتدئ أول',A2:'مبتدئ',B1:'متوسط',B2:'متوسط متقدم',C1:'متقدم',C2:'إتقان',N:'كلمات نادرة'};
-  var LVNOTE={en:"كيف قُسمت المستويات: كل كلمة موجودة في قائمة Oxford 3000/5000 أخذت مستواها من القائمة نفسها (oxfordlearnersdictionaries.com/wordlists/oxford3000-5000)، وهي المرجع عند أي اختلاف. والكلمات التي ليست في القائمة مستوىها تقدير من تكرارها في الكلام اليومي، لا من قائمة مرجعية، وتظهر بعدها علامة ~ في صف الكلمة. وما لا مستوى له يبقى في القاموس دون مستوى.",de:"كيف قُسمت المستويات في الألمانية: كل كلمة في قوائم Goethe-Institut الرسمية (Wortlisten A1 و A2 و B1) أخذت مستواها من القائمة نفسها. والبقية موزّعة على نطاقات تكرار من قائمة مبنية على OpenSubtitles 2018 (github.com/hermitdave/FrequencyWords): A1 أول 600 كلمة، A2 من 601 إلى 1500، B1 من 1501 إلى 3000، B2 من 3001 إلى 5000، C1 من 5001 إلى 8000، C2 من 8001 إلى آخر القائمة، وتظهر بعد هذه الكلمات علامة ~. ولم نجد على موقع Goethe قائمة مفردات رسمية لمستوى B2 (قوائمه المنشورة تنتهي عند B1)، فكل ما هو B2 هنا من التكرار. وما ليس في أي قائمة يبقى دون مستوى.",ru:"كيف قُسمت المستويات في الروسية: من «Новый частотный словарь русской лексики» (Ляшевская و Шаров، dict.ruslang.ru) وفيه 19,816 كلمة مرتبة بالتكرار: A1 أول 600 كلمة، A2 من 601 إلى 1500، B1 من 1501 إلى 3000، B2 من 3001 إلى 5000، C1 من 5001 إلى 8000، C2 من 8001 إلى آخر القائمة. وكل كلمة ليست في القائمة تبقى دون مستوى."};
+  var LVNOTE={es:"كيف قُسمت المستويات في الإسبانية: لا توجد بعد قائمة مفردات رسمية نعتمدها لهذه اللغة، فالمستويات هنا تقدير منّا حسب شيوع الكلمة وموضوعها (أساسيات المحادثة أولاً ثم الحياة اليومية ثم العمل والدراسة ثم المستويات المتقدمة)، وليست مأخوذة من قائمة مرجعية. والكلمات المختارة والجمل والمحادثات مكتوبة ومراجَعة يدوياً.",en:"كيف قُسمت المستويات: كل كلمة موجودة في قائمة Oxford 3000/5000 أخذت مستواها من القائمة نفسها (oxfordlearnersdictionaries.com/wordlists/oxford3000-5000)، وهي المرجع عند أي اختلاف. والكلمات التي ليست في القائمة مستوىها تقدير من تكرارها في الكلام اليومي، لا من قائمة مرجعية، وتظهر بعدها علامة ~ في صف الكلمة. وما لا مستوى له يبقى في القاموس دون مستوى.",de:"كيف قُسمت المستويات في الألمانية: كل كلمة في قوائم Goethe-Institut الرسمية (Wortlisten A1 و A2 و B1) أخذت مستواها من القائمة نفسها. والبقية موزّعة على نطاقات تكرار من قائمة مبنية على OpenSubtitles 2018 (github.com/hermitdave/FrequencyWords): A1 أول 600 كلمة، A2 من 601 إلى 1500، B1 من 1501 إلى 3000، B2 من 3001 إلى 5000، C1 من 5001 إلى 8000، C2 من 8001 إلى آخر القائمة، وتظهر بعد هذه الكلمات علامة ~. ولم نجد على موقع Goethe قائمة مفردات رسمية لمستوى B2 (قوائمه المنشورة تنتهي عند B1)، فكل ما هو B2 هنا من التكرار. وما ليس في أي قائمة يبقى دون مستوى.",ru:"كيف قُسمت المستويات في الروسية: من «Новый частотный словарь русской лексики» (Ляшевская و Шаров، dict.ruslang.ru) وفيه 19,816 كلمة مرتبة بالتكرار: A1 أول 600 كلمة، A2 من 601 إلى 1500، B1 من 1501 إلى 3000، B2 من 3001 إلى 5000، C1 من 5001 إلى 8000، C2 من 8001 إلى آخر القائمة. وكل كلمة ليست في القائمة تبقى دون مستوى."};
   var PER=120;
 
   var data=null, dict=null, rawLen=0, groups=null, letters=null, cur='dict', scrollFns=[];
@@ -53,11 +53,12 @@
   function lvMemCount(k){ var c=0; if(!dict) return 0; for(var i=0;i<dict.length;i++){ var e=dict[i]; if(e.lv===k && mem[e.nt+'|'+e.ar]) c++; } return c; }
   function byLv(x){ return !curLv || x.lv===curLv; }
 
-    setHead(L.ar,'قاموس فيه '+fmt(n.dict)+' كلمة بمعانيها العربية، و'+arCount(n.words,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+'، و'+arCount(n.sents,'جملة واحدة','جملتان','جمل','جملة')+'، و'+arCount(n.dlgs,'محادثة واحدة','محادثتان','محادثات','محادثة')+'.');
-  var tabs=[['dict','قاموس'],['words','كلمات'],['sents','جمل'],['dlg','محادثات']];
+  var HASDICT=(n.dict||0)>0;
+  setHead(L.ar,(HASDICT?('قاموس فيه '+fmt(n.dict)+' كلمة بمعانيها العربية، و'):'')+arCount(n.words,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+'، و'+arCount(n.sents,'جملة واحدة','جملتان','جمل','جملة')+'، و'+arCount(n.dlgs,'محادثة واحدة','محادثتان','محادثات','محادثة')+'.');
+  var tabs=(HASDICT?[['dict','قاموس']]:[]).concat([['words','كلمات'],['sents','جمل'],['dlg','محادثات']]);
   root.innerHTML='<section id="lg-levels" class="lg-levels"></section>'+
     '<div class="chips lg-tabs" role="tablist">'+tabs.map(function(t){return '<button type="button" class="chip" role="tab" data-tab="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div><div id="lg-panel"></div>'+
-    '<p class="lg-note">القاموس مبني على بيانات <a href="https://www.wiktionary.org/" rel="noopener">Wiktionary</a> عبر <a href="https://kaikki.org/" rel="noopener">kaikki.org</a> (Wiktextract)، ومرخّص CC BY-SA 4.0. المعاني العربية مأخوذة من جداول الترجمة في Wiktionary وقد تحوي أخطاء. تقسيم المستويات مبني على تكرار الكلمة في الكلام اليومي (قوائم تكرار مفتوحة المصدر) — أي أنه تقريبي ويبدأ بالأشيع. «كلمات» و«جمل» و«محادثات» مكتوبة ومراجَعة يدوياً.</p>';
+    (HASDICT?'<p class="lg-note">القاموس مبني على بيانات <a href="https://www.wiktionary.org/" rel="noopener">Wiktionary</a> عبر <a href="https://kaikki.org/" rel="noopener">kaikki.org</a> (Wiktextract)، ومرخّص CC BY-SA 4.0. المعاني العربية مأخوذة من جداول الترجمة في Wiktionary وقد تحوي أخطاء. تقسيم المستويات مبني على تكرار الكلمة في الكلام اليومي (قوائم تكرار مفتوحة المصدر) — أي أنه تقريبي ويبدأ بالأشيع. «كلمات» و«جمل» و«محادثات» مكتوبة ومراجَعة يدوياً.</p>':'<p class="lg-note">القاموس الكبير لهذه اللغة قيد الإعداد ولم يُنشر بعد، لأننا لا ننشر معاني غير مضمونة. الكلمات المختارة والجمل والمحادثات أدناه مكتوبة ومراجَعة يدوياً وهي المرجع الآن.</p>');
   var panel=document.getElementById('lg-panel');
   var fbtn=document.createElement('button'); fbtn.type='button'; fbtn.className='chip lg-fixbtn'; fbtn.id='lg-fixbtn';
   root.querySelector('.lg-tabs').appendChild(fbtn); paintFixCount(); fbtn.addEventListener('click',function(){ openFixPanel(); });
@@ -65,7 +66,8 @@
   function say(t){ return '<button type="button" class="spk" data-say="'+esc(t)+'" data-lang="'+L.tts+'" aria-label="اسمع" title="اسمع">'+SVG+'</button>'; }
   function realCounts(){ if(!data||!data.levels) return; var w=0,s=0,d=0,k;
     for(k in data.levels){ w+=data.levels[k].w||0; s+=data.levels[k].s||0; d+=data.levels[k].d||0; }
-    setHead(L.ar,'قاموس فيه '+fmt(rawLen||n.dict)+' كلمة بمعانيها العربية، و'+arCount(w,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+'، و'+arCount(s,'جملة واحدة','جملتان','جمل','جملة')+'، و'+arCount(d,'محادثة واحدة','محادثتان','محادثات','محادثة')+'.'); }
+    var lead=HASDICT?('قاموس فيه '+fmt(rawLen||n.dict)+' كلمة بمعانيها العربية، و'):'';
+    setHead(L.ar,lead+arCount(w,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+'، و'+arCount(s,'جملة واحدة','جملتان','جمل','جملة')+'، و'+arCount(d,'محادثة واحدة','محادثتان','محادثات','محادثة')+'.'); }
   function loadCur(cb){ if(data){cb();realCounts();return;} fetch('assets/lang/'+L.c+'.json').then(function(r){return r.json();}).then(function(d){data=d;cb();realCounts();}).catch(function(){panel.innerHTML='<div class="tip">تعذّر تحميل المحتوى. حاول مرة أخرى عند عودة الاتصال.</div>';}); }
 
   /* ---------- levels ---------- */
@@ -77,11 +79,11 @@
     function stats(x){ return '<span>'+arCount(x.w,'كلمة مختارة واحدة','كلمتان مختارتان','كلمات مختارة','كلمة مختارة')+'</span><span>'+arCount(x.s,'جملة واحدة','جملتان','جمل','جملة')+'</span><span>'+arCount(x.d,'محادثة واحدة','محادثتان','محادثات','محادثة')+'</span>'; }
     function card(k){
       var x=lv[k]||{w:0,s:0,d:0,dict:0}, tot=x.w+x.dict, got=lvMemCount(k), pct=tot?Math.min(100,Math.round(got*100/tot)):0;
-      var thin=(!x.s&&!x.d)?'<span class="lg-lv-thin">لا توجد جمل ولا محادثات في هذا المستوى بعد — القاموس فيه '+fmt(x.dict)+' كلمة</span>':'';
+      var thin=(!x.s&&!x.d)?'<span class="lg-lv-thin">'+(HASDICT?('لا توجد جمل ولا محادثات في هذا المستوى بعد — القاموس فيه '+fmt(x.dict)+' كلمة'):'لا توجد جمل ولا محادثات في هذا المستوى بعد')+'</span>':'';
       return '<button type="button" class="lg-lv'+(curLv===k?' on':'')+'" data-lv="'+k+'" aria-pressed="'+(curLv===k?'true':'false')+'">'+
         '<span class="lg-lv-top"><span class="lg-lv-code">'+k+'</span><span class="lg-lv-name">'+LVNAME[k]+'</span></span>'+
         '<span class="lg-lv-stats">'+stats(x)+'</span>'+
-        '<span class="lg-lv-dict">قاموس '+fmt(x.dict)+' كلمة</span>'+thin+
+        (HASDICT?'<span class="lg-lv-dict">قاموس '+fmt(x.dict)+' كلمة</span>':'')+thin+
         '<span class="lg-lv-bar" aria-hidden="true"><i style="width:'+pct+'%"></i></span>'+
         '<span class="lg-lv-pct">حفظت '+fmt(got)+' من '+fmt(tot)+'</span></button>';
     }
@@ -96,7 +98,7 @@
       '<div class="lg-start-col"><div class="lg-start-h">أو اختر مستواك<span>إن لم تكن مبتدئاً، فانتقل إلى المستوى الذي يناسبك — من A2 إلى C2.</span></div>'+
       '<div class="lg-lv-grid">'+CARDCODES.map(card).join('')+'</div></div></div>'+
       '<p class="lg-lv-all"><button type="button" class="chip'+(curLv?'':' on')+'" data-lv="">كل المستويات</button><span class="lg-lv-hint">'+chosen+'</span></p>'+
-      '<p class="lg-lv-hint lg-lv-note">'+LVNOTE[L.c]+'</p>';
+      (LVNOTE[L.c]?'<p class="lg-lv-hint lg-lv-note">'+LVNOTE[L.c]+'</p>':'');
     host.onclick=function(ev){ var b=ev.target.closest('[data-lv]'); if(!b) return; setLv(b.getAttribute('data-lv')||null); };
   }
   function setLv(k){
@@ -118,11 +120,11 @@
   function showWords(){
     loadCur(function(){ renderLevels(); var g=data.words.filter(byLv);
       panel.innerHTML=(g.length?('<nav class="toc lg-toc" aria-label="المواضيع">'+g.map(function(x,i){return '<a href="#t'+i+'">'+esc(x.t)+' <span class="lg-cnt">('+x.r.length+')</span></a>';}).join('')+'</nav>'+g.map(function(x,i){return '<section id="t'+i+'" style="padding:16px 0"><h2 class="cat">'+esc(x.t)+' <span class="lg-badge sm">'+x.lv+'</span></h2>'+rows(x.r)+'</section>';}).join('')):lvEmpty('كلمات مختارة'))+
-        '<section class="lg-morewords" style="padding:26px 0 6px"><h2 class="cat">باقي كلمات القاموس <span class="lg-badge sm">'+(curLv||'كل المستويات')+'</span></h2>'+
+        (HASDICT?('<section class="lg-morewords" style="padding:26px 0 6px"><h2 class="cat">باقي كلمات القاموس <span class="lg-badge sm">'+(curLv||'كل المستويات')+'</span></h2>'+
         '<p class="lg-meta">بعد الكلمات المختارة، هذه كل كلمات القاموس'+(curLv?' في المستوى ده':'')+' — نفس التصفح بالحروف، وتُحمَّل الكلمات تدريجياً مع النزول.</p>'+
-        '<div id="lg-wbrowse">'+browseHostHtml()+'</div></section>';
+        '<div id="lg-wbrowse">'+browseHostHtml()+'</div></section>'):'');
       bindClear();
-      buildDict(function(){ if(cur==='words') browseInto(document.getElementById('lg-wbrowse'),'words'); });
+      if(HASDICT) buildDict(function(){ if(cur==='words') browseInto(document.getElementById('lg-wbrowse'),'words'); });
     });
   }
   function showSents(){ loadCur(function(){ renderLevels(); var g=data.sents.filter(byLv);
@@ -433,11 +435,12 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
 
 
   function go(t){
+    if(t==='dict'&&!HASDICT) t='words';
     cur=t; scrollFns.forEach(function(f){ window.removeEventListener('scroll',f); }); scrollFns=[];
     var bs=root.querySelectorAll('.lg-tabs .chip'); for(var i=0;i<bs.length;i++){var on=bs[i].getAttribute('data-tab')===t; bs[i].classList.toggle('on',on); bs[i].setAttribute('aria-selected',on?'true':'false');}
     if(t==='dict') showDict(); else if(t==='words') showWords(); else if(t==='sents') showSents(); else showDlg();
   }
   root.querySelector('.lg-tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]'); if(!b) return; history.replaceState(null,'','#'+b.getAttribute('data-tab')); go(b.getAttribute('data-tab'));});
   loadCur(function(){ renderLevels(); });
-  var h=(location.hash||'').replace('#',''); go(/^(dict|words|sents|dlg)$/.test(h)?h:'dict');
+  var h=(location.hash||'').replace('#',''); go(/^(dict|words|sents|dlg)$/.test(h)?h:(HASDICT?'dict':'words'));
 })();
