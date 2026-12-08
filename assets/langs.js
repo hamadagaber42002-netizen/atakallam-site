@@ -68,7 +68,19 @@
     for(k in data.levels){ w+=data.levels[k].w||0; s+=data.levels[k].s||0; d+=data.levels[k].d||0; }
     var lead=HASDICT?('قاموس فيه '+fmt(rawLen||n.dict)+' كلمة بمعانيها العربية، و'):'';
     setHead(L.ar,lead+arCount(w,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+'، و'+arCount(s,'جملة واحدة','جملتان','جمل','جملة')+'، و'+arCount(d,'محادثة واحدة','محادثتان','محادثات','محادثة')+'.'); }
-  function loadCur(cb){ if(data){cb();realCounts();return;} fetch('assets/lang/'+L.c+'.json').then(function(r){return r.json();}).then(function(d){data=d;cb();realCounts();}).catch(function(){panel.innerHTML='<div class="tip">تعذّر تحميل المحتوى. حاول مرة أخرى عند عودة الاتصال.</div>';}); }
+  function loadCur(cb){ if(data){cb();realCounts();return;}
+    function ok(d){ data=d; cb(); realCounts(); }
+    function fail(){ panel.innerHTML='<div class="tip">تعذّر تحميل المحتوى. حاول مرة أخرى عند عودة الاتصال.</div>'; }
+    function get(u){ return fetch(u).then(function(r){ if(!r.ok) throw new Error('404'); return r.json(); }); }
+    get('assets/lang/'+L.c+'.json').then(ok).catch(function(){
+      /* big languages ship as three parts so each stays small enough to publish */
+      Promise.all(['1','2','3'].map(function(k){ return get('assets/lang/'+L.c+'-'+k+'.json'); })).then(function(parts){
+        var d={words:[],sents:[],dlgs:[],levels:{},lvstr:'',estr:''};
+        parts.forEach(function(p){ for(var k in p){ if(k==='words'||k==='sents'||k==='dlgs'){ d[k]=d[k].concat(p[k]); } else { d[k]=p[k]; } } });
+        ok(d);
+      }).catch(fail);
+    });
+  }
 
   /* ---------- levels ---------- */
   function renderLevels(){
