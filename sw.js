@@ -1,4 +1,4 @@
-const VERSION = 'atakallam-v144';
+const VERSION = 'atakallam-v145';
 const PRECACHE = ["./", "./404.html", "./about.html", "./alphabet.html", "./contact.html", "./conversations.html", "./grammar.html", "./index.html", "./lessons.html", "./numbers.html", "./offline.html", "./phrases.html", "./privacy.html", "./test.html", "./words.html", "./assets/styles.css", "./assets/app.js", "./languages.html", "./lang.html", "./assets/langs.js", "./assets/lang/en.json", "./assets/lang/de.json", "./assets/lang/ru.json", "./assets/lang/fr-1.json", "./assets/lang/fr-2.json", "./assets/lang/fr-3.json", "./manifest.webmanifest", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/favicon-32.png", "./assets/apple-touch-icon.png", "./fonts/Baloo2-600-latin.woff2", "./fonts/Baloo2-700-latin.woff2", "./fonts/Baloo2-800-latin.woff2", "./fonts/IBMPlexSansArabic-400-arabic.woff2", "./fonts/IBMPlexSansArabic-400-latin.woff2", "./fonts/IBMPlexSansArabic-500-arabic.woff2", "./fonts/IBMPlexSansArabic-500-latin.woff2", "./fonts/IBMPlexSansArabic-600-arabic.woff2", "./fonts/IBMPlexSansArabic-600-latin.woff2", "./fonts/IBMPlexSansArabic-700-arabic.woff2", "./fonts/IBMPlexSansArabic-700-latin.woff2"];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(VERSION).then(function(c){
@@ -19,8 +19,7 @@ self.addEventListener('fetch', function(e){
   // ملفات البيانات والكود: الشبكة أولاً وبتجاوز كاش المتصفح حتى لا يخدم نشر جديد نسخة قديمة
   if (/\.(json|js|css)$/i.test(url.pathname)) {
     e.respondWith(fetch(e.request,{cache:'reload'}).then(function(res){
-      var copy = res.clone();
-      caches.open(VERSION).then(function(c){ c.put(e.request, copy); });
+      if (res && res.ok){ var copy = res.clone(); caches.open(VERSION).then(function(c){ c.put(e.request, copy); }); }
       return res;
     }).catch(function(){ return caches.match(e.request); }));
     return;
@@ -28,8 +27,7 @@ self.addEventListener('fetch', function(e){
   e.respondWith(caches.match(e.request).then(function(hit){
     if (hit) return hit;
     return fetch(e.request).then(function(res){
-      var copy = res.clone();
-      caches.open(VERSION).then(function(c){ c.put(e.request, copy); });
+      if (res && res.ok){ var copy = res.clone(); caches.open(VERSION).then(function(c){ c.put(e.request, copy); }); }
       return res;
     }).catch(function(){
       if (e.request.mode === 'navigate') return caches.match('./offline.html');
