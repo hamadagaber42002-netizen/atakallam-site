@@ -83,6 +83,18 @@
     s.style.cssText = 'font-size:11px;color:#b45309;margin-inline-start:4px;cursor:help';
     if (btn.parentNode) btn.parentNode.insertBefore(s, btn.nextSibling);
   }
+  /* ---- no recording for this text: mark it, never fall back to the device voice ---- */
+  function markMissing(btn, text){
+    try { console.warn('[audio] no recorded audio for:', text); } catch(e){}
+    if (!btn || btn.getAttribute('data-audio-warn')) return;
+    btn.setAttribute('data-audio-warn', '1');
+    var s = document.createElement('span');
+    s.className = 'audio-warn';
+    s.textContent = '⚠';
+    s.title = 'التسجيل الصوتي للكلمة دي مش متوفر بعد — مفيش صوت بديل';
+    s.style.cssText = 'font-size:11px;color:#b45309;margin-inline-start:4px;cursor:help';
+    if (btn.parentNode) btn.parentNode.insertBefore(s, btn.nextSibling);
+  }
   var lastFb = { btn: null, t: 0 };
   function fallback(btn, text, why){
     var now = Date.now();
@@ -170,6 +182,7 @@
       return;
     }
     if (AUDIO.broken) { fallback(b, text, 'manifest-unavailable'); return; }
+    if (AUDIO.state === 2) { markMissing(b, text); return; }  /* manifest loaded, this text was never recorded */
     speak(text, b);
   });
 
