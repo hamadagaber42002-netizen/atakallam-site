@@ -327,7 +327,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
       if(!s){ sres.innerHTML=''; host.hidden=false; if(ui){ ui.alpha.hidden=false; ui.pos.hidden=false; ui.renderList(); } meta.textContent=fmt(rawLen||dict.length)+' كلمة في القاموس'+(curLv?' — تعرض مستوى '+curLv:'')+'. تصفّح بالحروف، أو استخدم خانة البحث إن أردت كلمة معينة.'; return; }
       if(ui){ ui.alpha.hidden=true; ui.pos.hidden=true; }
       host.hidden=true;
-      var isAr=/[\u0600-\u06FF]/.test(s), ns=isAr?normAr(s):normT(s).replace(ART,''), hits=[], src=curLv?dict.filter(function(e){return e.lv===curLv;}):dict;
+      var isAr=/[\u0600-\u06FF]/.test(s), ns=isAr?normAr(s):normT(s).replace(ART,''), hits=[], src=dict; /* البحث بيشمل كل المستويات دايماً */
       for(var i=0;i<src.length;i++){
         var e=src[i], r=-1;
         if(isAr){
@@ -346,7 +346,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
         if(r>=0) hits.push([r,e.cur?0:1,e]);
       }
       hits.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||a[2].t.length-b[2].t.length;});
-      meta.textContent=hits.length?('لقينا '+fmt(hits.length)+' نتيجة'+(curLv?' في مستوى '+curLv:'')+(hits.length>shownS?' (نعرض أول '+shownS+')':'')+'. امسح البحث للعودة إلى التصفح.'):'لا نتائج'+(curLv?' في المستوى ده':'')+'. جرّب كتابة أخرى، أو امسح البحث وتصفّح بالحروف.';
+      meta.textContent=hits.length?('لقينا '+fmt(hits.length)+' نتيجة في كل المستويات'+(hits.length>shownS?' (نعرض أول '+shownS+')':'')+'. امسح البحث للعودة إلى التصفح.'):'لا نتائج في القاموس كله'+(curLv?' (البحث بيشمل كل المستويات، مش المستوى المختار بس)':'')+'. جرّب كتابة أخرى، أو امسح البحث وتصفّح بالحروف.';
       var h='<div class="lg-dlist">'+hits.slice(0,shownS).map(function(x,i){
         var e=x[2], pn=POSN[e.pos]||'', k=e.nt+'|'+e.ar, on=mem[k]?1:0, ek=e.ok||'';
         return '<div class="lg-drow'+(ek&&FIX[ek]?' lg-fixed':'')+'"><div class="lg-dm">'+esc(e.ar)+(e.en||pn?'<small>'+esc(e.en)+(e.en&&pn?' · ':'')+pn+'</small>':'')+'</div>'+
