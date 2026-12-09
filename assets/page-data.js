@@ -112,11 +112,33 @@
     if (t && t.scrollIntoView) t.scrollIntoView();
   }
 
-  fetch(src).then(function (r) {
-    if (!r.ok) throw new Error('http ' + r.status);
-    return r.json();
-  }).then(function (d) {
+  function load(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    });
+  }
+
+  function paint(d) {
+    if (d && d.parts && d.parts.length) {
+      /* big pages ship their rows as numbered parts so no single file is oversized */
+      return d.parts.reduce(function (chain, url) {
+        return chain.then(function () {
+          return load(url).then(function (part) {
+            if (part && typeof part.html === 'string') root.insertAdjacentHTML('beforeend', part.html);
+          });
+        });
+      }, Promise.resolve());
+    }
+    if (d && typeof d.html === 'string') {
+      root.insertAdjacentHTML('beforeend', d.html);
+      return Promise.resolve();
+    }
     if (kind === 'grammar') renderGrammar(d); else renderConvos(d);
+    return Promise.resolve();
+  }
+
+  load(src).then(paint).then(function () {
     /* a deep link (#a1, #b2) arrives before the rows exist, so honour it now,
        and again once the webfonts have settled so the offset is right */
     jumpToHash();
