@@ -220,11 +220,11 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
     var p1=new Promise(function(res){loadCur(res);});
     var p2=fetch('assets/dict/dict-'+L.c+'.json').then(function(r){return r.json();});
     Promise.all([p1,p2]).then(function(v){
-      var raw=v[1], lvs=data.lvstr||'', estr=data.estr||'', out=[], seen={};
+      var raw=v[1], lvs=data.lvstr||'', estr=data.estr||'', out=[], seen={}, ptDict=(L.c==='pt'), seenFull={};
       rawLen=raw.length;
       try{ realCounts(); }catch(e){}
-      data.words.forEach(function(g){g.r.forEach(function(w){ var bare=normT(w[0].replace(ART,'')), k='w|'+w[0], f=FIX[k]||{}; seen[bare]=1; out.push({t:f.t||w[0],art:'',pr:(function(v){return /[\u0600-\u06FF]/.test(v||'')?'':(v||'');})(f.pr||w[1]),prAr:(function(v){return /[\u0600-\u06FF]/.test(v||'')?(v||''):'';})(f.pr||w[1]),ar:f.ar||w[2],en:'',pos:'',cur:1,lv:g.lv||'A2',nt:bare,na:normAr(f.ar||w[2]),ne:'',ok:k}); });});
-      raw.forEach(function(e,i){ var nt=normT(e[0]); if(seen[nt]) return; var c=lvs.charAt(i)||'7', k='d|'+e[0], f=FIX[k]||{}; out.push({t:f.t||e[0],art:e[1],pr:f.pr||e[2],ar:f.ar||e[3],en:e[4],pos:e[5],prAr:e[6]||'',cur:0,lv:LVCODES[(parseInt(c,10)||7)-1],est:(estr.charAt(i)==='1'),nt:nt,na:normAr(f.ar||e[3]),ne:(e[4]||'').toLowerCase(),ok:k}); });
+      data.words.forEach(function(g){g.r.forEach(function(w){ var bare=normT(w[0].replace(ART,'')), k='w|'+w[0], f=FIX[k]||{}; seen[bare]=1; if(ptDict) seenFull[normT(w[0])]=1; out.push({t:f.t||w[0],art:'',pr:(function(v){return /[\u0600-\u06FF]/.test(v||'')?'':(v||'');})(f.pr||w[1]),prAr:(function(v){return /[\u0600-\u06FF]/.test(v||'')?(v||''):'';})(f.pr||w[1]),ar:f.ar||w[2],en:'',pos:'',cur:1,lv:g.lv||'A2',nt:bare,na:normAr(f.ar||w[2]),ne:'',ok:k}); });});
+      raw.forEach(function(e,i){ var nt=normT(e[0]); if(ptDict ? seenFull[normT((e[1]?e[1]+' ':'')+e[0])] : seen[nt]) return; var c=lvs.charAt(i)||'7', k='d|'+e[0], f=FIX[k]||{}; out.push({t:f.t||e[0],art:e[1],pr:f.pr||e[2],ar:f.ar||e[3],en:e[4],pos:e[5],prAr:e[6]||'',cur:0,lv:LVCODES[(parseInt(c,10)||7)-1],est:(estr.charAt(i)==='1'),nt:nt,na:normAr(f.ar||e[3]),ne:(e[4]||'').toLowerCase(),ok:k}); });
       var loc=L.c==='ru'?'ru':(L.c==='de'?'de':'en');
       out.sort(function(a,b){ return a.nt.localeCompare(b.nt,loc); });
       dict=out; rebuildGroups(); cb();
