@@ -41,6 +41,8 @@
     'de-conversations.html': 'de-DE', 'de-numbers.html': 'de-DE', 'de-phrases.html': 'de-DE', 'de-test.html': 'de-DE',
     'grammar-ru.html': 'ru-RU', 'lang-ru.html': 'ru-RU', 'alphabet-ru.html': 'ru-RU',
     'ru-conversations.html': 'ru-RU', 'ru-numbers.html': 'ru-RU', 'ru-phrases.html': 'ru-RU', 'ru-test.html': 'ru-RU',
+    'grammar-tr.html': 'tr-TR', 'lang-tr.html': 'tr-TR', 'alphabet-tr.html': 'tr-TR',
+    'tr-conversations.html': 'tr-TR', 'tr-numbers.html': 'tr-TR', 'tr-phrases.html': 'tr-TR', 'tr-test.html': 'tr-TR',
     'lang-en.html': 'en-US'
   };
   function pageLang(){
