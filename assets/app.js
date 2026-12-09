@@ -107,21 +107,57 @@
   function loadAudioManifest(){
     if (AUDIO.state) return;
     AUDIO.state = 1;
-    try {
-      var xhr = new XMLHttpRequest();
-      xhr.open('GET', audioBase() + 'manifest.json', true);
-      xhr.onload = function(){
-        if (xhr.status >= 200 && xhr.status < 300){
-          try { AUDIO.map = JSON.parse(xhr.responseText) || {}; AUDIO.state = 2; }
-          catch(e){ AUDIO.map = {}; AUDIO.state = 0; }
-        } else if (xhr.status === 404) {
-          /* no recordings published for this language yet: device voice is the intended path, no marker */
-          AUDIO.state = 0;
-        } else { AUDIO.state = 0; AUDIO.broken = true; }
-      };
-      xhr.onerror = function(){ AUDIO.state = 0; AUDIO.broken = true; };
-      xhr.send();
-    } catch(e){ AUDIO.state = 0; AUDIO.broken = true; }
+    var base = audioBase();
+    /* one request: ok(json) on 2xx, else fail('absent'|'error'|'parse') */
+    function get(name, ok, fail){
+      try {
+        var x = new XMLHttpRequest();
+        x.open('GET', base + name, true);
+        x.onload = function(){
+          if (x.status >= 200 && x.status < 300){
+            var parsed = null;
+            try { parsed = JSON.parse(x.responseText) || {}; } catch(e){ fail('parse'); return; }
+            ok(parsed);
+          } else if (x.status === 404){ fail('absent'); }
+          else { fail('error'); }
+        };
+        x.onerror = function(){ fail('error'); };
+        x.send();
+      } catch(e){ fail('error'); }
+    }
+    get('manifest.json', function(map){
+      AUDIO.map = map;
+      get('manifest-index.json', function(idx){
+        var list = (idx && idx.shards) || [], left = list.length, bad = false;
+        if (!left){ AUDIO.state = 2; return; }
+        var one = function(){
+          left--;
+          if (left === 0){
+            /* a shard that exists but did not load is a fetch failure, not an unrecorded word:
+               the words it would have carried fall through to the failure marker, not the not-recorded one */
+            if (bad) AUDIO.broken = true;
+            AUDIO.state = 2;
+          }
+        };
+        for (var i = 0; i < list.length; i++){
+          if (!list[i]){ one(); continue; }
+          get(String(list[i]), function(part){
+            for (var k in part){ if (Object.prototype.hasOwnProperty.call(part, k)) AUDIO.map[k] = part[k]; }
+            one();
+          }, function(kind){ if (kind !== 'absent') bad = true; one(); });
+        }
+      }, function(kind){
+        /* no index file at all: the single-manifest behaviour, exactly as before */
+        if (kind !== 'absent') AUDIO.broken = true;
+        AUDIO.state = 2;
+      });
+    }, function(kind){
+      /* absent: no recordings for this language yet, device voice is the intended path, no marker */
+      /* parse: unreadable manifest, same as before: no map, no marker */
+      if (kind === 'error'){ AUDIO.map = {}; AUDIO.broken = true; }
+      else if (kind === 'parse'){ AUDIO.map = {}; }
+      AUDIO.state = 0;
+    });
   }
   function playRecorded(src, btn, text){
     var a;
