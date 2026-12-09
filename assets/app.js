@@ -43,6 +43,10 @@
     'ru-conversations.html': 'ru-RU', 'ru-numbers.html': 'ru-RU', 'ru-phrases.html': 'ru-RU', 'ru-test.html': 'ru-RU',
     'grammar-tr.html': 'tr-TR', 'lang-tr.html': 'tr-TR', 'alphabet-tr.html': 'tr-TR',
     'tr-conversations.html': 'tr-TR', 'tr-numbers.html': 'tr-TR', 'tr-phrases.html': 'tr-TR', 'tr-test.html': 'tr-TR',
+  'grammar-es.html': 'es-ES', 'lang-es.html': 'es-ES', 'alphabet-es.html': 'es-ES',
+  'es-conversations.html': 'es-ES', 'es-numbers.html': 'es-ES', 'es-phrases.html': 'es-ES', 'es-test.html': 'es-ES',
+  'grammar-it.html': 'it-IT', 'lang-it.html': 'it-IT', 'alphabet-it.html': 'it-IT',
+  'it-conversations.html': 'it-IT', 'it-numbers.html': 'it-IT', 'it-phrases.html': 'it-IT', 'it-test.html': 'it-IT',
     'lang-en.html': 'en-US'
   };
   function pageLang(){
