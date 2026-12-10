@@ -1,0 +1,39 @@
+name: contact-credit
+
+# One-shot: contact email as the primary route, developer credit on the about page,
+# the home download block and every footer. Idempotent, safe to re-run.
+
+on:
+  push:
+    paths:
+      - '_contact-credit.py'
+      - '.github/workflows/contact-credit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply the contact and credit changes
+        run: python3 _contact-credit.py .
+      - name: Check the result
+        run: |
+          grep -q 'mailto:hamadagaber42002@gmail.com' contact.html
+          test "$(grep -l 'تطوير حمادة جابر' *.html | wc -l)" -ge 60
+      - name: Commit the result
+        run: |
+          git config user.name 'atakallam-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Contact email and developer credit (Hamada Gaber)"
+            git push
+          fi
