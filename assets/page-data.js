@@ -7,8 +7,10 @@
   if (!root) return;
   var kind = root.getAttribute('data-kind');
   var src = root.getAttribute('data-src');
-  /* rendered into the HTML at build time: nothing to fetch, just honour a deep link */
-  if (root.children.length) {
+  /* rendered into the HTML at build time: nothing to fetch, just honour a deep link.
+     Keyed on the build marker, not on children: an older cached copy of the page has a
+     <noscript> child but no rows, and must still paint from its JSON. */
+  if (root.getAttribute('data-prerendered') === '1') {
     jumpToHash();
     if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(jumpToHash);
     return;
