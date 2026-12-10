@@ -112,11 +112,13 @@ for f in sorted(glob.glob(p('*.html'))):
 
 # page-data.js: do not paint over what the build already rendered
 js = rd('assets/page-data.js')
-if 'root.children.length' not in js:
+if "getAttribute('data-prerendered')" not in js:
     anchor = "  var src = root.getAttribute('data-src');\n"
     guard = (anchor +
-             "  /* rendered into the HTML at build time: nothing to fetch, just honour a deep link */\n"
-             "  if (root.children.length) {\n"
+             "  /* rendered into the HTML at build time: nothing to fetch, just honour a deep link.\n"
+             "     Keyed on the build marker, not on children: an older cached copy of the page has a\n"
+             "     <noscript> child but no rows, and must still paint from its JSON. */\n"
+             "  if (root.getAttribute('data-prerendered') === '1') {\n"
              "    jumpToHash();\n"
              "    if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(jumpToHash);\n"
              "    return;\n"
