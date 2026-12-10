@@ -7,6 +7,12 @@
   if (!root) return;
   var kind = root.getAttribute('data-kind');
   var src = root.getAttribute('data-src');
+  /* rendered into the HTML at build time: nothing to fetch, just honour a deep link */
+  if (root.children.length) {
+    jumpToHash();
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(jumpToHash);
+    return;
+  }
   var SPK = '<button type="button" class="spk" aria-label="اسمع" title="اسمع">'
     + '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
     + '<path d="M3 9v6h4l5 5V4L7 9H3z"/>'
