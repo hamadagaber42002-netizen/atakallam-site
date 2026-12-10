@@ -70,7 +70,7 @@
     synth.speak(u);
   }
   /* ---- recorded audio: real files first, device voice as fallback ---- */
-  var AUDIO = { state: 0, map: {}, broken: false }, player = null;
+  var AUDIO = { state: 0, map: {}, broken: false, idx: null, count: 0, range: {}, gap: false }, player = null;
   /* ---- visible marker when a recorded file fails, instead of silent fallback ---- */
   function markBroken(btn, text, why){
     try { console.warn('[audio] recorded audio failed (' + why + '), using device voice:', text); } catch(e){}
@@ -104,59 +104,148 @@
     speak(text, btn);
   }
   function audioBase(){ return 'audio/' + pageLang().split('-')[0] + '/'; }
+  /* one request: ok(json) on 2xx, else fail('absent'|'error'|'parse') */
+  function audioGet(name, ok, fail){
+    try {
+      var x = new XMLHttpRequest();
+      x.open('GET', audioBase() + name, true);
+      x.onload = function(){
+        if (x.status >= 200 && x.status < 300){
+          var parsed = null;
+          try { parsed = JSON.parse(x.responseText) || {}; } catch(e){ fail('parse'); return; }
+          ok(parsed);
+        } else if (x.status === 404){ fail('absent'); }
+        else { fail('error'); }
+      };
+      x.onerror = function(){ fail('error'); };
+      x.send();
+    } catch(e){ fail('error'); }
+  }
+  /* core: the base manifest holds every non-dictionary recording for the language.
+     dictionary shards are never walked up front; each lookup fetches the one shard it needs. */
   function loadAudioManifest(){
     if (AUDIO.state) return;
     AUDIO.state = 1;
-    var base = audioBase();
-    /* one request: ok(json) on 2xx, else fail('absent'|'error'|'parse') */
-    function get(name, ok, fail){
-      try {
-        var x = new XMLHttpRequest();
-        x.open('GET', base + name, true);
-        x.onload = function(){
-          if (x.status >= 200 && x.status < 300){
-            var parsed = null;
-            try { parsed = JSON.parse(x.responseText) || {}; } catch(e){ fail('parse'); return; }
-            ok(parsed);
-          } else if (x.status === 404){ fail('absent'); }
-          else { fail('error'); }
-        };
-        x.onerror = function(){ fail('error'); };
-        x.send();
-      } catch(e){ fail('error'); }
-    }
-    get('manifest.json', function(map){
+    audioGet('manifest.json', function(map){
       AUDIO.map = map;
-      get('manifest-index.json', function(idx){
-        var list = (idx && idx.shards) || [], left = list.length, bad = false;
-        if (!left){ AUDIO.state = 2; return; }
-        var one = function(){
-          left--;
-          if (left === 0){
-            /* a shard that exists but did not load is a fetch failure, not an unrecorded word:
-               the words it would have carried fall through to the failure marker, not the not-recorded one */
-            if (bad) AUDIO.broken = true;
-            AUDIO.state = 2;
-          }
-        };
-        for (var i = 0; i < list.length; i++){
-          if (!list[i]){ one(); continue; }
-          get(String(list[i]), function(part){
-            for (var k in part){ if (Object.prototype.hasOwnProperty.call(part, k)) AUDIO.map[k] = part[k]; }
-            one();
-          }, function(kind){ if (kind !== 'absent') bad = true; one(); });
-        }
-      }, function(kind){
-        /* no index file at all: the single-manifest behaviour, exactly as before */
-        if (kind !== 'absent') AUDIO.broken = true;
-        AUDIO.state = 2;
-      });
+      AUDIO.state = 2;
     }, function(kind){
       /* absent: no recordings for this language yet, device voice is the intended path, no marker */
       /* parse: unreadable manifest, same as before: no map, no marker */
       if (kind === 'error'){ AUDIO.map = {}; AUDIO.broken = true; }
       else if (kind === 'parse'){ AUDIO.map = {}; }
       AUDIO.state = 0;
+    });
+  }
+  /* ---- dictionary shards: alphabetical ranges, fetched on demand ---- */
+  /* comparison key for the shard ranges: case- and accent-insensitive, so "détente" sits with "detente" */
+  function foldKey(s){
+    s = String(s).toLowerCase();
+    try { if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch(e){}
+    return s;
+  }
+  function cmpKey(a, b){
+    a = foldKey(a); b = foldKey(b);
+    return a < b ? -1 : (a > b ? 1 : 0);
+  }
+  /* the ranges a previous visit already learned, so a repeat visit fetches one shard instead of searching */
+  function rangeKey(){ return 'atk-dict-ranges:' + pageLang().split('-')[0] + ':' + AUDIO.count; }
+  function loadRanges(){
+    try {
+      if (typeof window === 'undefined' || !window.localStorage) return;
+      var raw = window.localStorage.getItem(rangeKey()), o = raw ? JSON.parse(raw) : null, i;
+      if (!o) return;
+      for (i in o){ if (o[i] && o[i][0]) AUDIO.range[i] = { first: o[i][0], last: o[i][1], n: 0 }; }
+    } catch(e){}
+  }
+  function saveRange(i, r){
+    try {
+      if (typeof window === 'undefined' || !window.localStorage) return;
+      var k = rangeKey(), raw = window.localStorage.getItem(k), o = raw ? JSON.parse(raw) : {};
+      o[i] = [r.first, r.last];
+      window.localStorage.setItem(k, JSON.stringify(o));
+    } catch(e){}
+  }
+  /* cb(ok, absent) — absent: a shard the index lists returned 404, which is a load error, never "not recorded" */
+  function ensureShard(i, cb){
+    var known = AUDIO.range[i];
+    if (known && known.n){ cb(true, false); return; }
+    var name = AUDIO.idx && AUDIO.idx[i - 1];
+    if (!name){ cb(false, true); return; }
+    audioGet(String(name), function(part){
+      var first = '', last = '', n = 0, k;
+      for (k in part){
+        if (!Object.prototype.hasOwnProperty.call(part, k)) continue;
+        if (!n) first = k;
+        last = k; n++;
+        AUDIO.map[k] = part[k];
+      }
+      AUDIO.range[i] = { first: first, last: last, n: n };
+      if (n) saveRange(i, AUDIO.range[i]);
+      cb(true, false);
+    }, function(kind){
+      AUDIO.broken = true;
+      if (kind === 'absent') AUDIO.gap = true;
+      cb(false, kind === 'absent');
+    });
+  }
+  function loadIndex(cb){
+    if (AUDIO.idx){ cb(true); return; }
+    audioGet('manifest-index.json', function(idx){
+      AUDIO.idx = (idx && idx.shards) || [];
+      AUDIO.count = AUDIO.idx.length;
+      loadRanges();
+      cb(true);
+    }, function(kind){
+      /* no index file at all: this language has no dictionary shards */
+      if (kind !== 'absent') AUDIO.broken = true;
+      AUDIO.idx = [];
+      AUDIO.count = 0;
+      cb(false);
+    });
+  }
+  /* find the entry for text in the dictionary shards, fetching only the shards the search needs */
+  function resolveDict(text, cb){
+    var hit = AUDIO.map[text];
+    if (hit){ cb(hit, false); return; }
+    loadIndex(function(has){
+      if (!has || !AUDIO.count){ cb(null, AUDIO.gap); return; }
+      var lo = 1, hi = AUDIO.count, cand = 0;
+      /* after narrowing: fetch the candidate shard and its immediate neighbours, in case a boundary is off */
+      function finish(){
+        var base = cand || Math.min(Math.max(lo, 1), AUDIO.count);
+        var offs = cand ? [0, 1, -1, 2, -2] : [0, -1, 1, -2, 2];
+        (function next(k){
+          if (k >= offs.length){ cb(null, AUDIO.gap); return; }
+          var n = base + offs[k];
+          if (n < 1 || n > AUDIO.count){ next(k + 1); return; }
+          ensureShard(n, function(ok, absent){
+            if (absent) AUDIO.gap = true;
+            if (AUDIO.map[text]){ cb(AUDIO.map[text], AUDIO.gap); return; }
+            next(k + 1);
+          });
+        })(0);
+      }
+      (function step(){
+        if (cand || lo > hi){ finish(); return; }
+        var mid = (lo + hi) >> 1;
+        var known = AUDIO.range[mid] && AUDIO.range[mid].first;
+        var use = function(){
+          if (AUDIO.map[text]){ cb(AUDIO.map[text], AUDIO.gap); return; }
+          var r = AUDIO.range[mid];
+          if (!r || !r.first){ lo = mid + 1; step(); return; }
+          if (cmpKey(text, r.first) < 0){ hi = mid - 1; step(); return; }
+          if (cmpKey(text, r.last) > 0){ lo = mid + 1; step(); return; }
+          cand = mid; finish();
+        };
+        if (known){ use(); return; }
+        ensureShard(mid, function(ok, absent){
+          if (absent) AUDIO.gap = true;
+          if (AUDIO.map[text]){ cb(AUDIO.map[text], AUDIO.gap); return; }
+          if (!ok){ lo = mid + 1; step(); return; }
+          use();
+        });
+      })();
     });
   }
   function playRecorded(src, btn, text){
@@ -218,8 +307,13 @@
       return;
     }
     if (AUDIO.broken) { fallback(b, text, 'manifest-unavailable'); return; }
-    if (AUDIO.state === 2) { markMissing(b, text); return; }  /* manifest loaded, this text was never recorded */
-    speak(text, b);
+    if (AUDIO.state !== 2) { speak(text, b); return; }  /* core still loading or unavailable: device voice, no marker */
+    /* not in the core: look it up in the dictionary shards, fetching only the shard(s) that lookup needs */
+    resolveDict(text, function(found, gap){
+      if (found){ if (!playEntry(found, b, text)) fallback(b, text, 'bad-manifest-entry'); return; }
+      if (gap || AUDIO.broken){ fallback(b, text, 'manifest-unavailable'); return; }
+      markMissing(b, text);  /* searched the shards and this text was never recorded */
+    });
   });
 
   loadAudioManifest();
