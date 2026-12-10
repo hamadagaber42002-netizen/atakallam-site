@@ -22,7 +22,7 @@ jobs:
         with:
           ref: main
       - name: Apply the AdSense readiness fixes
-        run: python3 .github/fix-adsense.py .
+        run: python3 _fix-adsense.py .
       - name: Check every data page now carries its rows in the HTML
         run: |
           n=$(grep -l 'data-prerendered="1"' *.html | wc -l)
