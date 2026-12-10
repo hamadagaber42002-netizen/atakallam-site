@@ -1,0 +1,41 @@
+name: adsense-fix
+
+# One-shot build: pre-renders the JSON-driven pages, refreshes the policy pages,
+# regenerates sitemap.xml, adds ads.txt and removes stray probe files.
+# Safe to re-run: every step is idempotent and skips work already done.
+
+on:
+  push:
+    paths:
+      - '.github/fix-adsense.py'
+      - '.github/workflows/adsense-fix.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply the AdSense readiness fixes
+        run: python3 .github/fix-adsense.py .
+      - name: Check every data page now carries its rows in the HTML
+        run: |
+          n=$(grep -l 'data-prerendered="1"' *.html | wc -l)
+          echo "pre-rendered pages: $n"
+          test "$n" -ge 12
+      - name: Commit the result
+        run: |
+          git config user.name 'atakallam-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "AdSense readiness: pre-render data pages, policy pages, sitemap, ads.txt, cleanup"
+            git push
+          fi
