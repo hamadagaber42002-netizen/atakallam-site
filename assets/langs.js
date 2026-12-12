@@ -318,7 +318,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
 
   /* ---------- dictionary tab ---------- */
   function showDict(){
-    panel.innerHTML='<div class="lg-src"><b>مصدر القاموس:</b> <a href="https://www.wiktionary.org/" target="_blank" rel="noopener">Wiktionary</a> عبر <a href="https://kaikki.org/" target="_blank" rel="noopener">kaikki.org</a> — ترخيص CC BY-SA 4.0. المعاني العربية متطابقة مع معاني Wiktionary الإنجليزية، فقد تكون عامة أو ناقصة: الكلمة التي لها أكثر من معنى تظهر بمعنى واحد فقط. إن لم يطابق المعنى السياق، فراجع Wiktionary. القائمة تضم كذلك كلمات المواضيع المختارة التي ليست في القاموس، فعدد مدخلات القائمة أكبر من عدد كلمات القاموس.</div><div class="lg-search"><input id="lg-q" type="search" autocomplete="off" placeholder="ابحث في القاموس (اختياري) — أو تصفّح أدناه" aria-label="ابحث في القاموس"><div id="lg-meta" class="lg-meta">جارٍ تحميل القاموس (نحو 2 ميجا)…</div></div>'+
+    panel.innerHTML='<div class="lg-src"><b>مصدر القاموس:</b> <a href="https://www.wiktionary.org/" target="_blank" rel="noopener">Wiktionary</a> عبر <a href="https://kaikki.org/" target="_blank" rel="noopener">kaikki.org</a> — ترخيص CC BY-SA 4.0. المعاني العربية متطابقة مع معاني Wiktionary الإنجليزية، فقد تكون عامة أو ناقصة: الكلمة التي لها أكثر من معنى تظهر بمعنى واحد فقط. إن لم يطابق المعنى السياق، فراجع Wiktionary. القائمة تضم كذلك كلمات المواضيع المختارة التي ليست في القاموس، فعدد مدخلات القائمة أكبر من عدد كلمات القاموس.</div><div class="lg-search"><input id="lg-q" type="search" autocomplete="off" placeholder="ابحث في القاموس (اختياري) — أو تصفّح أدناه" aria-label="ابحث في القاموس"><div id="lg-meta" class="lg-meta">جارٍ تحميل القاموس ('+fmt(n.dict)+' كلمة)…</div></div>'+
       '<div id="lg-dbrowse">'+browseHostHtml()+'</div><div id="lg-sres"></div>';
     var q=document.getElementById('lg-q'), meta=document.getElementById('lg-meta'), host=document.getElementById('lg-dbrowse'), sres=document.getElementById('lg-sres');
     var ui=null, shownS=60, timer=null;
@@ -371,7 +371,8 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
     buildDict(function(){
       if(cur!=='dict') return;
       ui=browseInto(host,'dict');
-      meta.textContent=fmt(rawLen||dict.length)+' كلمة في القاموس'+(curLv?' — تعرض مستوى '+curLv:'')+'. تصفّح بالحروف، أو استخدم خانة البحث إن أردت كلمة معينة.';
+      var none=curLv&&!dict.some(function(e){return e.lv===curLv;});
+      meta.textContent=none?('لا كلمات في القاموس في المستوى '+curLv+' — اختار مستوى تاني من فوق، أو اضغط «كل المستويات» لعرض كل الكلمات.'):(fmt(rawLen||dict.length)+' كلمة في القاموس'+(curLv?' — تعرض مستوى '+curLv:'')+'. تصفّح بالحروف، أو استخدم خانة البحث إن أردت كلمة معينة.');
     });
   }
 
