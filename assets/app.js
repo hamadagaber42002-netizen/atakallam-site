@@ -49,6 +49,8 @@
   'it-conversations.html': 'it-IT', 'it-numbers.html': 'it-IT', 'it-phrases.html': 'it-IT', 'it-test.html': 'it-IT',
   'grammar-pt.html': 'pt-PT', 'lang-pt.html': 'pt-PT', 'alphabet-pt.html': 'pt-PT',
   'pt-conversations.html': 'pt-PT', 'pt-numbers.html': 'pt-PT', 'pt-phrases.html': 'pt-PT', 'pt-test.html': 'pt-PT',
+  'grammar-pl.html': 'pl-PL', 'lang-pl.html': 'pl-PL', 'alphabet-pl.html': 'pl-PL',
+  'pl-conversations.html': 'pl-PL', 'pl-numbers.html': 'pl-PL', 'pl-phrases.html': 'pl-PL', 'pl-test.html': 'pl-PL',
     'lang-en.html': 'en-US'
   };
   function pageLang(){
