@@ -34,7 +34,7 @@
     return null;
   }
   /* ---- which language to speak in ---- */
-  var PAGE_LANG = {
+  var PAGE_LANG = {'alphabet-el.html': 'el-GR', 'el-numbers.html': 'el-GR', 'el-phrases.html': 'el-GR', 'el-conversations.html': 'el-GR', 'el-test.html': 'el-GR', 'grammar-el.html': 'el-GR', 'lang-el.html': 'el-GR', 'alphabet-nl.html': 'nl-NL', 'nl-numbers.html': 'nl-NL', 'nl-phrases.html': 'nl-NL', 'nl-conversations.html': 'nl-NL', 'nl-test.html': 'nl-NL', 'grammar-nl.html': 'nl-NL', 'lang-nl.html': 'nl-NL', 'alphabet-sv.html': 'sv-SE', 'sv-numbers.html': 'sv-SE', 'sv-phrases.html': 'sv-SE', 'sv-conversations.html': 'sv-SE', 'sv-test.html': 'sv-SE', 'grammar-sv.html': 'sv-SE', 'lang-sv.html': 'sv-SE', 
     'alphabet-fr.html': 'fr-FR', 'grammar-fr.html': 'fr-FR', 'fr-conversations.html': 'fr-FR',
     'fr-numbers.html': 'fr-FR', 'fr-words.html': 'fr-FR', 'fr-test.html': 'fr-FR', 'lang-fr.html': 'fr-FR',
     'grammar-de.html': 'de-DE', 'lang-de.html': 'de-DE', 'alphabet-de.html': 'de-DE',

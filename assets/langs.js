@@ -53,8 +53,15 @@
   function lvMemCount(k){ var c=0; if(!dict) return 0; for(var i=0;i<dict.length;i++){ var e=dict[i]; if(e.lv===k && mem[e.nt+'|'+e.ar]) c++; } return c; }
   function byLv(x){ return !curLv || x.lv===curLv; }
 
+  function dictClause(){
+    if(!HASDICT) return '';
+    var heads=fmt(rawLen||n.dict), browsed=(dict&&dict.length)||0;
+    var s='قاموس فيه '+heads+' كلمة بمعانيها العربية';
+    if(browsed && browsed!==Number(heads)) return s+'، وتبويب القاموس يعرض '+fmt(browsed)+' مدخلاً (كلمات القاموس مع كلمات المواضيع المختارة)، و';
+    return s+'، و';
+  }
   var HASDICT=(n.dict||0)>0;
-  setHead(L.ar,(HASDICT?('قاموس فيه '+fmt(n.dict)+' كلمة بمعانيها العربية، و'):'')+arCount(n.words,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+'، و'+arCount(n.sents,'جملة واحدة','جملتان','جمل','جملة')+'، و'+arCount(n.dlgs,'محادثة واحدة','محادثتان','محادثات','محادثة')+'.');
+  setHead(L.ar,dictClause()+arCount(n.words,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+'، و'+arCount(n.sents,'جملة واحدة','جملتان','جمل','جملة')+'، و'+arCount(n.dlgs,'محادثة واحدة','محادثتان','محادثات','محادثة')+'.');
   var tabs=(HASDICT?[['dict','قاموس']]:[]).concat([['words','كلمات'],['sents','جمل'],['dlg','محادثات']]);
   root.innerHTML='<section id="lg-levels" class="lg-levels"></section>'+
     '<div class="chips lg-tabs" role="tablist">'+tabs.map(function(t){return '<button type="button" class="chip" role="tab" data-tab="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div><div id="lg-panel"></div>'+
@@ -66,7 +73,7 @@
   function say(t){ return '<button type="button" class="spk" data-say="'+esc(t)+'" data-lang="'+L.tts+'" aria-label="اسمع" title="اسمع">'+SVG+'</button>'; }
   function realCounts(){ if(!data||!data.levels) return; var w=0,s=0,d=0,k;
     for(k in data.levels){ w+=data.levels[k].w||0; s+=data.levels[k].s||0; d+=data.levels[k].d||0; }
-    var lead=HASDICT?('قاموس فيه '+fmt(rawLen||n.dict)+' كلمة بمعانيها العربية، و'):'';
+    var lead=dictClause();
     setHead(L.ar,lead+arCount(w,'كلمة مختارة بالمواضيع','كلمتان مختارتان بالمواضيع','كلمات مختارة بالمواضيع','كلمة مختارة بالمواضيع')+'، و'+arCount(s,'جملة واحدة','جملتان','جمل','جملة')+'، و'+arCount(d,'محادثة واحدة','محادثتان','محادثات','محادثة')+'.'); }
   function loadCur(cb){ if(data){cb();realCounts();return;}
     function ok(d){ data=d; cb(); realCounts(); }
@@ -173,21 +180,63 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
         wrap.innerHTML=slice.map(dlgHtml).join('')+(arr.length>shown?'<p style="text-align:center;margin:14px 0"><button type="button" class="btn btn-ghost btn-sm" id="lg-dmore">عرض '+arCount(Math.min(8,arr.length-shown),'محادثة أخرى','محادثتان أخريان','محادثات أخرى','محادثة أخرى')+'</button></p>':'<p class="lg-meta" style="text-align:center">انتهت المحادثات — '+arCount(arr.length,'محادثة واحدة','محادثتان','محادثات','محادثة')+'.</p>');
         var m=document.getElementById('lg-dmore'); if(m) m.onclick=function(){ shown+=8; render(); };
       }
+      /* ---- play a whole dialogue from the recorded clips: never the device voice ---- */
+      var AQ = { man: null, packs: {} };
+      function aqBase(){ return 'audio/' + L.c + '/'; }
+      function aqManifest(){
+        if(AQ.man) return Promise.resolve(AQ.man);
+        return fetch(aqBase() + 'manifest.json').then(function(r){ if(!r.ok) throw new Error('404'); return r.json(); })
+          .then(function(m){ AQ.man = m; return m; });
+      }
+      function aqPack(p){
+        if(AQ.packs[p]) return Promise.resolve(AQ.packs[p]);
+        return fetch(aqBase() + p).then(function(r){ if(!r.ok) throw new Error('404'); return r.text(); })
+          .then(function(t){
+            var byId = {}, arr = t.split('\n'), i, j, l;
+            for(i=0;i<arr.length;i++){ l=arr[i]; if(!l) continue; j=l.indexOf(' '); byId[l.slice(0,j)] = l.slice(j+1); }
+            AQ.packs[p] = byId; return byId;
+          });
+      }
+      function aqUrl(e){
+        return aqPack(e.p).then(function(byId){
+          var b64 = byId[e.n]; if(!b64) throw new Error('no line');
+          var bin = atob(b64), n = bin.length, u8 = new Uint8Array(n), i;
+          for(i=0;i<n;i++) u8[i] = bin.charCodeAt(i);
+          return URL.createObjectURL(new Blob([u8], {type:'audio/ogg'}));
+        });
+      }
       function playAll(d,btn){
-        if(!('speechSynthesis' in window)){ btn.textContent='الصوت غير متاح هنا'; return; }
-        window.speechSynthesis.cancel();
-        var i=0; btn.disabled=true; btn.textContent='بيتشغل…';
-        function next(){
-          if(i>=d.lines.length){ btn.disabled=false; btn.textContent='اسمع المحادثة كلها'; return; }
-          var u=new SpeechSynthesisUtterance(d.lines[i][1]); u.lang=L.tts; u.rate=0.92;
-          u.onend=function(){ i++; next(); };
-          u.onerror=function(){ i++; next(); };
-          window.speechSynthesis.speak(u);
+        var label = btn.textContent, i = 0, lines = d.lines || [];
+        btn.disabled = true; btn.textContent = 'بيتشغل…';
+        function done(){ btn.disabled = false; btn.textContent = label; }
+        /* only used for a language that ships no recordings at all, so nothing else breaks */
+        function ttsAll(){
+          if(!('speechSynthesis' in window)){ btn.disabled = false; btn.textContent = 'الصوت غير متاح هنا'; return; }
+          window.speechSynthesis.cancel();
+          (function next(){
+            if(i >= lines.length){ done(); return; }
+            var u = new SpeechSynthesisUtterance(lines[i][1]); u.lang = L.tts; u.rate = 0.92;
+            u.onend = u.onerror = function(){ i++; next(); };
+            window.speechSynthesis.speak(u);
+          })();
         }
-        next();
+        aqManifest().then(function(man){
+          (function step(){
+            if(i >= lines.length){ done(); return; }
+            var li = i, lf = FIX['l|' + d.title + '|' + li] || {}, text = lf.t || lines[li][1];
+            i++;
+            var e = man[text];
+            if(!e){ step(); return; }   /* a line with no recording is skipped: no device voice here */
+            aqUrl(e).then(function(url){
+              var a = new Audio(url);
+              a.onended = a.onerror = function(){ try{ URL.revokeObjectURL(url); }catch(err){} step(); };
+              a.play().catch(function(){ step(); });
+            }).catch(function(){ step(); });
+          })();
+        }).catch(function(){ i = 0; ttsAll(); });
       }
       wrap.addEventListener('click',function(ev){
-        var t=ev.target.closest('[data-mode]');
+        var t=ev.target.closest('.lg-dact [data-mode]');
         if(t){ var card=t.closest('.lg-dlg'), b=card.querySelector('.lg-bubbles'), f=card.querySelector('.lg-full');
           var showFull=f.hidden; f.hidden=!showFull; b.hidden=showFull; t.textContent=showFull?'رجوع للفقاعات':'قراءة كاملة'; return; }
         var p=ev.target.closest('[data-play]');
@@ -227,7 +276,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
       raw.forEach(function(e,i){ var nt=normT(e[0]); if(ptDict ? seenFull[normT((e[1]?e[1]+' ':'')+e[0])] : seen[nt]) return; var c=lvs.charAt(i)||'7', k='d|'+e[0], f=FIX[k]||{}; out.push({t:f.t||e[0],art:e[1],pr:f.pr||e[2],ar:f.ar||e[3],en:e[4],pos:e[5],prAr:e[6]||'',cur:0,lv:LVCODES[(parseInt(c,10)||7)-1],est:(estr.charAt(i)==='1'),nt:nt,na:normAr(f.ar||e[3]),ne:(e[4]||'').toLowerCase(),ok:k}); });
       var loc=L.c==='ru'?'ru':(L.c==='de'?'de':'en');
       out.sort(function(a,b){ return a.nt.localeCompare(b.nt,loc); });
-      dict=out; rebuildGroups(); cb();
+      dict=out; rebuildGroups(); try{ realCounts(); }catch(e){} cb();
     }).catch(function(){ panel.innerHTML='<div class="tip">تعذّر تحميل القاموس. حاول مرة أخرى عند عودة الاتصال.</div>'; });
   }
   function rebuildGroups(){
