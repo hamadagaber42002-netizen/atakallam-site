@@ -105,7 +105,14 @@
     markBroken(btn, text, why);
     speak(text, btn);
   }
-  function audioBase(){ return 'audio/' + pageLang().split('-')[0] + '/'; }
+  function audioBase(){
+    var f = (location.pathname.split('/').pop() || 'index.html').toLowerCase(), lg = pageLang();
+    /* the generic page picks its language with ?l=, so the audio base follows that when the file itself is not mapped */
+    if (!PAGE_LANG[f]){
+      try { var q = (new URLSearchParams(location.search).get('l') || '').toLowerCase(); if (q) lg = q; } catch(e){}
+    }
+    return 'audio/' + lg.split('-')[0] + '/';
+  }
   /* one request: ok(json) on 2xx, else fail('absent'|'error'|'parse') */
   function audioGet(name, ok, fail){
     try {
