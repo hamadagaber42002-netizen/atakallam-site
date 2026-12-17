@@ -307,8 +307,8 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
     function paintAlpha(){
       if(!alpha) return;
       alpha.hidden=false;
-      alpha.innerHTML=letters.map(function(k){ var c=(groups[k]||[]).length;
-        return '<button type="button" data-l="'+esc(k)+'" dir="auto"'+(c?'':' disabled')+(k===curLetter?' class="on" aria-current="true"':'')+'>'+esc(k)+'<small>'+fmt(c)+'</small></button>';
+      alpha.innerHTML=letters.map(function(k){ var c=(groups[k]||[]).length, cls=(c?'':'lg-empty')+(k===curLetter?' on':'');
+        return '<button type="button" data-l="'+esc(k)+'" dir="auto"'+(cls?' class="'+cls+'"':'')+(k===curLetter?' aria-current="true"':'')+'>'+esc(k)+'<small>'+fmt(c)+'</small></button>';
       }).join('');
     }
     function paintPos(arr){
@@ -331,6 +331,14 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
     function savePos(){ lsSet(posKey,{l:curLetter,r:rendered,t:Date.now()}); }
     function renderList(){
       var arr=listFor(), slice=arr.slice(0,rendered);
+      if(!arr.length){
+        var allHere=((groups&&groups[curLetter])||[]).length;
+        res.innerHTML='<div class="tip">'+(allHere
+          ? 'كل كلمات حرف <b dir="auto">'+esc(curLetter)+'</b> محفوظة ومخفية — اضغط «وريني المحفوظة» لعرضها.'
+          : 'لا توجد كلمات تحت حرف <b dir="auto">'+esc(curLetter)+'</b> في القاموس بعد.')+'</div>';
+        paintPos(arr);
+        return;
+      }
       var h='<div class="lg-dlist">'+slice.map(rowHtml).join('')+'</div>';
       if(arr.length>rendered) h+='<p style="text-align:center;margin:14px 0"><button type="button" class="btn btn-ghost btn-sm" id="lg-more">عرض '+fmt(Math.min(PER,arr.length-rendered))+' كلمة أخرى</button></p>';
       else h+='<p class="lg-meta" style="text-align:center">خلص حرف <span dir="auto">'+esc(curLetter)+'</span> — '+fmt(arr.length)+' كلمة. اختار حرف تاني من فوق.</p>';
@@ -347,7 +355,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
       saveMem(); paintMem(); renderLevels();
     });
     if(alpha) alpha.addEventListener('click',function(ev){
-      var b=ev.target.closest('[data-l]'); if(!b||b.disabled) return;
+      var b=ev.target.closest('[data-l]'); if(!b) return;
       pickLetter(b.getAttribute('data-l'));
       if(res) res.scrollIntoView({block:'start'});
     });
