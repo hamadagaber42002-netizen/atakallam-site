@@ -262,6 +262,7 @@ panel.innerHTML=g.length?g.map(function(x){return '<section style="padding:12px 
   function foldKey(s){
     var c=s.charAt(0);
     if(L.c==='de') c=c.replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss');
+    if(L.c==='fr') c=c.replace(/[àâäå]/g,'a').replace(/ç/g,'c').replace(/[éèêë]/g,'e').replace(/[îï]/g,'i').replace(/[ôö]/g,'o').replace(/[ùûü]/g,'u').replace(/ÿ/g,'y').replace(/œ/g,'oe').replace(/æ/g,'ae');
     return c.toUpperCase().charAt(0);
   }
   function buildDict(cb){
